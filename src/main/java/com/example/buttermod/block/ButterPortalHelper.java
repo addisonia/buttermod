@@ -30,13 +30,14 @@ import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
+import com.example.buttermod.registry.ModItems;
 
 import java.util.Comparator;
 import java.util.Optional;
 
 public final class ButterPortalHelper {
-    public static final ResourceKey<PoiType> BUTTER_PORTAL_POI =
-            ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, ButterMod.id("butter_portal"));
+    public static final ResourceKey<PoiType> BUTTER_PORTAL_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE,
+            ButterMod.id("butter_portal"));
 
     private static final int MIN_WIDTH = 2;
     private static final int MIN_HEIGHT = 3;
@@ -51,7 +52,7 @@ public final class ButterPortalHelper {
     public static void registerIgnitionEvent() {
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);
-            if (!stack.is(Items.MILK_BUCKET)) {
+            if (!stack.is(Items.MILK_BUCKET) && !stack.is(ModItems.WHOLE_MILK_BUCKET)) {
                 return InteractionResult.PASS;
             }
             BlockPos clicked = hitResult.getBlockPos();
@@ -70,7 +71,8 @@ public final class ButterPortalHelper {
                 world.playSound(null, inside, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS,
                         0.45F, 1.25F);
                 if (!player.getAbilities().instabuild) {
-                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+                    player.setItemInHand(hand,
+                            ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                 }
             }
             return InteractionResult.sidedSuccess(world.isClientSide);
@@ -154,7 +156,7 @@ public final class ButterPortalHelper {
     }
 
     public static DimensionTransition createTransition(ServerLevel target, Entity entity,
-                                                       BlockPos origin, Direction.Axis axis) {
+            BlockPos origin, Direction.Axis axis) {
         WorldBorder border = target.getWorldBorder();
         int clampedX = Mth.clamp(origin.getX(), (int) border.getMinX() + 16, (int) border.getMaxX() - 16);
         int clampedZ = Mth.clamp(origin.getZ(), (int) border.getMinZ() + 16, (int) border.getMaxZ() - 16);
@@ -176,8 +178,7 @@ public final class ButterPortalHelper {
                     return new Vec3(
                             bottomLeft.getX() + 0.5 + right.getStepX() * 0.5,
                             bottomLeft.getY(),
-                            bottomLeft.getZ() + 0.5 + right.getStepZ() * 0.5
-                    );
+                            bottomLeft.getZ() + 0.5 + right.getStepZ() * 0.5);
                 });
 
         return new DimensionTransition(
@@ -186,15 +187,14 @@ public final class ButterPortalHelper {
                 Vec3.ZERO,
                 entity.getYRot(),
                 entity.getXRot(),
-                DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET)
-        );
+                DimensionTransition.PLAY_PORTAL_SOUND.then(DimensionTransition.PLACE_PORTAL_TICKET));
     }
 
     private static Optional<BlockPos> findExistingPortal(ServerLevel target, BlockPos center) {
         PoiManager poi = target.getPoiManager();
         poi.ensureLoadedAndValid(target, center, SEARCH_RADIUS);
         return poi.getInSquare(holder -> holder.is(BUTTER_PORTAL_POI), center,
-                        SEARCH_RADIUS, PoiManager.Occupancy.ANY)
+                SEARCH_RADIUS, PoiManager.Occupancy.ANY)
                 .map(PoiRecord::getPos)
                 .filter(pos -> target.getWorldBorder().isWithinBounds(pos)
                         && target.getBlockState(pos).is(ModBlocks.BUTTER_PORTAL))
@@ -260,7 +260,9 @@ public final class ButterPortalHelper {
         return level.getBlockState(pos).is(ModTags.Blocks.PORTAL_FRAME_BLOCKS);
     }
 
-    public record PortalRect(BlockPos bottomLeft, Direction.Axis axis, int width, int height) {}
+    public record PortalRect(BlockPos bottomLeft, Direction.Axis axis, int width, int height) {
+    }
 
-    private ButterPortalHelper() {}
+    private ButterPortalHelper() {
+    }
 }

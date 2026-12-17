@@ -22,6 +22,7 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
+import com.example.buttermod.registry.ModItems;
 
 import java.util.Optional;
 
@@ -38,7 +39,7 @@ public abstract class LiquidMilkFluid extends FlowingFluid {
 
     @Override
     public Item getBucket() {
-        return Items.MILK_BUCKET;
+        return ModItems.WHOLE_MILK_BUCKET;
     }
 
     @Override
@@ -69,7 +70,7 @@ public abstract class LiquidMilkFluid extends FlowingFluid {
 
     @Override
     protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos,
-                                        Fluid fluid, Direction direction) {
+            Fluid fluid, Direction direction) {
         return direction == Direction.DOWN && !isSame(fluid);
     }
 

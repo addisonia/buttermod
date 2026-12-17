@@ -109,6 +109,36 @@
             ],
             "humidity": [
               -1.0,
+              0.28
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:floaters",
+          "parameters": {
+            "continentalness": [
+              -0.06,
+              0.14
+            ],
+            "temperature": [
+              -1.0,
+              0.18
+            ],
+            "humidity": [
+              0.28,
               1.0
             ],
             "erosion": [
@@ -139,6 +169,36 @@
             ],
             "humidity": [
               -1.0,
+              0.28
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:hot_creams",
+          "parameters": {
+            "continentalness": [
+              -0.06,
+              0.14
+            ],
+            "temperature": [
+              0.18,
+              1.0
+            ],
+            "humidity": [
+              0.28,
               1.0
             ],
             "erosion": [
@@ -165,11 +225,41 @@
             ],
             "temperature": [
               -1.0,
-              -0.18
+              -0.2
             ],
             "humidity": [
               -1.0,
-              0.1
+              0.2
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:floaters",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              -1.0,
+              -0.2
+            ],
+            "humidity": [
+              0.2,
+              1.0
             ],
             "erosion": [
               -1.0,
@@ -194,7 +284,7 @@
               0.34
             ],
             "temperature": [
-              -0.18,
+              -0.2,
               0.18
             ],
             "humidity": [
@@ -224,7 +314,7 @@
               0.34
             ],
             "temperature": [
-              -1.0,
+              -0.2,
               0.18
             ],
             "humidity": [
@@ -259,7 +349,7 @@
             ],
             "humidity": [
               -1.0,
-              0.2
+              0.12
             ],
             "erosion": [
               -1.0,
@@ -277,7 +367,7 @@
           }
         },
         {
-          "biome": "buttermod:forested_fields",
+          "biome": "buttermod:hot_creams",
           "parameters": {
             "continentalness": [
               0.14,
@@ -288,7 +378,7 @@
               1.0
             ],
             "humidity": [
-              0.2,
+              0.12,
               1.0
             ],
             "erosion": [

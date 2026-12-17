@@ -23,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class ButterBeaconItem extends Item {
+    private static final int MAX_BURST_TICKS = 80; // 4 seconds of continuous spray
+    private static final int COOLDOWN_TICKS = 200; // 10-second cooldown
     private static final double RANGE = 18.0;
     private static final double BEAM_RADIUS = 1.9;
 
@@ -37,13 +39,17 @@ public class ButterBeaconItem extends Item {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return 72000;
+        return MAX_BURST_TICKS;
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(stack);
+        }
         player.startUsingItem(hand);
-        return InteractionResultHolder.consume(player.getItemInHand(hand));
+        return InteractionResultHolder.consume(stack);
     }
 
     @Override
@@ -55,13 +61,14 @@ public class ButterBeaconItem extends Item {
         Vec3 origin = user.getEyePosition().add(user.getLookAngle().scale(0.8));
         Vec3 dir = user.getLookAngle().normalize();
 
-        // Wide spraying beacon stream of golden butter
         for (double dist = 1.2; dist <= RANGE; dist += 1.4) {
             Vec3 p = origin.add(dir.scale(dist));
             double spread = 0.25 + (dist / RANGE) * 0.9;
-            serverLevel.sendParticles(ParticleTypes.FALLING_HONEY, p.x, p.y, p.z, 3, spread, spread * 0.7, spread, 0.02);
+            serverLevel.sendParticles(ParticleTypes.FALLING_HONEY, p.x, p.y, p.z, 3, spread, spread * 0.7, spread,
+                    0.02);
             if (used % 2 == 0 && ((int) dist) % 3 == 0) {
-                serverLevel.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, spread * 0.4, spread * 0.4, spread * 0.4, 0.01);
+                serverLevel.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, spread * 0.4, spread * 0.4,
+                        spread * 0.4, 0.01);
             }
         }
 
@@ -101,8 +108,30 @@ public class ButterBeaconItem extends Item {
 
             if (user instanceof Player player && !player.getAbilities().instabuild) {
                 EquipmentSlot slot = player.getUsedItemHand() == InteractionHand.MAIN_HAND
-                        ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+                        ? EquipmentSlot.MAINHAND
+                        : EquipmentSlot.OFFHAND;
                 stack.hurtAndBreak(1, player, slot);
+            }
+        }
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
+        applyCooldown(level, livingEntity);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
+        applyCooldown(level, livingEntity);
+        return stack;
+    }
+
+    private void applyCooldown(Level level, LivingEntity entity) {
+        if (entity instanceof Player player) {
+            player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
+            if (!level.isClientSide) {
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.7F, 1.15F);
             }
         }
     }

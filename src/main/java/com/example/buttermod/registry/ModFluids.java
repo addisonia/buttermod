@@ -1,6 +1,7 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.fluid.HotCreamFluid;
 import com.example.buttermod.fluid.LiquidMilkFluid;
 import com.example.buttermod.fluid.MeltedButterFluid;
 import net.minecraft.core.Registry;
@@ -27,6 +28,16 @@ public final class ModFluids {
             BuiltInRegistries.FLUID,
             ButterMod.id("flowing_liquid_milk"),
             new LiquidMilkFluid.Flowing());
+
+    public static final FlowingFluid HOT_CREAM = Registry.register(
+            BuiltInRegistries.FLUID,
+            ButterMod.id("hot_cream"),
+            new HotCreamFluid.Source());
+
+    public static final FlowingFluid FLOWING_HOT_CREAM = Registry.register(
+            BuiltInRegistries.FLUID,
+            ButterMod.id("flowing_hot_cream"),
+            new HotCreamFluid.Flowing());
 
     public static void register() {}
 

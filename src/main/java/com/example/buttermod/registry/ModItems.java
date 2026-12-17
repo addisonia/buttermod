@@ -26,13 +26,14 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.UseAnim;
 import com.example.buttermod.item.ButterBeaconItem;
 import net.minecraft.world.item.Rarity;
+import com.example.buttermod.item.ButterballItem;
 
 public final class ModItems {
         public static final Item BUTTER_STICK = register("butter_stick",
                         new ButterStickItem(new Item.Properties()));
 
         public static final Item BUTTERBALL = register("butterball",
-                        new Item(new Item.Properties()));
+                        new ButterballItem(new Item.Properties()));
 
         public static final Item BUTTER_GEM = register("butter_gem",
                         new Item(new Item.Properties()));
@@ -174,6 +175,71 @@ public final class ModItems {
 
         public static final Item BUTTER_BUG_SPAWN_EGG = register("butter_bug_spawn_egg",
                         new SpawnEggItem(ModEntities.BUTTER_BUG, 0xF5C838, 0x6E4712, new Item.Properties()));
+
+        public static final Item WHOLE_MILK_BUCKET = register("whole_milk_bucket",
+                        new BucketItem(ModFluids.LIQUID_MILK,
+                                        new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+        public static final Item HOT_CREAM_BUCKET = register("hot_cream_bucket",
+                        new BucketItem(ModFluids.HOT_CREAM,
+                                        new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+        public static final Item BUTTER_BOTTLE = register("butter_bottle",
+                        new Item(new Item.Properties()
+                                        .craftRemainder(Items.GLASS_BOTTLE)
+                                        .stacksTo(16)
+                                        .food(new FoodProperties.Builder()
+                                                        .nutrition(4)
+                                                        .saturationModifier(0.45F)
+                                                        .alwaysEdible()
+                                                        .usingConvertsTo(Items.GLASS_BOTTLE)
+                                                        .effect(new MobEffectInstance(ModEffects.BUTTERED, 200, 0),
+                                                                        0.5F)
+                                                        .build())) {
+                                @Override
+                                public UseAnim getUseAnimation(ItemStack stack) {
+                                        return UseAnim.DRINK;
+                                }
+
+                                @Override
+                                public SoundEvent getEatingSound() {
+                                        return SoundEvents.HONEY_DRINK;
+                                }
+                        });
+
+        public static final Item DEEP_FRIED_BEEF = register("deep_fried_beef",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(10).saturationModifier(0.95F).build())));
+
+        public static final Item DEEP_FRIED_PORKCHOP = register("deep_fried_porkchop",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(10).saturationModifier(0.95F).build())));
+
+        public static final Item DEEP_FRIED_CHICKEN = register("deep_fried_chicken",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(8).saturationModifier(0.85F).build())));
+
+        public static final Item DEEP_FRIED_MUTTON = register("deep_fried_mutton",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(8).saturationModifier(0.9F).build())));
+
+        public static final Item DEEP_FRIED_RABBIT = register("deep_fried_rabbit",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(7).saturationModifier(0.85F).build())));
+
+        public static final Item DEEP_FRIED_FISH = register("deep_fried_fish",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(8).saturationModifier(0.85F).build())));
+
+        public static final Item DEEP_FRIED_BUTTERFISH = register("deep_fried_butterfish",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(9).saturationModifier(0.95F).build())));
+
+        public static final Item CREAM_CROW_SPAWN_EGG = register("cream_crow_spawn_egg",
+                        new SpawnEggItem(ModEntities.CREAM_CROW, 0xFFFDF5, 0xF5C22B, new Item.Properties()));
+
+        public static final Item FATTY_FALCON_SPAWN_EGG = register("fatty_falcon_spawn_egg",
+                        new SpawnEggItem(ModEntities.FATTY_FALCON, 0x7A786E, 0xF0C946, new Item.Properties()));
 
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);

@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "buttermod:deep_fried_chicken"
+    },
+    "title": "Deep Fried",
+    "description": "Jump straight into a steaming Hot Creams spring.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

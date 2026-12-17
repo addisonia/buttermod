@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "buttermod:butter_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 84729104,
+    "spacing": 14,
+    "separation": 6
+  }
+}

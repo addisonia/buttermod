@@ -11,10 +11,14 @@ import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFeatures;
 import com.example.buttermod.registry.ModFluids;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModStructures;
+
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.example.buttermod.util.ButterInteractions;
 import com.example.buttermod.util.ModAdvancements;
 
 public class ButterMod implements ModInitializer {
@@ -36,10 +40,12 @@ public class ButterMod implements ModInitializer {
         ModItems.register();
         ModCauldronInteractions.register();
         ModFeatures.register();
+        ModStructures.register();
         ModCreativeTabs.register();
         ButterPortalHelper.registerPoi();
         ButterPortalHelper.registerIgnitionEvent();
         ModAdvancements.registerEvents();
+        ButterInteractions.register();
 
         LOGGER.info("Loaded Butter Mod!");
     }

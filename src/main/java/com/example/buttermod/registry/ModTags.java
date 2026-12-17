@@ -19,6 +19,10 @@ public final class ModTags {
     public static final class Fluids {
         public static final TagKey<Fluid> MELTED_BUTTER =
                 TagKey.create(Registries.FLUID, ButterMod.id("melted_butter"));
+        public static final TagKey<Fluid> WHOLE_MILK =
+                TagKey.create(Registries.FLUID, ButterMod.id("whole_milk"));
+        public static final TagKey<Fluid> HOT_CREAM =
+                TagKey.create(Registries.FLUID, ButterMod.id("hot_cream"));
 
         private Fluids() {}
     }

@@ -76,6 +76,19 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.BUTTER_SLUG_SPAWN_EGG);
                         output.accept(ModItems.SLIMER_SPAWN_EGG);
                         output.accept(ModItems.MEGA_SLIMER_SPAWN_EGG);
+
+                        output.accept(ModItems.BUTTER_BOTTLE);
+                        output.accept(ModItems.WHOLE_MILK_BUCKET);
+                        output.accept(ModItems.HOT_CREAM_BUCKET);
+                        output.accept(ModItems.DEEP_FRIED_BEEF);
+                        output.accept(ModItems.DEEP_FRIED_PORKCHOP);
+                        output.accept(ModItems.DEEP_FRIED_CHICKEN);
+                        output.accept(ModItems.DEEP_FRIED_MUTTON);
+                        output.accept(ModItems.DEEP_FRIED_RABBIT);
+                        output.accept(ModItems.DEEP_FRIED_FISH);
+                        output.accept(ModItems.DEEP_FRIED_BUTTERFISH);
+                        output.accept(ModItems.CREAM_CROW_SPAWN_EGG);
+                        output.accept(ModItems.FATTY_FALCON_SPAWN_EGG);
                     })
                     .build());
 

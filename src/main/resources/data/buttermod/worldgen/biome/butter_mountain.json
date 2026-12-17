@@ -25,7 +25,20 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "buttermod:cream_crow",
+        "weight": 16,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],
@@ -42,9 +55,7 @@
   "features": [
     [],
     [],
-    [
-      "buttermod:butter_temple"
-    ],
+    [],
     [],
     [],
     [],

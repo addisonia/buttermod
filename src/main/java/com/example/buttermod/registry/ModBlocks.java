@@ -26,6 +26,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import com.example.buttermod.block.HotCreamLiquidBlock;
 
 public final class ModBlocks {
         // 40% fall damage mitigation
@@ -232,6 +233,19 @@ public final class ModBlocks {
                                                         .replaceable()
                                                         .noCollission()
                                                         .strength(100.0F)
+                                                        .pushReaction(PushReaction.DESTROY)
+                                                        .noLootTable()
+                                                        .liquid()
+                                                        .sound(SoundType.EMPTY)));
+
+        public static final LiquidBlock HOT_CREAM = registerWithoutItem("hot_cream",
+                        new HotCreamLiquidBlock(ModFluids.HOT_CREAM,
+                                        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                                                        .mapColor(MapColor.SAND)
+                                                        .replaceable()
+                                                        .noCollission()
+                                                        .strength(100.0F)
+                                                        .lightLevel(state -> 7)
                                                         .pushReaction(PushReaction.DESTROY)
                                                         .noLootTable()
                                                         .liquid()

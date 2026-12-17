@@ -5,8 +5,10 @@ import com.example.buttermod.worldgen.ButterCaveFormationFeature;
 import com.example.buttermod.worldgen.ButterTempleFeature;
 import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
+import com.example.buttermod.worldgen.FloatingButterIslandFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
 import com.example.buttermod.worldgen.HighElevationMilkFeature;
+import com.example.buttermod.worldgen.HotSpringFeature;
 import com.example.buttermod.worldgen.SaltySpineFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,42 +16,54 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public final class ModFeatures {
-    public static final Feature<NoneFeatureConfiguration> CREAM_SPIRE = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("cream_spire"),
-            new CreamSpireFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> CREAM_SPIRE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("cream_spire"),
+                        new CreamSpireFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> GIANT_BUTTER_BLOCK = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("giant_butter_block"),
-            new GiantButterBlockFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> GIANT_BUTTER_BLOCK = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("giant_butter_block"),
+                        new GiantButterBlockFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> BUTTER_CAVE_FORMATION = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("butter_cave_formation"),
-            new ButterCaveFormationFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> BUTTER_CAVE_FORMATION = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("butter_cave_formation"),
+                        new ButterCaveFormationFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> CARBONIFEROUS_BUTTER_TREE = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("carboniferous_butter_tree"),
-            new CarboniferousButterTreeFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> CARBONIFEROUS_BUTTER_TREE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("carboniferous_butter_tree"),
+                        new CarboniferousButterTreeFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> BUTTER_TEMPLE = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("butter_temple"),
-            new ButterTempleFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> BUTTER_TEMPLE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("butter_temple"),
+                        new ButterTempleFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> SALTY_SPINE = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("salty_spine"),
-            new SaltySpineFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> SALTY_SPINE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("salty_spine"),
+                        new SaltySpineFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final Feature<NoneFeatureConfiguration> HIGH_ELEVATION_MILK = Registry.register(
-            BuiltInRegistries.FEATURE,
-            ButterMod.id("high_elevation_milk"),
-            new HighElevationMilkFeature(NoneFeatureConfiguration.CODEC));
+        public static final Feature<NoneFeatureConfiguration> HIGH_ELEVATION_MILK = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("high_elevation_milk"),
+                        new HighElevationMilkFeature(NoneFeatureConfiguration.CODEC));
 
-    public static void register() {}
+        public static final Feature<NoneFeatureConfiguration> HOT_SPRING = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("hot_spring"),
+                        new HotSpringFeature(NoneFeatureConfiguration.CODEC));
 
-    private ModFeatures() {}
+        public static final Feature<NoneFeatureConfiguration> FLOATING_BUTTER_ISLAND = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("floating_butter_island"),
+                        new FloatingButterIslandFeature(NoneFeatureConfiguration.CODEC));
+
+        public static void register() {
+        }
+
+        private ModFeatures() {
+        }
 }

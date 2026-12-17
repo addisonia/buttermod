@@ -1,0 +1,6 @@
+{
+  "type": "buttermod:butter_temple",
+  "biomes": "#buttermod:has_structure/butter_temple",
+  "step": "surface_structures",
+  "spawn_overrides": {}
+}
