@@ -3,8 +3,8 @@
   "id": "buttermod",
   "version": "${version}",
   "name": "Butter Mod",
-  "description": "Adds the Butter Dimension with Butter Bay, Creamy Cliffs, and Margarine Meadows.",
-  "authors": ["You"],
+  "description": "epic minecraft mod which adds butter, a butter dimension, and a butter boss among other things",
+  "authors": ["Addisonia"],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {

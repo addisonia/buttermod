@@ -5,6 +5,7 @@ import com.example.buttermod.block.ButterPortalBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
 import com.example.buttermod.block.MeltedButterLiquidBlock;
+import com.example.buttermod.block.MilkCauldronBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffects;

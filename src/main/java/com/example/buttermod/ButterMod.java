@@ -7,6 +7,8 @@ import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFeatures;
 import com.example.buttermod.registry.ModFluids;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModBlockEntities;
+import com.example.buttermod.registry.ModCauldronInteractions;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
