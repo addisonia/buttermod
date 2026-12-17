@@ -7,7 +7,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:porkchop",
+          "name": "buttermod:marinated_porkchop",
           "functions": [
             {
               "function": "minecraft:set_count",

@@ -3,12 +3,15 @@ package com.example.buttermod.registry;
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.worldgen.ButterCaveFormationFeature;
 import com.example.buttermod.worldgen.ButterTempleFeature;
+import com.example.buttermod.worldgen.ButterscotchArchFeature;
 import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
+import com.example.buttermod.worldgen.ColdCreamSurfaceFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
 import com.example.buttermod.worldgen.FloatingButterIslandFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
 import com.example.buttermod.worldgen.HighElevationMilkFeature;
 import com.example.buttermod.worldgen.HotSpringFeature;
+import com.example.buttermod.worldgen.IceCreamBlobFeature;
 import com.example.buttermod.worldgen.SaltySpineFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -60,6 +63,21 @@ public final class ModFeatures {
                         BuiltInRegistries.FEATURE,
                         ButterMod.id("floating_butter_island"),
                         new FloatingButterIslandFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> COLD_CREAM_SURFACE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("cold_cream_surface"),
+                        new ColdCreamSurfaceFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> ICE_CREAM_BLOB = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("ice_cream_blob"),
+                        new IceCreamBlobFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> BUTTERSCOTCH_ARCH = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("butterscotch_arch"),
+                        new ButterscotchArchFeature(NoneFeatureConfiguration.CODEC));
 
         public static void register() {
         }

@@ -1,0 +1,85 @@
+{
+  "has_precipitation": false,
+  "temperature": -0.5,
+  "downfall": 0.6,
+  "effects": {
+    "sky_color": 13627391,
+    "fog_color": 15726847,
+    "water_color": 16774100,
+    "water_fog_color": 14404520,
+    "grass_color": 12247240,
+    "foliage_color": 11524290,
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.028
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:slimy_stag",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [
+      {
+        "type": "buttermod:oily_otter",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ]
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:butterscotch_arch"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter",
+      "buttermod:ice_cream_blob"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:cold_cream_surface"
+    ]
+  ]
+}

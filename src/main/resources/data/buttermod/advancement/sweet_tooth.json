@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "buttermod:ice_cream"
+    },
+    "title": "Sweet Tooth",
+    "description": "Eat 20 sugar equivalents within 2 hours and contract Type 2 Diabetes.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

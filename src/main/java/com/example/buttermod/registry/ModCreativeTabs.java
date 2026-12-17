@@ -97,6 +97,22 @@ public final class ModCreativeTabs {
 
                         output.accept(ModItems.GREASY_SADDLE);
                         output.accept(ModItems.BUTTER_HOG_SPAWN_EGG);
+
+                        output.accept(ModBlocks.FROZEN_BUTTER);
+                        output.accept(ModBlocks.WHIPPED_CREAM_LAYER);
+                        output.accept(ModBlocks.ICE_CREAM_BLOCK);
+                        output.accept(ModBlocks.BUTTERSCOTCH_BLOCK);
+                        output.accept(ModItems.BUTTERBOY_COMPASS);
+                        output.accept(ModItems.HEAVY_CREAM_BUCKET);
+                        output.accept(ModItems.MARINATED_PORKCHOP);
+                        output.accept(ModItems.COOKED_MARINATED_PORKCHOP);
+                        output.accept(ModItems.BUTTERY_VENISON);
+                        output.accept(ModItems.COOKED_BUTTERY_VENISON);
+                        output.accept(ModItems.ICE_CREAM);
+                        output.accept(ModItems.BUTTERSCOTCH);
+                        output.accept(ModItems.LARD_LEECH_SPAWN_EGG);
+                        output.accept(ModItems.OILY_OTTER_SPAWN_EGG);
+                        output.accept(ModItems.SLIMY_STAG_SPAWN_EGG);
                     })
                     .build());
 

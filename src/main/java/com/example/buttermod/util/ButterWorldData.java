@@ -22,16 +22,20 @@ import java.util.UUID;
 
 public class ButterWorldData extends SavedData {
     private static final String DATA_NAME = "buttermod_world_data";
-    public static final long TWO_HOURS_TICKS = 144_000L; // 2 * 60 * 60 * 20
+    public static final long TWO_HOURS_TICKS = 144_000L; // 2 hours in game ticks
 
     public static class PlayerHealthRecord {
         public int consecutiveButters = 0;
-        public int heartDiseaseLevel = 0; // 0 = none, 1 = I, 2 = II, 3 = III
+        public int heartDiseaseLevel = 0; // 0 = none, 1..5 = Heart Disease I..V
         public int minuteTickCounter = 0;
-        public final List<long[]> intakeHistory = new ArrayList<>(); // [gameTime, butterPoints]
+        public boolean hasType2Diabetes = false;
+        // [gameTime, cholesterolPoints] where 6 points = 1 deep-fried food equivalent
+        public final List<long[]> intakeHistory = new ArrayList<>();
+        // [gameTime, sugarEquivalents]
+        public final List<long[]> sugarHistory = new ArrayList<>();
 
-        public void pruneOld(long now) {
-            Iterator<long[]> it = this.intakeHistory.iterator();
+        public void pruneOld(List<long[]> list, long now) {
+            Iterator<long[]> it = list.iterator();
             while (it.hasNext()) {
                 if (now - it.next()[0] > TWO_HOURS_TICKS) {
                     it.remove();
@@ -39,10 +43,19 @@ public class ButterWorldData extends SavedData {
             }
         }
 
-        public int totalPoints(long now) {
-            pruneOld(now);
+        public int totalCholesterolPoints(long now) {
+            pruneOld(this.intakeHistory, now);
             int sum = 0;
             for (long[] entry : this.intakeHistory) {
+                sum += (int) entry[1];
+            }
+            return sum;
+        }
+
+        public int totalSugarPoints(long now) {
+            pruneOld(this.sugarHistory, now);
+            int sum = 0;
+            for (long[] entry : this.sugarHistory) {
                 sum += (int) entry[1];
             }
             return sum;
@@ -51,6 +64,10 @@ public class ButterWorldData extends SavedData {
 
     private final Map<UUID, PlayerHealthRecord> playerHealth = new HashMap<>();
     private final Set<UUID> butterDimVisitors = new HashSet<>();
+    private final Set<UUID> compassRecipients = new HashSet<>();
+
+    @Nullable
+    public BlockPos lastButterBoyPos = null;
 
     // Active Butter Boy vengeance event
     public boolean revengeActive = false;
@@ -75,6 +92,21 @@ public class ButterWorldData extends SavedData {
             this.setDirty();
         }
         return firstTime;
+    }
+
+    public boolean markReceivedCompass(UUID uuid) {
+        boolean firstTime = this.compassRecipients.add(uuid);
+        if (firstTime) {
+            this.setDirty();
+        }
+        return firstTime;
+    }
+
+    public void updateButterBoyPos(BlockPos pos) {
+        if (this.lastButterBoyPos == null || !this.lastButterBoyPos.equals(pos)) {
+            this.lastButterBoyPos = pos.immutable();
+            this.setDirty();
+        }
     }
 
     public void startButterBoyRevenge(BlockPos deathPos, List<UUID> wormIds) {
@@ -102,6 +134,7 @@ public class ButterWorldData extends SavedData {
             pt.putInt("Streak", rec.consecutiveButters);
             pt.putInt("HDLevel", rec.heartDiseaseLevel);
             pt.putInt("MinTick", rec.minuteTickCounter);
+            pt.putBoolean("Diabetes", rec.hasType2Diabetes);
 
             ListTag hist = new ListTag();
             for (long[] h : rec.intakeHistory) {
@@ -111,6 +144,15 @@ public class ButterWorldData extends SavedData {
                 hist.add(ht);
             }
             pt.put("History", hist);
+
+            ListTag sHist = new ListTag();
+            for (long[] h : rec.sugarHistory) {
+                CompoundTag ht = new CompoundTag();
+                ht.putLong("T", h[0]);
+                ht.putInt("P", (int) h[1]);
+                sHist.add(ht);
+            }
+            pt.put("SugarHistory", sHist);
             playersTag.add(pt);
         }
         tag.put("Players", playersTag);
@@ -120,6 +162,18 @@ public class ButterWorldData extends SavedData {
             visitors.add(StringTag.valueOf(u.toString()));
         }
         tag.put("Visitors", visitors);
+
+        ListTag compasses = new ListTag();
+        for (UUID u : this.compassRecipients) {
+            compasses.add(StringTag.valueOf(u.toString()));
+        }
+        tag.put("Compasses", compasses);
+
+        if (this.lastButterBoyPos != null) {
+            tag.putInt("BoyX", this.lastButterBoyPos.getX());
+            tag.putInt("BoyY", this.lastButterBoyPos.getY());
+            tag.putInt("BoyZ", this.lastButterBoyPos.getZ());
+        }
 
         tag.putBoolean("RevengeActive", this.revengeActive);
         if (this.butterBoyRespawnPos != null) {
@@ -147,11 +201,17 @@ public class ButterWorldData extends SavedData {
             rec.consecutiveButters = pt.getInt("Streak");
             rec.heartDiseaseLevel = pt.getInt("HDLevel");
             rec.minuteTickCounter = pt.getInt("MinTick");
+            rec.hasType2Diabetes = pt.getBoolean("Diabetes");
 
             ListTag hist = pt.getList("History", Tag.TAG_COMPOUND);
             for (int j = 0; j < hist.size(); j++) {
                 CompoundTag ht = hist.getCompound(j);
                 rec.intakeHistory.add(new long[]{ht.getLong("T"), ht.getInt("P")});
+            }
+            ListTag sHist = pt.getList("SugarHistory", Tag.TAG_COMPOUND);
+            for (int j = 0; j < sHist.size(); j++) {
+                CompoundTag ht = sHist.getCompound(j);
+                rec.sugarHistory.add(new long[]{ht.getLong("T"), ht.getInt("P")});
             }
         }
 
@@ -160,6 +220,17 @@ public class ButterWorldData extends SavedData {
             try {
                 data.butterDimVisitors.add(UUID.fromString(visitors.getString(i)));
             } catch (IllegalArgumentException ignored) {}
+        }
+
+        ListTag compasses = tag.getList("Compasses", Tag.TAG_STRING);
+        for (int i = 0; i < compasses.size(); i++) {
+            try {
+                data.compassRecipients.add(UUID.fromString(compasses.getString(i)));
+            } catch (IllegalArgumentException ignored) {}
+        }
+
+        if (tag.contains("BoyX")) {
+            data.lastButterBoyPos = new BlockPos(tag.getInt("BoyX"), tag.getInt("BoyY"), tag.getInt("BoyZ"));
         }
 
         data.revengeActive = tag.getBoolean("RevengeActive");

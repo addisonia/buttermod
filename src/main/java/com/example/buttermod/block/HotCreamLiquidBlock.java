@@ -79,6 +79,14 @@ public class HotCreamLiquidBlock extends LiquidBlock {
         }
         if (food == ModItems.RAW_BUTTERFISH)
             return ModItems.DEEP_FRIED_BUTTERFISH;
+        if (food == Items.BEEF || food == Items.COOKED_BEEF
+                || food == ModItems.BUTTERY_VENISON || food == ModItems.COOKED_BUTTERY_VENISON) {
+            return ModItems.DEEP_FRIED_BEEF;
+        }
+        if (food == Items.PORKCHOP || food == Items.COOKED_PORKCHOP
+                || food == ModItems.MARINATED_PORKCHOP || food == ModItems.COOKED_MARINATED_PORKCHOP) {
+            return ModItems.DEEP_FRIED_PORKCHOP;
+        }
         return null;
     }
 }

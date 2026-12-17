@@ -6,6 +6,8 @@
     "buttermod:liquid_milk",
     "buttermod:flowing_liquid_milk",
     "buttermod:hot_cream",
-    "buttermod:flowing_hot_cream"
+    "buttermod:flowing_hot_cream",
+    "buttermod:heavy_cream",
+    "buttermod:flowing_heavy_cream"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "buttermod:butterscotch"
+    },
+    {
+      "item": "buttermod:butterscotch"
+    },
+    {
+      "item": "buttermod:butterscotch"
+    }
+  ],
+  "result": {
+    "id": "buttermod:butterscotch_block",
+    "count": 1
+  }
+}

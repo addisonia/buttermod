@@ -40,7 +40,7 @@
       },
       {
         "type": "buttermod:grease_guardian",
-        "weight": 2,
+        "weight": 5,
         "minCount": 1,
         "maxCount": 1
       }

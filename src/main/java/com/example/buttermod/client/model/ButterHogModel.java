@@ -52,20 +52,20 @@ public class ButterHogModel extends HierarchicalModel<ButterHogEntity> {
                         .texOffs(0, 0)
                         .addBox(-9.0F, -12.0F, -12.0F, 18.0F, 13.0F, 24.0F)
                         .texOffs(0, 38)
-                        .addBox(-6.0F, -15.5F, -9.0F, 12.0F, 4.0F, 10.0F)
+                        .addBox(-6.0F, -15.5F, -10.0F, 12.0F, 4.0F, 9.0F)
                         .texOffs(48, 38)
                         .addBox(-7.5F, 0.5F, -8.0F, 15.0F, 3.0F, 16.0F),
                 PartPose.offset(0.0F, 14.0F, 0.0F));
 
-        // Two-seater Greasy Saddle (only visible when saddled!)
+        // Two-seater Greasy Saddle with non-coplanar backrests (zero back-end aliasing/Z-fighting)
         body.addOrReplaceChild("saddle",
                 CubeListBuilder.create()
                         .texOffs(0, 58)
-                        .addBox(-9.5F, -12.8F, -8.5F, 19.0F, 6.0F, 18.0F)
+                        .addBox(-9.6F, -12.8F, -8.5F, 19.2F, 6.0F, 18.0F)
                         .texOffs(76, 58)
-                        .addBox(-6.5F, -15.0F, -1.0F, 13.0F, 2.5F, 3.0F)
+                        .addBox(-6.5F, -15.3F, 0.4F, 13.0F, 2.5F, 2.5F)
                         .texOffs(76, 66)
-                        .addBox(-6.5F, -15.0F, 7.0F, 13.0F, 2.5F, 2.5F),
+                        .addBox(-6.5F, -15.3F, 6.4F, 13.0F, 2.5F, 2.5F),
                 PartPose.ZERO);
 
         // Weird broad hog-hippo head + big bulbous snout + curved golden-butter tusks
@@ -99,7 +99,6 @@ public class ButterHogModel extends HierarchicalModel<ButterHogEntity> {
                         .addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 7.0F),
                 PartPose.offsetAndRotation(0.0F, -6.0F, 12.0F, -0.45F, 0.0F, 0.0F));
 
-        // Four chunky butter-hooved legs
         root.addOrReplaceChild("front_left_leg",
                 CubeListBuilder.create()
                         .texOffs(0, 108)
@@ -146,7 +145,6 @@ public class ButterHogModel extends HierarchicalModel<ButterHogEntity> {
         this.frontRightLeg.xRot = -walk;
         this.backLeftLeg.xRot = -walk;
 
-        // Floppy ear jiggle & tail wag
         float flop = Mth.sin(ageInTicks * 0.16F) * 0.12F + limbSwingAmount * 0.25F * Mth.sin(limbSwing * 0.65F);
         this.leftEar.zRot = 0.45F + flop;
         this.rightEar.zRot = -0.45F - flop;

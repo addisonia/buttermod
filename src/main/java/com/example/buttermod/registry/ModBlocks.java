@@ -10,6 +10,8 @@ import com.example.buttermod.block.ButtergrassBlock;
 import com.example.buttermod.block.CushionedButterBlock;
 import com.example.buttermod.block.MeltedButterLiquidBlock;
 import com.example.buttermod.block.MilkCauldronBlock;
+import com.example.buttermod.block.WhippedCreamLayerBlock;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -269,6 +272,50 @@ public final class ModBlocks {
 
         public static final Block SPOILED_MILK_CAULDRON = registerWithoutItem("spoiled_milk_cauldron",
                         new MilkCauldronBlock.SpoiledMilk(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+
+        public static final Block FROZEN_BUTTER = registerWithItem("frozen_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.ICE)
+                                        .strength(1.1F, 2.0F)
+                                        .friction(0.96F)
+                                        .sound(SoundType.GLASS)));
+
+        public static final Block WHIPPED_CREAM_LAYER = registerWithItem("whipped_cream_layer",
+                        new WhippedCreamLayerBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SNOW)
+                                        .replaceable()
+                                        .forceSolidOff()
+                                        .randomTicks()
+                                        .strength(0.15F)
+                                        .sound(SoundType.SNOW)
+                                        .isViewBlocking((state, level,
+                                                        pos) -> state.getValue(SnowLayerBlock.LAYERS) >= 8)
+                                        .pushReaction(PushReaction.DESTROY)));
+
+        public static final Block ICE_CREAM_BLOCK = registerWithItem("ice_cream_block",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SNOW)
+                                        .strength(0.45F, 0.6F)
+                                        .sound(SoundType.SNOW)));
+
+        public static final Block BUTTERSCOTCH_BLOCK = registerWithItem("butterscotch_block",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_ORANGE)
+                                        .strength(1.3F, 3.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.CALCITE)));
+
+        public static final LiquidBlock HEAVY_CREAM = registerWithoutItem("heavy_cream",
+                        new MeltedButterLiquidBlock(ModFluids.HEAVY_CREAM,
+                                        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                                                        .mapColor(MapColor.SNOW)
+                                                        .replaceable()
+                                                        .noCollission()
+                                                        .strength(100.0F)
+                                                        .pushReaction(PushReaction.DESTROY)
+                                                        .noLootTable()
+                                                        .liquid()
+                                                        .sound(SoundType.EMPTY)));
 
         private static <T extends Block> T registerWithItem(String name, T block) {
                 T registered = registerWithoutItem(name, block);

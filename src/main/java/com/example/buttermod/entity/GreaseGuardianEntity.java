@@ -33,8 +33,8 @@ import java.util.EnumSet;
 import java.util.List;
 
 public class GreaseGuardianEntity extends PathfinderMob {
-    private static final EntityDataAccessor<Boolean> DATA_SWOOPING =
-            SynchedEntityData.defineId(GreaseGuardianEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_SWOOPING = SynchedEntityData
+            .defineId(GreaseGuardianEntity.class, EntityDataSerializers.BOOLEAN);
 
     public GreaseGuardianEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -77,7 +77,8 @@ public class GreaseGuardianEntity extends PathfinderMob {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {}
+    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    }
 
     @Override
     protected void positionRider(Entity passenger, MoveFunction moveFunction) {
@@ -132,19 +133,27 @@ public class GreaseGuardianEntity extends PathfinderMob {
     }
 
     public static boolean canGuardianSpawn(EntityType<GreaseGuardianEntity> type, ServerLevelAccessor level,
-                                           MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return false;
         }
-        if (random.nextInt(18) != 0 || pos.getY() < 105 || !serverLevel.isEmptyBlock(pos) || !serverLevel.canSeeSky(pos)) {
+        if (random.nextInt(6) != 0 || pos.getY() < 85 || !serverLevel.isEmptyBlock(pos)
+                || !serverLevel.canSeeSky(pos)) {
             return false;
         }
-        // Rare: at most 1 Grease Guardian per 180-block radius
-        return serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(180.0)).isEmpty();
+        return serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(96.0)).isEmpty();
     }
 
     private static boolean isValidTarget(GreaseGuardianEntity guardian, LivingEntity entity) {
-        if (entity == guardian || !entity.isAlive() || entity.isPassenger() || entity.isVehicle()) {
+        if (entity == guardian || !entity.isAlive() || entity.isVehicle()) {
+            return false;
+        }
+        // Already being carried by a Grease Guardian
+        if (entity.getVehicle() instanceof GreaseGuardianEntity) {
+            return false;
+        }
+        // Allow picking up players riding a Butter Hog (will detach them on grab)
+        if (entity.isPassenger() && !(entity instanceof Player && entity.getVehicle() instanceof ButterHogEntity)) {
             return false;
         }
         if (entity instanceof MrButtermanEntity || entity instanceof GreaseGuardianEntity) {
@@ -237,6 +246,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
                 }
 
                 if (dist <= 2.8) {
+                    if (this.target.isPassenger()) { this.target.stopRiding(); }
                     if (this.target.startRiding(this.guardian, true)) {
                         int groundY = this.guardian.level().getHeight(
                                 Heightmap.Types.MOTION_BLOCKING,
@@ -266,7 +276,8 @@ public class GreaseGuardianEntity extends PathfinderMob {
 
             double tx = this.anchorX + Math.cos(this.orbitAngle) * 26.0;
             double tz = this.anchorZ + Math.sin(this.orbitAngle) * 26.0;
-            int groundY = this.guardian.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(tx), Mth.floor(tz));
+            int groundY = this.guardian.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(tx),
+                    Mth.floor(tz));
             double ty = Mth.clamp(
                     Math.max(groundY, 110) + 26.0 + Math.sin(this.orbitAngle * 2.0) * 4.0,
                     125.0, this.guardian.level().getMaxBuildHeight() - 18.0);

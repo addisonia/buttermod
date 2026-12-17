@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.item.ButterboyCompassItem;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -96,26 +97,35 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         return false;
     }
 
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        // Publish live coordinates so every Butterboy Compass tracks Butter Boy
+        if (!this.level().isClientSide && this.tickCount % 10 == 0 && this.level().getServer() != null) {
+            ButterWorldData.get(this.level().getServer()).updateButterBoyPos(this.blockPosition());
+        }
+    }
+
     private void ensureOffers(ServerLevel serverLevel) {
         if (this.offersInitialized && !this.offers.isEmpty()) {
             return;
         }
         MerchantOffers built = new MerchantOffers();
 
-        // 5 Butter Ores or 5 Greasy Gems -> Buttery Map to Mr. Butterman
+        // 5 Butter Gems or 5 Greasy Gems -> Buttery Map to Mr. Butterman
         ItemStack map = ButteryMapHelper.createButteryMap(serverLevel, this.blockPosition());
         if (!map.isEmpty()) {
             built.add(new MerchantOffer(
-                    new ItemCost(ModBlocks.BUTTER_ORE.asItem(), 5),
+                    new ItemCost(ModItems.BUTTER_GEM, 5),
                     map.copy(), 12, 5, 0.05F));
             built.add(new MerchantOffer(
                     new ItemCost(ModItems.GREASY_GEM, 5),
                     map.copy(), 12, 5, 0.05F));
         }
 
-        // 8 Butter Ores or 8 Greasy Gems -> Greasy Saddle for 2-player Butter Hog riding
+        // 8 Butter Gems or 8 Greasy Gems -> Greasy Saddle (NOT Butter Ores!)
         built.add(new MerchantOffer(
-                new ItemCost(ModBlocks.BUTTER_ORE.asItem(), 8),
+                new ItemCost(ModItems.BUTTER_GEM, 8),
                 new ItemStack(ModItems.GREASY_SADDLE), 12, 5, 0.05F));
         built.add(new MerchantOffer(
                 new ItemCost(ModItems.GREASY_GEM, 8),
@@ -132,14 +142,30 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         }
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
             this.setHasTraded(true);
+
+            // Give each player a Butterboy Compass the very first time they interact with Butter Boy
+            if (serverLevel.getServer() != null) {
+                ButterWorldData data = ButterWorldData.get(serverLevel.getServer());
+                data.updateButterBoyPos(this.blockPosition());
+                if (data.markReceivedCompass(player.getUUID())) {
+                    ItemStack compass = new ItemStack(ModItems.BUTTERBOY_COMPASS);
+                    ButterboyCompassItem.updateTarget(compass, this.blockPosition());
+                    if (!player.getInventory().add(compass)) {
+                        player.drop(compass, false);
+                    }
+                    player.displayClientMessage(
+                            Component.literal("Here! take this so that you can always find me.")
+                                    .withStyle(ChatFormatting.GOLD),
+                            false);
+                }
+            }
+
             ensureOffers(serverLevel);
             this.setTradingPlayer(player);
             this.openTradingScreen(player, this.getDisplayName(), 1);
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
-
-    // --- Merchant implementation ---
 
     @Override
     public void setTradingPlayer(@Nullable Player tradingPlayer) {
@@ -203,8 +229,6 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
     public boolean isClientSide() {
         return this.level().isClientSide;
     }
-
-    // --- Death & 7 Giant Greasy Worms Revenge ---
 
     @Override
     public void die(DamageSource damageSource) {

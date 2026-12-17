@@ -15,6 +15,9 @@
     "buttermod:butter_block",
     "buttermod:salted_butter",
     "buttermod:hardened_salted_butter",
-    "buttermod:aged_salted_butter"
+    "buttermod:aged_salted_butter",
+    "buttermod:frozen_butter",
+    "buttermod:ice_cream_block",
+    "buttermod:butterscotch_block"
   ]
 }

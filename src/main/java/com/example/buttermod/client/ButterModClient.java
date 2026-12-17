@@ -27,6 +27,15 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import com.example.buttermod.client.model.LardLeechModel;
+import com.example.buttermod.client.model.OilyOtterModel;
+import com.example.buttermod.client.model.SlimyStagModel;
+import com.example.buttermod.registry.ModItems;
+import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.component.LodestoneTracker;
 
 public class ButterModClient implements ClientModInitializer {
         @Override
@@ -85,6 +94,35 @@ public class ButterModClient implements ClientModInitializer {
                 EntityModelLayerRegistry.registerModelLayer(ButterHogModel.LAYER_LOCATION,
                                 ButterHogModel::createBodyLayer);
                 EntityRendererRegistry.register(ModEntities.BUTTER_HOG, ButterHogRenderer::new);
+
+                EntityModelLayerRegistry.registerModelLayer(LardLeechModel.LAYER_LOCATION,
+                                LardLeechModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(OilyOtterModel.LAYER_LOCATION,
+                                OilyOtterModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(SlimyStagModel.LAYER_LOCATION,
+                                SlimyStagModel::createBodyLayer);
+
+                EntityRendererRegistry.register(ModEntities.LARD_LEECH, LardLeechRenderer::new);
+                EntityRendererRegistry.register(ModEntities.OILY_OTTER, OilyOtterRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SLIMY_STAG, SlimyStagRenderer::new);
+
+                FluidRenderHandlerRegistry.INSTANCE.register(
+                                ModFluids.HEAVY_CREAM,
+                                ModFluids.FLOWING_HEAVY_CREAM,
+                                SimpleFluidRenderHandler.coloredWater(0xFFF3D4));
+
+                BlockRenderLayerMap.INSTANCE.putFluids(
+                                RenderType.translucent(),
+                                ModFluids.HEAVY_CREAM,
+                                ModFluids.FLOWING_HEAVY_CREAM);
+
+                ItemProperties.register(
+                                ModItems.BUTTERBOY_COMPASS,
+                                ResourceLocation.withDefaultNamespace("angle"),
+                                new CompassItemPropertyFunction((level, stack, entity) -> {
+                                        LodestoneTracker tracker = stack.get(DataComponents.LODESTONE_TRACKER);
+                                        return tracker != null ? tracker.target().orElse(null) : null;
+                                }));
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
                                 ModFluids.MELTED_BUTTER,

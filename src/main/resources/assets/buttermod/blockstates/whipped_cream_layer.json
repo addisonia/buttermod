@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "layers=1": {
+      "model": "buttermod:block/whipped_cream_height2"
+    },
+    "layers=2": {
+      "model": "buttermod:block/whipped_cream_height4"
+    },
+    "layers=3": {
+      "model": "buttermod:block/whipped_cream_height6"
+    },
+    "layers=4": {
+      "model": "buttermod:block/whipped_cream_height8"
+    },
+    "layers=5": {
+      "model": "buttermod:block/whipped_cream_height10"
+    },
+    "layers=6": {
+      "model": "buttermod:block/whipped_cream_height12"
+    },
+    "layers=7": {
+      "model": "buttermod:block/whipped_cream_height14"
+    },
+    "layers=8": {
+      "model": "buttermod:block/whipped_cream_block"
+    }
+  }
+}

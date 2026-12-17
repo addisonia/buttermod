@@ -17,9 +17,12 @@ import com.example.buttermod.entity.CrustyKingEntity;
 import com.example.buttermod.entity.FattyFalconEntity;
 import com.example.buttermod.entity.GreaseGuardianEntity;
 import com.example.buttermod.entity.GreasyWormEntity;
+import com.example.buttermod.entity.LardLeechEntity;
 import com.example.buttermod.entity.MegaSlimerEntity;
 import com.example.buttermod.entity.MrButtermanEntity;
+import com.example.buttermod.entity.OilyOtterEntity;
 import com.example.buttermod.entity.SlimerEntity;
+import com.example.buttermod.entity.SlimyStagEntity;
 import com.example.buttermod.entity.ThrownButterballEntity;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -212,6 +215,33 @@ public final class ModEntities {
                                         .clientTrackingRange(10)
                                         .build(ButterMod.id("butter_hog").toString()));
 
+        public static final EntityType<LardLeechEntity> LARD_LEECH = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("lard_leech"),
+                        EntityType.Builder.of(LardLeechEntity::new, MobCategory.MONSTER)
+                                        .sized(0.65F, 0.35F)
+                                        .eyeHeight(0.2F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("lard_leech").toString()));
+
+        public static final EntityType<OilyOtterEntity> OILY_OTTER = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("oily_otter"),
+                        EntityType.Builder.of(OilyOtterEntity::new, MobCategory.WATER_CREATURE)
+                                        .sized(0.75F, 0.55F)
+                                        .eyeHeight(0.35F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("oily_otter").toString()));
+
+        public static final EntityType<SlimyStagEntity> SLIMY_STAG = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("slimy_stag"),
+                        EntityType.Builder.of(SlimyStagEntity::new, MobCategory.CREATURE)
+                                        .sized(1.05F, 1.8F)
+                                        .eyeHeight(1.5F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("slimy_stag").toString()));
+
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
@@ -230,6 +260,25 @@ public final class ModEntities {
                 FabricDefaultAttributeRegistry.register(GREASY_WORM, GreasyWormEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(GREASE_GUARDIAN, GreaseGuardianEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(BUTTER_HOG, ButterHogEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(LARD_LEECH, LardLeechEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(OILY_OTTER, OilyOtterEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SLIMY_STAG, SlimyStagEntity.createAttributes());
+
+                SpawnPlacements.register(
+                                LARD_LEECH,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                LardLeechEntity::canLeechSpawn);
+                SpawnPlacements.register(
+                                OILY_OTTER,
+                                SpawnPlacementTypes.IN_WATER,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                OilyOtterEntity::canOtterSpawn);
+                SpawnPlacements.register(
+                                SLIMY_STAG,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SlimyStagEntity::canStagSpawn);
 
                 SpawnPlacements.register(
                                 BUTTER_HOG,

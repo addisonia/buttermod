@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " # ",
+    "#G#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "buttermod:butter_gem"
+    }
+  },
+  "result": {
+    "id": "buttermod:butterboy_compass",
+    "count": 1
+  }
+}

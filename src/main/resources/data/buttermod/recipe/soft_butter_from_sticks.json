@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "buttermod:butter_stick"
+    }
+  },
+  "result": {
+    "id": "buttermod:soft_butter",
+    "count": 1
+  }
+}

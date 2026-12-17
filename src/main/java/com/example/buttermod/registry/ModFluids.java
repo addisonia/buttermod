@@ -1,6 +1,7 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.fluid.HeavyCreamFluid;
 import com.example.buttermod.fluid.HotCreamFluid;
 import com.example.buttermod.fluid.LiquidMilkFluid;
 import com.example.buttermod.fluid.MeltedButterFluid;
@@ -38,6 +39,16 @@ public final class ModFluids {
             BuiltInRegistries.FLUID,
             ButterMod.id("flowing_hot_cream"),
             new HotCreamFluid.Flowing());
+
+    public static final FlowingFluid HEAVY_CREAM = Registry.register(
+            BuiltInRegistries.FLUID,
+            ButterMod.id("heavy_cream"),
+            new HeavyCreamFluid.Source());
+
+    public static final FlowingFluid FLOWING_HEAVY_CREAM = Registry.register(
+            BuiltInRegistries.FLUID,
+            ButterMod.id("flowing_heavy_cream"),
+            new HeavyCreamFluid.Flowing());
 
     public static void register() {}
 
