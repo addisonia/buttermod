@@ -24,6 +24,8 @@ public final class ModTags {
                 TagKey.create(Registries.FLUID, ButterMod.id("whole_milk"));
         public static final TagKey<Fluid> HOT_CREAM =
                 TagKey.create(Registries.FLUID, ButterMod.id("hot_cream"));
+        public static final TagKey<Fluid> HEAVY_CREAM =
+                TagKey.create(Registries.FLUID, ButterMod.id("heavy_cream"));
 
         private Fluids() {}
     }

@@ -209,34 +209,6 @@ public final class ModItems {
                                 }
                         });
 
-        public static final Item DEEP_FRIED_BEEF = register("deep_fried_beef",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(10).saturationModifier(0.95F).build())));
-
-        public static final Item DEEP_FRIED_PORKCHOP = register("deep_fried_porkchop",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(10).saturationModifier(0.95F).build())));
-
-        public static final Item DEEP_FRIED_CHICKEN = register("deep_fried_chicken",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(8).saturationModifier(0.85F).build())));
-
-        public static final Item DEEP_FRIED_MUTTON = register("deep_fried_mutton",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(8).saturationModifier(0.9F).build())));
-
-        public static final Item DEEP_FRIED_RABBIT = register("deep_fried_rabbit",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(7).saturationModifier(0.85F).build())));
-
-        public static final Item DEEP_FRIED_FISH = register("deep_fried_fish",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(8).saturationModifier(0.85F).build())));
-
-        public static final Item DEEP_FRIED_BUTTERFISH = register("deep_fried_butterfish",
-                        new Item(new Item.Properties().food(new FoodProperties.Builder()
-                                        .nutrition(9).saturationModifier(0.95F).build())));
-
         public static final Item CREAM_COW_SPAWN_EGG = register("cream_cow_spawn_egg",
                         new SpawnEggItem(ModEntities.CREAM_COW, 0xD9A243, 0xFFF3CC, new Item.Properties()));
 
