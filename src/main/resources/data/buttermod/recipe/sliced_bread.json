@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "buttermod:butterknife"
+    }
+  ],
+  "result": {
+    "id": "buttermod:sliced_bread",
+    "count": 4
+  }
+}

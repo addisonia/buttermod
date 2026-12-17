@@ -38,6 +38,12 @@
         "weight": 14,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "buttermod:butter_slug",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -67,7 +73,9 @@
       "buttermod:ore_butter"
     ],
     [],
-    [],
+    [
+      "buttermod:high_elevation_milk"
+    ],
     [
       "buttermod:patch_buttergrass",
       "buttermod:patch_buttercup"

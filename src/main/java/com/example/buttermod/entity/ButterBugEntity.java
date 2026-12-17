@@ -3,6 +3,8 @@ package com.example.buttermod.entity;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.util.ButterArmorHelper;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -28,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import com.example.buttermod.util.ButterArmorHelper;
 
 public class ButterBugEntity extends Monster {
     public ButterBugEntity(EntityType<? extends Monster> entityType, Level level) {
@@ -60,8 +63,12 @@ public class ButterBugEntity extends Monster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        boolean hit = super.doHurtTarget(target);
-        if (hit && target instanceof LivingEntity living) {
+        float dmg = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (target instanceof LivingEntity living) {
+            dmg = ButterArmorHelper.scaleButterDamage(living, dmg);
+        }
+        boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
+        if (hit && target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
             living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 100, 0));
         }
         return hit;
@@ -93,7 +100,7 @@ public class ButterBugEntity extends Monster {
     }
 
     public static boolean canButterBugSpawn(EntityType<ButterBugEntity> type, ServerLevelAccessor level,
-                                            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         if (level.getDifficulty() == Difficulty.PEACEFUL || pos.getY() >= 60) {
             return false;
         }

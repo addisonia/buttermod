@@ -43,7 +43,8 @@ public class ButterknifeItem extends SwordItem {
                     player.drop(butterball, false);
                 }
                 EquipmentSlot slot = context.getHand() == InteractionHand.MAIN_HAND
-                        ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+                        ? EquipmentSlot.MAINHAND
+                        : EquipmentSlot.OFFHAND;
                 context.getItemInHand().hurtAndBreak(1, player, slot);
             }
 
@@ -62,5 +63,12 @@ public class ButterknifeItem extends SwordItem {
         }
 
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public ItemStack getRecipeRemainder(ItemStack stack) {
+        ItemStack copy = stack.copy();
+        copy.setDamageValue(copy.getDamageValue() + 1);
+        return copy.getDamageValue() >= copy.getMaxDamage() ? ItemStack.EMPTY : copy;
     }
 }

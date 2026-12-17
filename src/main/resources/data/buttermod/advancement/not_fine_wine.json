@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:spoiled_milk_bucket"
+    },
+    "title": "Not Fine Wine",
+    "description": "Scoop curdled spoiled milk out of a sun-baked cauldron.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

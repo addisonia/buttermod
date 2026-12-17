@@ -24,6 +24,8 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.UseAnim;
+import com.example.buttermod.item.ButterBeaconItem;
+import net.minecraft.world.item.Rarity;
 
 public final class ModItems {
         public static final Item BUTTER_STICK = register("butter_stick",
@@ -84,6 +86,39 @@ public final class ModItems {
                                         .nutrition(2)
                                         .saturationModifier(0.2F)
                                         .build())));
+
+        public static final Item SLICED_BREAD = register("sliced_bread",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(2)
+                                        .saturationModifier(0.3F)
+                                        .build())));
+
+        public static final Item TOAST = register("toast",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(4)
+                                        .saturationModifier(0.6F)
+                                        .build())));
+
+        public static final Item BUTTERED_TOAST = register("buttered_toast",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(8)
+                                        .saturationModifier(0.85F)
+                                        .build())));
+
+        public static final Item BUTTER_BEACON = register("butter_beacon",
+                        new ButterBeaconItem(new Item.Properties()
+                                        .stacksTo(1)
+                                        .durability(384)
+                                        .rarity(Rarity.EPIC)));
+
+        public static final Item BUTTER_SLUG_SPAWN_EGG = register("butter_slug_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_SLUG, 0xFFE36B, 0xC9901A, new Item.Properties()));
+
+        public static final Item SLIMER_SPAWN_EGG = register("slimer_spawn_egg",
+                        new SpawnEggItem(ModEntities.SLIMER, 0xF5E342, 0x8F8A24, new Item.Properties()));
+
+        public static final Item MEGA_SLIMER_SPAWN_EGG = register("mega_slimer_spawn_egg",
+                        new SpawnEggItem(ModEntities.MEGA_SLIMER, 0xA3981D, 0x3D320E, new Item.Properties()));
 
         public static final Item BUTTER_BUCKET = register("butter_bucket",
                         new Item(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));

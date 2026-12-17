@@ -36,14 +36,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
+import com.example.buttermod.util.ButterArmorHelper;
+import net.minecraft.server.level.ServerLevel;
 
 import java.util.EnumSet;
 
 public class ButteragonEntity extends WaterAnimal implements Enemy {
     private static final int BITE_ANIM_DURATION = 16;
 
-    private static final EntityDataAccessor<Integer> DATA_BITE_TICKS =
-            SynchedEntityData.defineId(ButteragonEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_BITE_TICKS = SynchedEntityData
+            .defineId(ButteragonEntity.class, EntityDataSerializers.INT);
 
     public ButteragonEntity(EntityType<? extends WaterAnimal> entityType, Level level) {
         super(entityType, level);
@@ -139,15 +141,37 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
     @Override
     public boolean doHurtTarget(Entity target) {
         this.triggerBiteAnimation();
-        boolean hit = super.doHurtTarget(target);
+        float dmg = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (target instanceof LivingEntity living) {
+            dmg = ButterArmorHelper.scaleButterDamage(living, dmg);
+        }
+        boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
             this.playSound(SoundEvents.RAVAGER_ATTACK, 1.15F, 0.55F);
-            if (target instanceof LivingEntity living) {
+            if (target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
                 living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 70, 0));
             }
         }
         return hit;
+    }
+
+    public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+        int seaLevel = serverLevel.getSeaLevel();
+        if (serverLevel.getDifficulty() == Difficulty.PEACEFUL
+                || random.nextInt(32) != 0
+                || pos.getY() < seaLevel - 46
+                || pos.getY() > seaLevel - 8
+                || !serverLevel.getFluidState(pos).is(FluidTags.WATER)
+                || !serverLevel.getFluidState(pos.above()).is(FluidTags.WATER)
+                || !serverLevel.getFluidState(pos.below()).is(FluidTags.WATER)) {
+            return false;
+        }
+        return serverLevel.getEntitiesOfClass(ButteragonEntity.class, new AABB(pos).inflate(72.0)).isEmpty();
     }
 
     @Override
@@ -187,22 +211,6 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
     @Override
     protected float getSoundVolume() {
         return 1.35F;
-    }
-
-public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
-                                             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        int seaLevel = level.getSeaLevel();
-        if (level.getDifficulty() == Difficulty.PEACEFUL
-                || random.nextInt(32) != 0
-                || pos.getY() < seaLevel - 46
-                || pos.getY() > seaLevel - 8
-                || !level.getFluidState(pos).is(FluidTags.WATER)
-                || !level.getFluidState(pos.above()).is(FluidTags.WATER)
-                || !level.getFluidState(pos.below()).is(FluidTags.WATER)) {
-            return false;
-        }
-        // Keep at most 1 Butteragon per 72-block radius
-        return level.getEntitiesOfClass(ButteragonEntity.class, new AABB(pos).inflate(72.0)).isEmpty();
     }
 
     private static class ButteragonHuntGoal extends Goal {

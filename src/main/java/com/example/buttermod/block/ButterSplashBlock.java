@@ -1,6 +1,7 @@
 package com.example.buttermod.block;
 
 import com.example.buttermod.registry.ModEffects;
+import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -61,10 +62,15 @@ public class ButterSplashBlock extends Block {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        entity.makeStuckInBlock(state, new Vec3(0.55, 0.9, 0.55));
+        // Full Butter Armor grants total immunity to sticky & slimy butter splatter effects
+        if (entity instanceof LivingEntity living && ButterArmorHelper.hasFullButterArmor(living)) {
+            return;
+        }
+        // Stickiness reduced by 50% compared to before (0.78 horizontal drag instead of 0.55)
+        entity.makeStuckInBlock(state, new Vec3(0.78, 0.96, 0.78));
         if (!level.isClientSide && entity instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, false, false));
-            living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 100, 0, false, false));
+            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0, false, false));
+            living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 80, 0, false, false));
         }
     }
 }

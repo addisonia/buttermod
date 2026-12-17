@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:buttered_toast"
+    },
+    "title": "I Could Eat This All Day",
+    "description": "Eat a crispy slice of Buttered Toast.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "eat_buttered_toast": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "buttermod:buttered_toast"
+        }
+      }
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

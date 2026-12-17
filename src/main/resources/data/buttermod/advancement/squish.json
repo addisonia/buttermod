@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:soft_butter"
+    },
+    "title": "squish",
+    "description": "Fall at least 50 blocks and land safely on Soft Butter.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:melted_butter_bucket"
+    },
+    "title": "Saturated Fatty",
+    "description": "Drown beneath a sea of Melted Butter.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

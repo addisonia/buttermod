@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "buttermod:toast"
+    },
+    {
+      "item": "buttermod:butterball"
+    }
+  ],
+  "result": {
+    "id": "buttermod:buttered_toast",
+    "count": 1
+  }
+}

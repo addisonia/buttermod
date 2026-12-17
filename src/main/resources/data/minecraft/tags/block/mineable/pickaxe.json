@@ -10,6 +10,8 @@
     "buttermod:condensed_butter",
     "buttermod:ultra_condensed_butter",
     "buttermod:carbonized_butter",
-    "buttermod:butter_ore"
+    "buttermod:butter_ore",
+    "buttermod:hardened_salted_butter",
+    "buttermod:aged_salted_butter"
   ]
 }

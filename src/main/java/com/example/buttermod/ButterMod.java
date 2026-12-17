@@ -15,6 +15,7 @@ import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.example.buttermod.util.ModAdvancements;
 
 public class ButterMod implements ModInitializer {
     public static final String MOD_ID = "buttermod";
@@ -38,6 +39,7 @@ public class ButterMod implements ModInitializer {
         ModCreativeTabs.register();
         ButterPortalHelper.registerPoi();
         ButterPortalHelper.registerIgnitionEvent();
+        ModAdvancements.registerEvents();
 
         LOGGER.info("Loaded Butter Mod!");
     }

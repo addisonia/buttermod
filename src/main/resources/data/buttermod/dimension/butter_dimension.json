@@ -157,7 +157,7 @@
           }
         },
         {
-          "biome": "buttermod:margarine_meadows",
+          "biome": "buttermod:salty_spines",
           "parameters": {
             "continentalness": [
               0.14,
@@ -165,6 +165,36 @@
             ],
             "temperature": [
               -1.0,
+              -0.18
+            ],
+            "humidity": [
+              -1.0,
+              0.1
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:margarine_meadows",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              -0.18,
               0.18
             ],
             "humidity": [
@@ -277,7 +307,7 @@
           }
         },
         {
-          "biome": "buttermod:creamy_cliffs",
+          "biome": "buttermod:salty_spines",
           "parameters": {
             "continentalness": [
               0.34,
@@ -285,6 +315,36 @@
             ],
             "temperature": [
               -1.0,
+              -0.22
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:creamy_cliffs",
+          "parameters": {
+            "continentalness": [
+              0.34,
+              1.0
+            ],
+            "temperature": [
+              -0.22,
               0.42
             ],
             "humidity": [

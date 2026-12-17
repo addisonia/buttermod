@@ -1,6 +1,8 @@
 package com.example.buttermod.block;
 
+import com.example.buttermod.util.ModAdvancements;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -32,6 +34,9 @@ public class CushionedButterBlock extends Block {
             level.playSound(null, pos, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, volume, pitch);
             if (fallDistance >= 3.0F) {
                 level.playSound(null, pos, SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, volume * 0.7F, 0.9F);
+            }
+            if (fallDistance >= 50.0F && entity instanceof ServerPlayer serverPlayer) {
+                ModAdvancements.grant(serverPlayer, "squish");
             }
         }
         entity.causeFallDamage(fallDistance, this.fallDamageMultiplier, level.damageSources().fall());

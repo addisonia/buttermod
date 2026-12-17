@@ -1,0 +1,69 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.25,
+  "downfall": 0.15,
+  "effects": {
+    "sky_color": 15725548,
+    "fog_color": 16514284,
+    "water_color": 15590822,
+    "water_fog_color": 12036478,
+    "grass_color": 14933942,
+    "foliage_color": 13881252,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.018
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 5800,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:butter_slug",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:salty_spine"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ],
+    [],
+    [
+      "buttermod:high_elevation_milk"
+    ]
+  ]
+}

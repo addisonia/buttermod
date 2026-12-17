@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "buttermod:block/hardened_salted_butter"
+  }
+}

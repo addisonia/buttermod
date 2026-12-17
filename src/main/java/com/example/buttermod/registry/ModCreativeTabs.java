@@ -64,10 +64,24 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CRUSTY_KING_SPAWN_EGG);
                         output.accept(ModItems.MR_BUTTERMAN_SPAWN_EGG);
                         output.accept(ModItems.BUTTER_BUG_SPAWN_EGG);
+
+                        output.accept(ModBlocks.SALTED_BUTTER);
+                        output.accept(ModBlocks.HARDENED_SALTED_BUTTER);
+                        output.accept(ModBlocks.AGED_SALTED_BUTTER);
+                        output.accept(ModBlocks.BUTTER_SAPLING);
+                        output.accept(ModItems.SLICED_BREAD);
+                        output.accept(ModItems.TOAST);
+                        output.accept(ModItems.BUTTERED_TOAST);
+                        output.accept(ModItems.BUTTER_BEACON);
+                        output.accept(ModItems.BUTTER_SLUG_SPAWN_EGG);
+                        output.accept(ModItems.SLIMER_SPAWN_EGG);
+                        output.accept(ModItems.MEGA_SLIMER_SPAWN_EGG);
                     })
                     .build());
 
-    public static void register() {}
+    public static void register() {
+    }
 
-    private ModCreativeTabs() {}
+    private ModCreativeTabs() {
+    }
 }

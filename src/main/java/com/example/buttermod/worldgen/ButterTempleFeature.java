@@ -13,7 +13,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.phys.AABB;
 
 public class ButterTempleFeature extends Feature<NoneFeatureConfiguration> {
     public ButterTempleFeature(Codec<NoneFeatureConfiguration> codec) {
@@ -49,10 +48,6 @@ public class ButterTempleFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        BlockPos center = new BlockPos(cx, surfaceY, cz);
-        if (!level.getEntitiesOfClass(MrButtermanEntity.class, new AABB(center).inflate(96.0)).isEmpty()) {
-            return false;
-        }
 
         BlockState butter = ModBlocks.BUTTER_BLOCK.defaultBlockState();
         BlockState hardButter = ModBlocks.HARDENED_BUTTER.defaultBlockState();

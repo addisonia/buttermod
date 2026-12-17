@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:butter_bucket"
+    },
+    "title": "Fine Wine",
+    "description": "Scoop freshly churned butter out of a cauldron.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

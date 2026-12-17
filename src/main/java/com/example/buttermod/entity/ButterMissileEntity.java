@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.world.phys.Vec3;
 
 public class ButterMissileEntity extends Projectile {
@@ -41,7 +42,8 @@ public class ButterMissileEntity extends Projectile {
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    }
 
     @Override
     public void tick() {
@@ -84,12 +86,15 @@ public class ButterMissileEntity extends Projectile {
         if (!this.level().isClientSide) {
             Entity target = result.getEntity();
             Entity owner = this.getOwner();
+            float dmg = (target instanceof LivingEntity living)
+                    ? ButterArmorHelper.scaleButterDamage(living, DIRECT_DAMAGE)
+                    : DIRECT_DAMAGE;
             if (owner instanceof LivingEntity livingOwner) {
-                target.hurt(this.damageSources().mobProjectile(this, livingOwner), DIRECT_DAMAGE);
+                target.hurt(this.damageSources().mobProjectile(this, livingOwner), dmg);
             } else {
-                target.hurt(this.damageSources().generic(), DIRECT_DAMAGE);
+                target.hurt(this.damageSources().generic(), dmg);
             }
-            if (target instanceof LivingEntity livingTarget) {
+            if (target instanceof LivingEntity livingTarget && !ButterArmorHelper.hasFullButterArmor(livingTarget)) {
                 livingTarget.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
                 livingTarget.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 0));
             }

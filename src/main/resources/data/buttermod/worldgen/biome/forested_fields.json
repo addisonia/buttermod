@@ -38,6 +38,18 @@
         "weight": 14,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "buttermod:slimer",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:butter_slug",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -67,7 +79,9 @@
       "buttermod:ore_butter"
     ],
     [],
-    [],
+    [
+      "buttermod:high_elevation_milk"
+    ],
     [
       "buttermod:carboniferous_butter_tree",
       "buttermod:patch_buttergrass",

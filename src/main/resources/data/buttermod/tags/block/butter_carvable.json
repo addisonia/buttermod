@@ -12,6 +12,9 @@
     "buttermod:creamy_stone",
     "buttermod:margarine_soil",
     "buttermod:margarine_turf",
-    "buttermod:butter_block"
+    "buttermod:butter_block",
+    "buttermod:salted_butter",
+    "buttermod:hardened_salted_butter",
+    "buttermod:aged_salted_butter"
   ]
 }

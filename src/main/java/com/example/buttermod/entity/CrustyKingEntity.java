@@ -42,6 +42,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
+import com.example.buttermod.util.ButterArmorHelper;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -52,10 +53,10 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
     private static final float SONAR_DAMAGE = 10.0F;
     private static final double SONAR_RANGE = 34.0;
 
-    private static final EntityDataAccessor<Integer> DATA_BITE_TICKS =
-            SynchedEntityData.defineId(CrustyKingEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DATA_SONAR_TICKS =
-            SynchedEntityData.defineId(CrustyKingEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_BITE_TICKS = SynchedEntityData
+            .defineId(CrustyKingEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_SONAR_TICKS = SynchedEntityData
+            .defineId(CrustyKingEntity.class, EntityDataSerializers.INT);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(
             this.getDisplayName(),
@@ -193,10 +194,14 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
     @Override
     public boolean doHurtTarget(Entity target) {
         this.triggerBite();
-        boolean hit = super.doHurtTarget(target);
+        float dmg = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (target instanceof LivingEntity living) {
+            dmg = ButterArmorHelper.scaleButterDamage(living, dmg);
+        }
+        boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
             this.playSound(SoundEvents.RAVAGER_ATTACK, 1.8F, 0.38F);
-            if (target instanceof LivingEntity living) {
+            if (target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
                 living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 0));
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
             }
@@ -204,7 +209,10 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
         return hit;
     }
 
-    /** Fires a crushing 10-damage abyssal sonar blast toward its prey and surrounding water. */
+    /**
+     * Fires a crushing 10-damage abyssal sonar blast toward its prey and
+     * surrounding water.
+     */
     public void unleashSonarAttack(LivingEntity primaryTarget) {
         if (!(this.level() instanceof ServerLevel serverLevel)) {
             return;
@@ -242,11 +250,14 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
 
         for (LivingEntity victim : victims) {
             if (victim == primaryTarget || victim.isInWaterOrBubble() || victim.isPassenger()) {
-                victim.hurt(serverLevel.damageSources().sonicBoom(this), SONAR_DAMAGE);
+                float scaledSonar = ButterArmorHelper.scaleButterDamage(victim, SONAR_DAMAGE);
+                victim.hurt(serverLevel.damageSources().sonicBoom(this), scaledSonar);
                 Vec3 push = victim.position().subtract(this.position()).normalize();
                 victim.push(push.x * 1.6, 0.35, push.z * 1.6);
-                victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0));
-                victim.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 100, 0));
+                if (!ButterArmorHelper.hasFullButterArmor(victim)) {
+                    victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 70, 0));
+                    victim.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 100, 0));
+                }
             }
         }
     }
@@ -290,19 +301,21 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
         return 2.2F;
     }
 
-public static boolean canCrustyKingSpawn(EntityType<CrustyKingEntity> type, ServerLevelAccessor level,
-                                             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL
+    public static boolean canCrustyKingSpawn(EntityType<CrustyKingEntity> type, ServerLevelAccessor level,
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return false;
+        }
+        if (serverLevel.getDifficulty() == Difficulty.PEACEFUL
                 || random.nextInt(40) != 0
                 || pos.getY() < -26
                 || pos.getY() > 26
-                || !level.getFluidState(pos).is(FluidTags.WATER)
-                || !level.getFluidState(pos.above(3)).is(FluidTags.WATER)
-                || !level.getFluidState(pos.below(2)).is(FluidTags.WATER)) {
+                || !serverLevel.getFluidState(pos).is(FluidTags.WATER)
+                || !serverLevel.getFluidState(pos.above(3)).is(FluidTags.WATER)
+                || !serverLevel.getFluidState(pos.below(2)).is(FluidTags.WATER)) {
             return false;
         }
-        // Strictly 1 Crusty King per 512x512 sea basin
-        return level.getEntitiesOfClass(CrustyKingEntity.class, new AABB(pos).inflate(256.0)).isEmpty();
+        return serverLevel.getEntitiesOfClass(CrustyKingEntity.class, new AABB(pos).inflate(256.0)).isEmpty();
     }
 
     private static class CrustyKingCombatGoal extends Goal {

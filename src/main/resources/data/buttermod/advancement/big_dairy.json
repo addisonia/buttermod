@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:butter_block"
+    },
+    "title": "Big Dairy",
+    "description": "Step through a Butter Portal and enter the Butter Dimension.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "buttermod:textures/block/butter_block.png"
+  },
+  "criteria": {
+    "entered_butter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "buttermod:butter_dimension"
+      }
+    }
+  }
+}

@@ -6,6 +6,8 @@ import com.example.buttermod.worldgen.ButterTempleFeature;
 import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
+import com.example.buttermod.worldgen.HighElevationMilkFeature;
+import com.example.buttermod.worldgen.SaltySpineFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -36,6 +38,16 @@ public final class ModFeatures {
             BuiltInRegistries.FEATURE,
             ButterMod.id("butter_temple"),
             new ButterTempleFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> SALTY_SPINE = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("salty_spine"),
+            new SaltySpineFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> HIGH_ELEVATION_MILK = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("high_elevation_milk"),
+            new HighElevationMilkFeature(NoneFeatureConfiguration.CODEC));
 
     public static void register() {}
 

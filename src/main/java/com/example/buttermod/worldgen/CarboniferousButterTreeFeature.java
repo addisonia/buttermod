@@ -29,20 +29,24 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
             return false;
         }
 
-        // Only root on Margarine Turf / Soil / Hardened Butter
+        // Allow growth on Margarine Turf/Soil, Butter Plantables, or vanilla Dirt/Grass
+        // (for saplings)
         BlockState groundState = level.getBlockState(ground);
-        if (!groundState.is(ModBlocks.MARGARINE_TURF)
-                && !groundState.is(ModBlocks.MARGARINE_SOIL)
-                && !groundState.is(ModBlocks.HARDENED_BUTTER)) {
+        if (!groundState.is(com.example.buttermod.registry.ModTags.Blocks.BUTTER_PLANTABLE)
+                && !groundState.is(net.minecraft.tags.BlockTags.DIRT)) {
             return false;
         }
 
-        // Ensure trees stay spaced apart in open fields (check for nearby trunks)
-        for (int dx = -6; dx <= 6; dx += 2) {
-            for (int dz = -6; dz <= 6; dz += 2) {
-                for (int dy = 1; dy <= 6; dy += 2) {
-                    if (level.getBlockState(ground.offset(dx, dy, dz)).is(ModBlocks.BUTTER_LOG)) {
-                        return false;
+        // Keep wild worldgen trees spaced apart in open fields, while player-planted
+        // saplings always grow
+        boolean isWorldGen = !(level instanceof net.minecraft.server.level.ServerLevel);
+        if (isWorldGen) {
+            for (int dx = -6; dx <= 6; dx += 2) {
+                for (int dz = -6; dz <= 6; dz += 2) {
+                    for (int dy = 1; dy <= 6; dy += 2) {
+                        if (level.getBlockState(ground.offset(dx, dy, dz)).is(ModBlocks.BUTTER_LOG)) {
+                            return false;
+                        }
                     }
                 }
             }
@@ -53,7 +57,7 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
         BlockState leaves = ModBlocks.BUTTER_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, false);
 
         // 1. Flared Carboniferous buttress roots anchored solidly into the ground
-        int[][] rootDirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        int[][] rootDirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
         for (int[] d : rootDirs) {
             int rootHeight = 2 + random.nextInt(3);
             for (int y = -3; y <= rootHeight; y++) {
@@ -70,7 +74,8 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
             }
         }
 
-        // 2. Tall slender scale-tree trunk (thick base tapering to a towering 1x1 spire)
+        // 2. Tall slender scale-tree trunk (thick base tapering to a towering 1x1
+        // spire)
         int thickHeight = 6 + random.nextInt(4);
         for (int y = 1; y <= height; y++) {
             placeLog(level, ground.above(y), logY);
@@ -83,7 +88,8 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
             }
         }
 
-        // 3. Dichotomous Carboniferous crown branches near the top + high frond clusters
+        // 3. Dichotomous Carboniferous crown branches near the top + high frond
+        // clusters
         BlockPos crownBase = ground.above(height - 5);
         int branchCount = 4;
         for (int i = 0; i < branchCount; i++) {
@@ -98,7 +104,8 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
                 int ny = crownBase.getY() + step + (step > 2 ? 1 : 0);
                 int nz = crownBase.getZ() + (int) Math.round(Math.sin(angle) * step);
                 Direction.Axis axis = Math.abs(nx - bx) >= Math.abs(nz - bz)
-                        ? Direction.Axis.X : Direction.Axis.Z;
+                        ? Direction.Axis.X
+                        : Direction.Axis.Z;
                 placeLog(level, new BlockPos(nx, ny, nz),
                         logY.setValue(RotatedPillarBlock.AXIS, step % 2 == 0 ? Direction.Axis.Y : axis));
                 bx = nx;
@@ -114,7 +121,7 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
     }
 
     private void placeFrondCluster(WorldGenLevel level, RandomSource random, BlockPos center,
-                                   BlockState leaves, int radius) {
+            BlockState leaves, int radius) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int dy = -1; dy <= 2; dy++) {
             int r = dy == 0 ? radius : Math.max(1, radius - Math.abs(dy));
@@ -134,7 +141,7 @@ public class CarboniferousButterTreeFeature extends Feature<NoneFeatureConfigura
             }
         }
         // Subtle drooping prehistoric frond tips around the rim
-        int[][] tips = {{radius, 0}, {-radius, 0}, {0, radius}, {0, -radius}};
+        int[][] tips = { { radius, 0 }, { -radius, 0 }, { 0, radius }, { 0, -radius } };
         for (int[] t : tips) {
             int droop = 1 + random.nextInt(3);
             for (int d = 1; d <= droop; d++) {

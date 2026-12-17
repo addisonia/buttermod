@@ -1,7 +1,9 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.block.ButterLeavesBlock;
 import com.example.buttermod.block.ButterPortalBlock;
+import com.example.buttermod.block.ButterSaplingBlock;
 import com.example.buttermod.block.ButterSplashBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
@@ -18,7 +20,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -27,7 +28,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
-        // 40% fall damage mitigation (takes 60% damage)
+        // 40% fall damage mitigation
         public static final Block BUTTER_BLOCK = registerWithItem("butter_block",
                         new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.GOLD)
@@ -35,7 +36,7 @@ public final class ModBlocks {
                                         .friction(0.68F)
                                         .sound(SoundType.HONEY_BLOCK)));
 
-        // 90% fall damage mitigation (takes 10% damage) + squishy landing sound
+        // 90% fall damage mitigation + squish landing sound + 50-block advancement
         public static final Block SOFT_BUTTER = registerWithItem("soft_butter",
                         new CushionedButterBlock(0.10F, true, BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.SAND)
@@ -43,7 +44,7 @@ public final class ModBlocks {
                                         .friction(0.68F)
                                         .sound(SoundType.HONEY_BLOCK)));
 
-        // Hard butter & stone variants: 25% fall damage mitigation (takes 75% damage)
+        // Hard butter & stone variants: 25% fall damage mitigation
         public static final Block HARDENED_BUTTER = registerWithItem("hardened_butter",
                         new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.COLOR_YELLOW)
@@ -55,6 +56,27 @@ public final class ModBlocks {
                                         .mapColor(MapColor.TERRACOTTA_YELLOW)
                                         .strength(0.75F, 1.2F)
                                         .sound(SoundType.PACKED_MUD)));
+
+        // Salty Spines biome blocks
+        public static final Block SALTED_BUTTER = registerWithItem("salted_butter",
+                        new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SAND)
+                                        .strength(0.85F, 1.6F)
+                                        .sound(SoundType.HONEY_BLOCK)));
+
+        public static final Block HARDENED_SALTED_BUTTER = registerWithItem("hardened_salted_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.QUARTZ)
+                                        .strength(1.3F, 3.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.CALCITE)));
+
+        public static final Block AGED_SALTED_BUTTER = registerWithItem("aged_salted_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.TERRACOTTA_WHITE)
+                                        .strength(2.0F, 5.5F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.DRIPSTONE_BLOCK)));
 
         public static final Block BUTTERSTONE = registerWithItem("butterstone",
                         new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
@@ -122,7 +144,7 @@ public final class ModBlocks {
                                         .strength(0.55F, 0.7F)
                                         .sound(SoundType.ROOTED_DIRT)));
 
-        // Carboniferous Butter Trees (Forested Fields biome)
+        // Carboniferous Butter Trees (with subtle butter drips & sapling)
         public static final Block BUTTER_LOG = registerWithItem("butter_log",
                         new RotatedPillarBlock(BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.WOOD)
@@ -138,7 +160,7 @@ public final class ModBlocks {
                                         .sound(SoundType.WOOD)));
 
         public static final Block BUTTER_LEAVES = registerWithItem("butter_leaves",
-                        new LeavesBlock(BlockBehaviour.Properties.of()
+                        new ButterLeavesBlock(BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.COLOR_YELLOW)
                                         .strength(0.2F)
                                         .randomTicks()
@@ -151,6 +173,15 @@ public final class ModBlocks {
                                         .ignitedByLava()
                                         .pushReaction(PushReaction.DESTROY)
                                         .isRedstoneConductor((state, level, pos) -> false)));
+
+        public static final Block BUTTER_SAPLING = registerWithItem("butter_sapling",
+                        new ButterSaplingBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.PLANT)
+                                        .noCollission()
+                                        .randomTicks()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .pushReaction(PushReaction.DESTROY)));
 
         public static final Block BUTTER_SPLASH = registerWithItem("butter_splash",
                         new ButterSplashBlock(BlockBehaviour.Properties.of()
@@ -186,6 +217,18 @@ public final class ModBlocks {
                         new MeltedButterLiquidBlock(ModFluids.MELTED_BUTTER,
                                         BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
                                                         .mapColor(MapColor.GOLD)
+                                                        .replaceable()
+                                                        .noCollission()
+                                                        .strength(100.0F)
+                                                        .pushReaction(PushReaction.DESTROY)
+                                                        .noLootTable()
+                                                        .liquid()
+                                                        .sound(SoundType.EMPTY)));
+
+        public static final LiquidBlock LIQUID_MILK = registerWithoutItem("liquid_milk",
+                        new MeltedButterLiquidBlock(ModFluids.LIQUID_MILK,
+                                        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                                                        .mapColor(MapColor.SNOW)
                                                         .replaceable()
                                                         .noCollission()
                                                         .strength(100.0F)

@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:butter_chestplate"
+    },
+    "title": "All Buttered Up!",
+    "description": "Equip a full set of Butter Armor.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "buttermod:big_dairy"
+}

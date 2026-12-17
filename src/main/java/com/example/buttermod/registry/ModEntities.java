@@ -5,12 +5,15 @@ import com.example.buttermod.entity.ButterBoatEntity;
 import com.example.buttermod.entity.ButterBugEntity;
 import com.example.buttermod.entity.ButterMissileEntity;
 import com.example.buttermod.entity.ButterOceanFishEntity;
+import com.example.buttermod.entity.ButterSlugEntity;
 import com.example.buttermod.entity.ButteragonEntity;
 import com.example.buttermod.entity.ButterbeeEntity;
 import com.example.buttermod.entity.ButterfishEntity;
 import com.example.buttermod.entity.CreamCowEntity;
 import com.example.buttermod.entity.CrustyKingEntity;
+import com.example.buttermod.entity.MegaSlimerEntity;
 import com.example.buttermod.entity.MrButtermanEntity;
+import com.example.buttermod.entity.SlimerEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,6 +41,33 @@ public final class ModEntities {
                     .eyeHeight(1.3F)
                     .clientTrackingRange(10)
                     .build(ButterMod.id("cream_cow").toString()));
+
+    public static final EntityType<ButterSlugEntity> BUTTER_SLUG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butter_slug"),
+            EntityType.Builder.of(ButterSlugEntity::new, MobCategory.CREATURE)
+                    .sized(0.65F, 0.35F)
+                    .eyeHeight(0.2F)
+                    .clientTrackingRange(8)
+                    .build(ButterMod.id("butter_slug").toString()));
+
+    public static final EntityType<SlimerEntity> SLIMER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("slimer"),
+            EntityType.Builder.of(SlimerEntity::new, MobCategory.CREATURE)
+                    .sized(0.85F, 0.52F)
+                    .eyeHeight(0.32F)
+                    .clientTrackingRange(8)
+                    .build(ButterMod.id("slimer").toString()));
+
+    public static final EntityType<MegaSlimerEntity> MEGA_SLIMER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("mega_slimer"),
+            EntityType.Builder.of(MegaSlimerEntity::new, MobCategory.MONSTER)
+                    .sized(2.2F, 1.4F)
+                    .eyeHeight(0.85F)
+                    .clientTrackingRange(12)
+                    .build(ButterMod.id("mega_slimer").toString()));
 
     public static final EntityType<ButterfishEntity> BUTTERFISH = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
@@ -79,8 +109,8 @@ public final class ModEntities {
             BuiltInRegistries.ENTITY_TYPE,
             ButterMod.id("mr_butterman"),
             EntityType.Builder.of(MrButtermanEntity::new, MobCategory.MONSTER)
-                    .sized(1.4F, 2.8F)
-                    .eyeHeight(2.1F)
+                    .sized(1.0F, 3.1F)
+                    .eyeHeight(2.65F)
                     .clientTrackingRange(14)
                     .build(ButterMod.id("mr_butterman").toString()));
 
@@ -114,6 +144,9 @@ public final class ModEntities {
     public static void register() {
         FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BUTTER_SLUG, ButterSlugEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SLIMER, SlimerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MEGA_SLIMER, MegaSlimerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BUTTERFISH, ButterfishEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BUTTER_OCEAN_FISH, ButterOceanFishEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BUTTERAGON, ButteragonEntity.createAttributes());
@@ -131,6 +164,21 @@ public final class ModEntities {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CreamCowEntity::canButterSpawn);
+        SpawnPlacements.register(
+                BUTTER_SLUG,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ButterSlugEntity::canSlugSpawn);
+        SpawnPlacements.register(
+                SLIMER,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                SlimerEntity::canSlimerSpawn);
+        SpawnPlacements.register(
+                MEGA_SLIMER,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                MegaSlimerEntity::canMegaSlimerSpawn);
         SpawnPlacements.register(
                 BUTTERFISH,
                 SpawnPlacementTypes.IN_WATER,

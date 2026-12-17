@@ -71,5 +71,21 @@
   "entity.buttermod.mr_butterman": "Mr. Butterman",
   "entity.buttermod.butter_missile": "Butter Missile",
   "biome.buttermod.forested_fields": "Forested Fields",
-  "biome.buttermod.butter_mountain": "Butter Mountain"
+  "biome.buttermod.butter_mountain": "Butter Mountain",
+  "block.buttermod.salted_butter": "Salted Butter",
+  "block.buttermod.hardened_salted_butter": "Hardened Salted Butter",
+  "block.buttermod.aged_salted_butter": "Aged Salted Butter",
+  "block.buttermod.butter_sapling": "Butter Sapling",
+  "block.buttermod.liquid_milk": "Milk",
+  "item.buttermod.sliced_bread": "Sliced Bread",
+  "item.buttermod.toast": "Toast",
+  "item.buttermod.buttered_toast": "Buttered Toast",
+  "item.buttermod.butter_beacon": "Butter Beacon",
+  "item.buttermod.butter_slug_spawn_egg": "Butter Slug Spawn Egg",
+  "item.buttermod.slimer_spawn_egg": "Slimer Spawn Egg",
+  "item.buttermod.mega_slimer_spawn_egg": "Mega Slimer Spawn Egg",
+  "entity.buttermod.butter_slug": "Butter Slug",
+  "entity.buttermod.slimer": "Slimer",
+  "entity.buttermod.mega_slimer": "Mega Slimer",
+  "biome.buttermod.salty_spines": "Salty Spines"
 }

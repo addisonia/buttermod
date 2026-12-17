@@ -14,6 +14,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import com.example.buttermod.util.ModAdvancements;
+import net.minecraft.server.level.ServerPlayer;
+
 
 public class ButterStickItem extends Item {
     private static final int BUTTERED_TICKS = 600; // 30 seconds
@@ -46,6 +49,9 @@ public class ButterStickItem extends Item {
 
     private void applyButter(Level level, LivingEntity target, Player user, ItemStack stack) {
         target.addEffect(new MobEffectInstance(ModEffects.BUTTERED, BUTTERED_TICKS, 0));
+        if (target instanceof ServerPlayer serverPlayer) {
+            ModAdvancements.grant(serverPlayer, "butter_me_pls");
+        }
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS,
                 1.0F, 1.05F + level.random.nextFloat() * 0.2F);
