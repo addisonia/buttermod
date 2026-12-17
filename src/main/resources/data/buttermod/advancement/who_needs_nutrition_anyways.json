@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "buttermod:deep_fried_beef"
+    },
+    "title": "Who Needs Nutrition Anyways??",
+    "description": "Consume enough deep-fried foods and butter within 2 hours to contract Heart Disease.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

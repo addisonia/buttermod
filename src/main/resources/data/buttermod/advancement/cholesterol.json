@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:who_needs_nutrition_anyways",
+  "display": {
+    "icon": {
+      "id": "buttermod:butter_stick"
+    },
+    "title": "Cholesterol",
+    "description": "Die of a stroke caused by Heart Disease.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

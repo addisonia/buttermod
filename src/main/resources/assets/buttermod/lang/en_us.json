@@ -105,5 +105,16 @@
   "entity.buttermod.fatty_falcon": "Fatty Falcon",
   "entity.buttermod.thrown_butterball": "Butterball",
   "biome.buttermod.hot_creams": "Hot Creams",
-  "biome.buttermod.floaters": "Floaters"
+  "biome.buttermod.floaters": "Floaters",
+  "effect.buttermod.heart_disease": "Heart Disease",
+  "item.buttermod.greasy_gem": "Greasy Gem",
+  "item.buttermod.buttery_map": "Buttery Map",
+  "item.buttermod.butter_boy_spawn_egg": "Butter Boy Spawn Egg",
+  "item.buttermod.greasy_worm_spawn_egg": "Giant Greasy Worm Spawn Egg",
+  "item.buttermod.grease_guardian_spawn_egg": "Grease Guardian Spawn Egg",
+  "entity.buttermod.butter_boy": "Butter Boy",
+  "entity.buttermod.greasy_worm": "Giant Greasy Worm",
+  "entity.buttermod.grease_guardian": "Grease Guardian",
+  "death.attack.buttermod.stroke": "%1$s had a stroke",
+  "death.attack.buttermod.stroke.player": "%1$s had a stroke while fighting %2$s"
 }

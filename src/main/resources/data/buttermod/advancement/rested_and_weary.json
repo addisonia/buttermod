@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": "Rested And Weary",
+    "description": "Try to sleep in a bed inside the Butter Dimension.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
