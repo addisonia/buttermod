@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cave",
+  "config": {
+    "probability": 0.24,
+    "y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "above_bottom": 12
+      },
+      "max_inclusive": {
+        "absolute": 56
+      }
+    },
+    "yScale": 0.85,
+    "lava_level": {
+      "above_bottom": 0
+    },
+    "replaceable": "#buttermod:butter_carvable",
+    "horizontal_radius_multiplier": 1.35,
+    "vertical_radius_multiplier": 1.15,
+    "floor_level": -0.65
+  }
+}

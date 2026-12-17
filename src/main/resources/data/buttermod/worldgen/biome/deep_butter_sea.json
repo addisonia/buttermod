@@ -1,0 +1,51 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.45,
+  "downfall": 0.6,
+  "effects": {
+    "sky_color": 12760452,
+    "fog_color": 13549692,
+    "water_color": 13344792,
+    "water_fog_color": 6705418,
+    "grass_color": 11576120,
+    "foliage_color": 10392372,
+    "mood_sound": {
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 4500,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "buttermod:butter_ocean_fish",
+        "weight": 16,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "buttermod:butteragon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "spawn_costs": {
+    "buttermod:butteragon": {
+      "energy_budget": 0.7,
+      "charge": 0.5
+    }
+  },
+  "carvers": {},
+  "features": []
+}

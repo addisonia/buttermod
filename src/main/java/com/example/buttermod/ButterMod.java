@@ -5,6 +5,7 @@ import com.example.buttermod.registry.ModBlockEntities;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModCauldronInteractions;
 import com.example.buttermod.registry.ModCreativeTabs;
+import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFeatures;
 import com.example.buttermod.registry.ModFluids;
@@ -27,6 +28,7 @@ public class ButterMod implements ModInitializer {
         ModFluids.register();
         ModBlocks.register();
         ModBlockEntities.register();
+        ModEffects.register();
         ModEntities.register();
         ModItems.register();
         ModCauldronInteractions.register();

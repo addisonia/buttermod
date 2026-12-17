@@ -33,7 +33,12 @@
     "water_creature": []
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
   "features": [
     [],
     [],

@@ -1,0 +1,224 @@
+package com.example.buttermod.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
+import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
+
+public class ButteragonEntity extends WaterAnimal {
+    private static final int BITE_ANIM_DURATION = 16;
+
+    private static final EntityDataAccessor<Integer> DATA_BITE_TICKS =
+            SynchedEntityData.defineId(ButteragonEntity.class, EntityDataSerializers.INT);
+
+    public ButteragonEntity(EntityType<? extends WaterAnimal> entityType, Level level) {
+        super(entityType, level);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 65, 10, 0.028F, 0.08F, true);
+        this.lookControl = new SmoothSwimmingLookControl(this, 10);
+        this.xpReward = 25;
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return WaterAnimal.createMobAttributes()
+                .add(Attributes.MAX_HEALTH, 120.0)
+                .add(Attributes.MOVEMENT_SPEED, 1.25)
+                .add(Attributes.ATTACK_DAMAGE, 12.0)
+                .add(Attributes.FOLLOW_RANGE, 36.0)
+                .add(Attributes.ARMOR, 6.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.85);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BITE_TICKS, 0);
+    }
+
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        return new WaterBoundPathNavigation(this, level);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
+        this.goalSelector.addGoal(1, new ButteragonBiteGoal(this, 1.45, true));
+        this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 0.85, 18));
+
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
+                this, Player.class, 10, true, false,
+                target -> target.isInWaterOrBubble() && this.level().getDifficulty() != Difficulty.PEACEFUL));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
+                this, ButterOceanFishEntity.class, 80, true, false,
+                Entity::isInWaterOrBubble));
+    }
+
+    @Override
+    public int getMaxAirSupply() {
+        return 600;
+    }
+
+    @Override
+    public boolean canBeLeashed() {
+        return false;
+    }
+
+    public int getBiteTicks() {
+        return this.entityData.get(DATA_BITE_TICKS);
+    }
+
+    public void triggerBiteAnimation() {
+        this.entityData.set(DATA_BITE_TICKS, BITE_ANIM_DURATION);
+    }
+
+    /** Returns 0..1 smooth jaw protrusion curve for goblin-shark strike animation. */
+    public float getJawExtendProgress() {
+        int ticks = this.getBiteTicks();
+        if (ticks <= 0) {
+            return 0.0F;
+        }
+        float normalized = (float) ticks / (float) BITE_ANIM_DURATION;
+        return Mth.sin(normalized * (float) Math.PI);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!this.level().isClientSide) {
+            int bite = this.getBiteTicks();
+            if (bite > 0) {
+                this.entityData.set(DATA_BITE_TICKS, bite - 1);
+            }
+            // Drop aggro if prey escapes completely out of the sea
+            LivingEntity target = this.getTarget();
+            if (target != null && (!target.isInWaterOrBubble() || !target.isAlive())) {
+                this.setTarget(null);
+            }
+        }
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity target) {
+        this.triggerBiteAnimation();
+        boolean hit = super.doHurtTarget(target);
+        if (hit) {
+            this.playSound(SoundEvents.RAVAGER_ATTACK, 1.1F, 0.55F);
+            if (target instanceof LivingEntity living) {
+                living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+                living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 70, 0));
+            }
+        }
+        return hit;
+    }
+
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (this.isEffectiveAi() && this.isInWater()) {
+            this.moveRelative(this.getSpeed(), travelVector);
+            this.move(MoverType.SELF, this.getDeltaMovement());
+            this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
+            if (this.getTarget() == null) {
+                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.004, 0.0));
+            }
+        } else {
+            super.travel(travelVector);
+        }
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return SoundEvents.ELDER_GUARDIAN_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return SoundEvents.RAVAGER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return SoundEvents.ELDER_GUARDIAN_DEATH;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 0.52F + this.random.nextFloat() * 0.12F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 1.35F;
+    }
+
+    public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
+                                             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        int seaLevel = level.getSeaLevel();
+        return random.nextInt(3) == 0
+                && pos.getY() >= seaLevel - 46
+                && pos.getY() <= seaLevel - 8
+                && level.getFluidState(pos).is(FluidTags.WATER)
+                && level.getFluidState(pos.above()).is(FluidTags.WATER)
+                && level.getFluidState(pos.below()).is(FluidTags.WATER);
+    }
+
+    private static class ButteragonBiteGoal extends MeleeAttackGoal {
+        private final ButteragonEntity shark;
+
+        public ButteragonBiteGoal(ButteragonEntity shark, double speedModifier, boolean followIfNotSeen) {
+            super(shark, speedModifier, followIfNotSeen);
+            this.shark = shark;
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity target = this.shark.getTarget();
+            return target != null && target.isInWaterOrBubble() && super.canUse();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            LivingEntity target = this.shark.getTarget();
+            return target != null && target.isInWaterOrBubble() && super.canContinueToUse();
+        }
+
+        @Override
+        public void tick() {
+            super.tick();
+            LivingEntity target = this.shark.getTarget();
+            if (target != null && this.shark.distanceToSqr(target) < 42.0 && this.shark.getBiteTicks() == 0) {
+                this.shark.triggerBiteAnimation();
+            }
+        }
+    }
+}

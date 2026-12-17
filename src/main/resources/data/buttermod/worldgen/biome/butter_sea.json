@@ -1,0 +1,45 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.7,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 15916714,
+    "fog_color": 16509364,
+    "water_color": 15777832,
+    "water_fog_color": 11895826,
+    "grass_color": 14665288,
+    "foliage_color": 13548344,
+    "mood_sound": {
+      "sound": "minecraft:ambient.underwater.loop",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "buttermod:butter_ocean_fish",
+        "weight": 18,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "buttermod:butterfish",
+        "weight": 7,
+        "minCount": 3,
+        "maxCount": 5
+      }
+    ],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": []
+}

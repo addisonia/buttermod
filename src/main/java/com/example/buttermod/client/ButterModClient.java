@@ -10,12 +10,27 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import com.example.buttermod.client.model.ButterOceanFishModel;
+import com.example.buttermod.client.model.ButteragonModel;
+import com.example.buttermod.client.model.ButterfishModel;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import com.example.buttermod.client.model.ButterBugModel;
+
 
 public class ButterModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(ModEntities.BUTTERBEE, ButterbeeRenderer::new);
         EntityRendererRegistry.register(ModEntities.CREAM_COW, CreamCowRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(ButterfishModel.LAYER_LOCATION, ButterfishModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ButterOceanFishModel.LAYER_LOCATION, ButterOceanFishModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ButteragonModel.LAYER_LOCATION, ButteragonModel::createBodyLayer);
+
+        EntityRendererRegistry.register(ModEntities.BUTTERFISH, ButterfishRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BUTTER_OCEAN_FISH, ButterOceanFishRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BUTTERAGON, ButteragonRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(ButterBugModel.LAYER_LOCATION, ButterBugModel::createBodyLayer);
+        EntityRendererRegistry.register(ModEntities.BUTTER_BUG, ButterBugRenderer::new);
 
         FluidRenderHandlerRegistry.INSTANCE.register(
                 ModFluids.MELTED_BUTTER,

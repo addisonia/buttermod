@@ -17,7 +17,7 @@
         "type": "minecraft:add",
         "argument1": {
           "type": "minecraft:mul",
-          "argument1": 0.08,
+          "argument1": 0.075,
           "argument2": "buttermod:butter/lakes"
         },
         "argument2": "buttermod:butter/peaks"

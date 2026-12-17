@@ -7,38 +7,242 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
+          "biome": "buttermod:deep_butter_sea",
+          "parameters": {
+            "continentalness": [
+              -1.0,
+              -0.34
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.45
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.34,
+              -0.1
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.45
+            ],
+            "offset": 0.0
+          }
+        },
+        {
           "biome": "buttermod:butter_bay",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": [-2.0, -0.1],
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
+            "continentalness": [
+              -0.1,
+              0.14
+            ],
+            "temperature": [
+              -1.0,
+              0.1
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_block",
+          "parameters": {
+            "continentalness": [
+              -0.1,
+              0.32
+            ],
+            "temperature": [
+              0.1,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
             "offset": 0.0
           }
         },
         {
           "biome": "buttermod:margarine_meadows",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": [-0.1, 0.16],
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
+            "continentalness": [
+              0.14,
+              0.32
+            ],
+            "temperature": [
+              -1.0,
+              0.1
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
             "offset": 0.0
           }
         },
         {
           "biome": "buttermod:creamy_cliffs",
           "parameters": {
-            "temperature": 0.0,
-            "humidity": 0.0,
-            "continentalness": [0.16, 2.0],
-            "erosion": 0.0,
-            "weirdness": 0.0,
-            "depth": 0.0,
+            "continentalness": [
+              0.32,
+              1.0
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_caves",
+          "parameters": {
+            "continentalness": [
+              -0.1,
+              1.0
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.22,
+              1.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_caves",
+          "parameters": {
+            "continentalness": [
+              -1.0,
+              -0.1
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.45,
+              1.0
+            ],
             "offset": 0.0
           }
         }

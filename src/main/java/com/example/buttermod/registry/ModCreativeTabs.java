@@ -29,11 +29,18 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BUTTERGRASS);
                         output.accept(ModBlocks.BUTTERCUP);
                         output.accept(ModItems.BUTTER_STICK);
+                        output.accept(ModItems.BUTTERBALL);
+                        output.accept(ModItems.BUTTERKNIFE);
+                        output.accept(ModItems.RAW_BUTTERFISH);
                         output.accept(ModItems.BUTTER_BUCKET);
                         output.accept(ModItems.SPOILED_MILK_BUCKET);
                         output.accept(ModItems.MELTED_BUTTER_BUCKET);
                         output.accept(ModItems.BUTTERBEE_SPAWN_EGG);
                         output.accept(ModItems.CREAM_COW_SPAWN_EGG);
+                        output.accept(ModItems.BUTTERFISH_SPAWN_EGG);
+                        output.accept(ModItems.BUTTER_OCEAN_FISH_SPAWN_EGG);
+                        output.accept(ModItems.BUTTERAGON_SPAWN_EGG);
+                        output.accept(ModItems.BUTTER_BUG_SPAWN_EGG);
                     })
                     .build());
 

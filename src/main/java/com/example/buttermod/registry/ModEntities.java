@@ -1,7 +1,11 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.entity.ButterBugEntity;
+import com.example.buttermod.entity.ButterOceanFishEntity;
+import com.example.buttermod.entity.ButteragonEntity;
 import com.example.buttermod.entity.ButterbeeEntity;
+import com.example.buttermod.entity.ButterfishEntity;
 import com.example.buttermod.entity.CreamCowEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
@@ -31,9 +35,49 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build(ButterMod.id("cream_cow").toString()));
 
+    public static final EntityType<ButterfishEntity> BUTTERFISH = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butterfish"),
+            EntityType.Builder.of(ButterfishEntity::new, MobCategory.WATER_AMBIENT)
+                    .sized(0.5F, 0.4F)
+                    .eyeHeight(0.2F)
+                    .clientTrackingRange(6)
+                    .build(ButterMod.id("butterfish").toString()));
+
+    public static final EntityType<ButterOceanFishEntity> BUTTER_OCEAN_FISH = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butter_ocean_fish"),
+            EntityType.Builder.of(ButterOceanFishEntity::new, MobCategory.WATER_AMBIENT)
+                    .sized(0.75F, 0.45F)
+                    .eyeHeight(0.22F)
+                    .clientTrackingRange(8)
+                    .build(ButterMod.id("butter_ocean_fish").toString()));
+
+    public static final EntityType<ButteragonEntity> BUTTERAGON = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butteragon"),
+            EntityType.Builder.of(ButteragonEntity::new, MobCategory.WATER_CREATURE)
+                    .sized(3.8F, 2.3F)
+                    .eyeHeight(1.15F)
+                    .clientTrackingRange(12)
+                    .build(ButterMod.id("butteragon").toString()));
+
+    public static final EntityType<ButterBugEntity> BUTTER_BUG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butter_bug"),
+            EntityType.Builder.of(ButterBugEntity::new, MobCategory.MONSTER)
+                    .sized(0.75F, 0.45F)
+                    .eyeHeight(0.25F)
+                    .clientTrackingRange(8)
+                    .build(ButterMod.id("butter_bug").toString()));
+
     public static void register() {
         FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BUTTERFISH, ButterfishEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BUTTER_OCEAN_FISH, ButterOceanFishEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BUTTERAGON, ButteragonEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(BUTTER_BUG, ButterBugEntity.createAttributes());
 
         SpawnPlacements.register(
                 BUTTERBEE,
@@ -45,6 +89,26 @@ public final class ModEntities {
                 SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CreamCowEntity::canButterSpawn);
+        SpawnPlacements.register(
+                BUTTERFISH,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ButterfishEntity::canButterfishSpawn);
+        SpawnPlacements.register(
+                BUTTER_OCEAN_FISH,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ButterOceanFishEntity::canOceanFishSpawn);
+        SpawnPlacements.register(
+                BUTTERAGON,
+                SpawnPlacementTypes.IN_WATER,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ButteragonEntity::canButteragonSpawn);
+        SpawnPlacements.register(
+                BUTTER_BUG,
+                SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                ButterBugEntity::canButterBugSpawn);
     }
 
     private ModEntities() {}

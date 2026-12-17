@@ -13,14 +13,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -52,7 +51,7 @@ public final class ButterPortalHelper {
     public static void registerIgnitionEvent() {
         UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);
-            if (!stack.is(Items.FLINT_AND_STEEL)) {
+            if (!stack.is(Items.MILK_BUCKET)) {
                 return InteractionResult.PASS;
             }
             BlockPos clicked = hitResult.getBlockPos();
@@ -66,12 +65,12 @@ public final class ButterPortalHelper {
             }
             if (!world.isClientSide) {
                 fillPortal(world, frame.get());
-                world.playSound(null, inside, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS,
-                        1.0F, 0.9F + world.random.nextFloat() * 0.2F);
+                world.playSound(null, inside, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS,
+                        1.0F, 0.95F + world.random.nextFloat() * 0.15F);
+                world.playSound(null, inside, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS,
+                        0.45F, 1.25F);
                 if (!player.getAbilities().instabuild) {
-                    EquipmentSlot slot = hand == InteractionHand.MAIN_HAND
-                            ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-                    stack.hurtAndBreak(1, player, slot);
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                 }
             }
             return InteractionResult.sidedSuccess(world.isClientSide);
@@ -228,7 +227,6 @@ public final class ButterPortalHelper {
         Direction front = axis == Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
         BlockState frame = ModBlocks.BUTTER_BLOCK.defaultBlockState();
 
-        // Clear entry space and add a landing ledge over melted butter lakes
         for (int depth = -1; depth <= 1; depth++) {
             for (int x = -1; x <= 2; x++) {
                 BlockPos floor = bottomLeft.relative(right, x).relative(front, depth).below();
@@ -243,7 +241,6 @@ public final class ButterPortalHelper {
             }
         }
 
-        // Build 4x5 frame (2x3 interior)
         for (int y = -1; y <= 3; y++) {
             for (int x = -1; x <= 2; x++) {
                 boolean border = x == -1 || x == 2 || y == -1 || y == 3;

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.example.buttermod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityButteredMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

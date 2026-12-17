@@ -1,7 +1,9 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.worldgen.ButterCaveFormationFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
+import com.example.buttermod.worldgen.GiantButterBlockFeature;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -12,6 +14,16 @@ public final class ModFeatures {
             BuiltInRegistries.FEATURE,
             ButterMod.id("cream_spire"),
             new CreamSpireFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> GIANT_BUTTER_BLOCK = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("giant_butter_block"),
+            new GiantButterBlockFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> BUTTER_CAVE_FORMATION = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("butter_cave_formation"),
+            new ButterCaveFormationFeature(NoneFeatureConfiguration.CODEC));
 
     public static void register() {}
 

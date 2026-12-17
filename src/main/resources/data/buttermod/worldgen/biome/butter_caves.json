@@ -1,0 +1,60 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.75,
+  "downfall": 0.4,
+  "effects": {
+    "sky_color": 13677380,
+    "fog_color": 12096818,
+    "water_color": 15447348,
+    "water_fog_color": 10121226,
+    "grass_color": 13414468,
+    "foliage_color": 12232510,
+    "particle": {
+      "options": {
+        "type": "minecraft:falling_honey"
+      },
+      "probability": 0.015
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 4200,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "buttermod:butter_bug",
+        "weight": 95,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:butter_cave_formation"
+    ]
+  ]
+}

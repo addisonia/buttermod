@@ -27,5 +27,21 @@
   "block.buttermod.butter_cauldron": "Butter Cauldron",
   "block.buttermod.spoiled_milk_cauldron": "Spoiled Milk Cauldron",
   "item.buttermod.butter_bucket": "Bucket of Butter",
-  "item.buttermod.spoiled_milk_bucket": "Bucket of Spoiled Milk"
+  "item.buttermod.spoiled_milk_bucket": "Bucket of Spoiled Milk",
+  "item.buttermod.butterball": "Butterball",
+  "item.buttermod.raw_butterfish": "Raw Butterfish",
+  "item.buttermod.butterfish_spawn_egg": "Butterfish Spawn Egg",
+  "item.buttermod.butter_ocean_fish_spawn_egg": "Butter Ocean Fish Spawn Egg",
+  "item.buttermod.butteragon_spawn_egg": "Butteragon Spawn Egg",
+  "entity.buttermod.butterfish": "Butterfish",
+  "entity.buttermod.butter_ocean_fish": "Butter Ocean Fish",
+  "entity.buttermod.butteragon": "Butteragon",
+  "biome.buttermod.butter_block": "Butter Block",
+  "biome.buttermod.butter_sea": "Butter Sea",
+  "biome.buttermod.deep_butter_sea": "Deep Butter Sea",
+  "item.buttermod.butterknife": "Butterknife",
+  "item.buttermod.butter_bug_spawn_egg": "Butter Bug Spawn Egg",
+  "entity.buttermod.butter_bug": "Butter Bug",
+  "effect.buttermod.buttered": "Buttered",
+  "biome.buttermod.butter_caves": "Butter Caves"
 }

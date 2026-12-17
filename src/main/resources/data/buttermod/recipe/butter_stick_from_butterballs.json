@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "buttermod:butterball"
+    },
+    {
+      "item": "buttermod:butterball"
+    },
+    {
+      "item": "buttermod:butterball"
+    },
+    {
+      "item": "buttermod:butterball"
+    }
+  ],
+  "result": {
+    "id": "buttermod:butter_stick",
+    "count": 1
+  }
+}

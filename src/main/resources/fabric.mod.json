@@ -8,13 +8,10 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "com.example.buttermod.ButterMod"
-    ],
-    "client": [
-      "com.example.buttermod.client.ButterModClient"
-    ]
+    "main": ["com.example.buttermod.ButterMod"],
+    "client": ["com.example.buttermod.client.ButterModClient"]
   },
+  "mixins": ["buttermod.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",

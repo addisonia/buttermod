@@ -23,10 +23,22 @@
     "misc": [],
     "monster": [],
     "underground_water_creature": [],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "buttermod:butterfish",
+        "weight": 22,
+        "minCount": 4,
+        "maxCount": 8
+      }
+    ],
     "water_creature": []
   },
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
   "features": []
 }

@@ -1,0 +1,50 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.95,
+  "downfall": 0.1,
+  "effects": {
+    "sky_color": 16640392,
+    "fog_color": 16772536,
+    "water_color": 16171840,
+    "water_fog_color": 12751120,
+    "grass_color": 15650378,
+    "foliage_color": 14464310,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:cream_cow",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:giant_butter_block"
+    ]
+  ]
+}
