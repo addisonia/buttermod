@@ -1,6 +1,10 @@
 {
   "values": [
     "buttermod:butterstone",
+    "buttermod:condensed_butter",
+    "buttermod:ultra_condensed_butter",
+    "buttermod:carbonized_butter",
+    "buttermod:butter_ore",
     "buttermod:hardened_butter",
     "buttermod:soft_butter",
     "buttermod:cracked_butter",

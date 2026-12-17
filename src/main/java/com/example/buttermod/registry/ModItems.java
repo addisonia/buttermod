@@ -1,8 +1,10 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.item.ButterBoatItem;
 import com.example.buttermod.item.ButterStickItem;
 import com.example.buttermod.item.ButterknifeItem;
+import com.example.buttermod.item.ModToolTiers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
@@ -10,11 +12,17 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.UseAnim;
 
 public final class ModItems {
@@ -24,8 +32,52 @@ public final class ModItems {
     public static final Item BUTTERBALL = register("butterball",
             new Item(new Item.Properties()));
 
+    public static final Item BUTTER_GEM = register("butter_gem",
+            new Item(new Item.Properties()));
+
     public static final Item BUTTERKNIFE = register("butterknife",
             new ButterknifeItem(new Item.Properties()));
+
+    public static final Item BUTTER_BOAT = register("butter_boat",
+            new ButterBoatItem(new Item.Properties().stacksTo(1)));
+
+    // Butter Tools (Diamond power, Iron durability = 250)
+    public static final Item BUTTER_SWORD = register("butter_sword",
+            new SwordItem(ModToolTiers.BUTTER, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ModToolTiers.BUTTER, 3, -2.4F))));
+
+    public static final Item BUTTER_PICKAXE = register("butter_pickaxe",
+            new PickaxeItem(ModToolTiers.BUTTER, new Item.Properties()
+                    .attributes(PickaxeItem.createAttributes(ModToolTiers.BUTTER, 1.0F, -2.8F))));
+
+    public static final Item BUTTER_AXE = register("butter_axe",
+            new AxeItem(ModToolTiers.BUTTER, new Item.Properties()
+                    .attributes(AxeItem.createAttributes(ModToolTiers.BUTTER, 5.0F, -3.0F))));
+
+    public static final Item BUTTER_SHOVEL = register("butter_shovel",
+            new ShovelItem(ModToolTiers.BUTTER, new Item.Properties()
+                    .attributes(ShovelItem.createAttributes(ModToolTiers.BUTTER, 1.5F, -3.0F))));
+
+    public static final Item BUTTER_HOE = register("butter_hoe",
+            new HoeItem(ModToolTiers.BUTTER, new Item.Properties()
+                    .attributes(HoeItem.createAttributes(ModToolTiers.BUTTER, -3.0F, 0.0F))));
+
+    // Butter Armor (Diamond protection/toughness, Iron durability multiplier = 15)
+    public static final Item BUTTER_HELMET = register("butter_helmet",
+            new ArmorItem(ModArmorMaterials.BUTTER, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
+
+    public static final Item BUTTER_CHESTPLATE = register("butter_chestplate",
+            new ArmorItem(ModArmorMaterials.BUTTER, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
+
+    public static final Item BUTTER_LEGGINGS = register("butter_leggings",
+            new ArmorItem(ModArmorMaterials.BUTTER, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
+
+    public static final Item BUTTER_BOOTS = register("butter_boots",
+            new ArmorItem(ModArmorMaterials.BUTTER, ArmorItem.Type.BOOTS,
+                    new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
 
     public static final Item RAW_BUTTERFISH = register("raw_butterfish",
             new Item(new Item.Properties().food(new FoodProperties.Builder()
@@ -77,6 +129,9 @@ public final class ModItems {
 
     public static final Item BUTTERAGON_SPAWN_EGG = register("butteragon_spawn_egg",
             new SpawnEggItem(ModEntities.BUTTERAGON, 0xB89838, 0xD98787, new Item.Properties()));
+
+    public static final Item CRUSTY_KING_SPAWN_EGG = register("crusty_king_spawn_egg",
+            new SpawnEggItem(ModEntities.CRUSTY_KING, 0x4A3114, 0xFFD93B, new Item.Properties()));
 
     public static final Item BUTTER_BUG_SPAWN_EGG = register("butter_bug_spawn_egg",
             new SpawnEggItem(ModEntities.BUTTER_BUG, 0xF5C838, 0x6E4712, new Item.Properties()));

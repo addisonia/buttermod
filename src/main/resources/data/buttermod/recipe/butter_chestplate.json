@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "G G",
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "buttermod:butter_gem"
+    }
+  },
+  "result": {
+    "id": "buttermod:butter_chestplate",
+    "count": 1
+  }
+}

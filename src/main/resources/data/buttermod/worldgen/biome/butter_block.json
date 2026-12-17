@@ -45,6 +45,15 @@
     [],
     [
       "buttermod:giant_butter_block"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
     ]
   ]
 }

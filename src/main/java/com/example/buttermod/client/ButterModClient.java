@@ -1,5 +1,10 @@
 package com.example.buttermod.client;
 
+import com.example.buttermod.client.model.ButterBugModel;
+import com.example.buttermod.client.model.ButterOceanFishModel;
+import com.example.buttermod.client.model.ButteragonModel;
+import com.example.buttermod.client.model.ButterfishModel;
+import com.example.buttermod.client.model.CrustyKingModel;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFluids;
@@ -7,30 +12,27 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import com.example.buttermod.client.model.ButterOceanFishModel;
-import com.example.buttermod.client.model.ButteragonModel;
-import com.example.buttermod.client.model.ButterfishModel;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
-import com.example.buttermod.client.model.ButterBugModel;
-
 
 public class ButterModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(ModEntities.BUTTERBEE, ButterbeeRenderer::new);
-        EntityRendererRegistry.register(ModEntities.CREAM_COW, CreamCowRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(ButterfishModel.LAYER_LOCATION, ButterfishModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ButterOceanFishModel.LAYER_LOCATION, ButterOceanFishModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ButteragonModel.LAYER_LOCATION, ButteragonModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(CrustyKingModel.LAYER_LOCATION, CrustyKingModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ButterBugModel.LAYER_LOCATION, ButterBugModel::createBodyLayer);
 
+        EntityRendererRegistry.register(ModEntities.BUTTERBEE, ButterbeeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CREAM_COW, CreamCowRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTERFISH, ButterfishRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTER_OCEAN_FISH, ButterOceanFishRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTERAGON, ButteragonRenderer::new);
-        EntityModelLayerRegistry.registerModelLayer(ButterBugModel.LAYER_LOCATION, ButterBugModel::createBodyLayer);
+        EntityRendererRegistry.register(ModEntities.CRUSTY_KING, CrustyKingRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTER_BUG, ButterBugRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BUTTER_BOAT, ButterBoatRenderer::new);
 
         FluidRenderHandlerRegistry.INSTANCE.register(
                 ModFluids.MELTED_BUTTER,

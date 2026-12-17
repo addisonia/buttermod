@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GG",
+    "G|",
+    " |"
+  ],
+  "key": {
+    "G": {
+      "item": "buttermod:butter_gem"
+    },
+    "|": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "buttermod:butter_axe",
+    "count": 1
+  }
+}

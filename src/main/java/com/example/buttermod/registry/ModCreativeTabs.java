@@ -21,6 +21,10 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.SOFT_BUTTER);
                         output.accept(ModBlocks.CRACKED_BUTTER);
                         output.accept(ModBlocks.BUTTERSTONE);
+                        output.accept(ModBlocks.CONDENSED_BUTTER);
+                        output.accept(ModBlocks.ULTRA_CONDENSED_BUTTER);
+                        output.accept(ModBlocks.CARBONIZED_BUTTER);
+                        output.accept(ModBlocks.BUTTER_ORE);
                         output.accept(ModBlocks.BUTTERCRUNCH);
                         output.accept(ModBlocks.CREAMY_STONE);
                         output.accept(ModBlocks.WHIPPED_CREAM_BLOCK);
@@ -28,18 +32,32 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.MARGARINE_SOIL);
                         output.accept(ModBlocks.BUTTERGRASS);
                         output.accept(ModBlocks.BUTTERCUP);
+
                         output.accept(ModItems.BUTTER_STICK);
                         output.accept(ModItems.BUTTERBALL);
+                        output.accept(ModItems.BUTTER_GEM);
                         output.accept(ModItems.BUTTERKNIFE);
+                        output.accept(ModItems.BUTTER_BOAT);
+                        output.accept(ModItems.BUTTER_SWORD);
+                        output.accept(ModItems.BUTTER_PICKAXE);
+                        output.accept(ModItems.BUTTER_AXE);
+                        output.accept(ModItems.BUTTER_SHOVEL);
+                        output.accept(ModItems.BUTTER_HOE);
+                        output.accept(ModItems.BUTTER_HELMET);
+                        output.accept(ModItems.BUTTER_CHESTPLATE);
+                        output.accept(ModItems.BUTTER_LEGGINGS);
+                        output.accept(ModItems.BUTTER_BOOTS);
                         output.accept(ModItems.RAW_BUTTERFISH);
                         output.accept(ModItems.BUTTER_BUCKET);
                         output.accept(ModItems.SPOILED_MILK_BUCKET);
                         output.accept(ModItems.MELTED_BUTTER_BUCKET);
+
                         output.accept(ModItems.BUTTERBEE_SPAWN_EGG);
                         output.accept(ModItems.CREAM_COW_SPAWN_EGG);
                         output.accept(ModItems.BUTTERFISH_SPAWN_EGG);
                         output.accept(ModItems.BUTTER_OCEAN_FISH_SPAWN_EGG);
                         output.accept(ModItems.BUTTERAGON_SPAWN_EGG);
+                        output.accept(ModItems.CRUSTY_KING_SPAWN_EGG);
                         output.accept(ModItems.BUTTER_BUG_SPAWN_EGG);
                     })
                     .build());

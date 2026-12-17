@@ -7,11 +7,11 @@
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "buttermod:deep_butter_sea",
+          "biome": "buttermod:dark_butter_sea",
           "parameters": {
             "continentalness": [
               -1.0,
-              -0.34
+              -0.45
             ],
             "temperature": [
               -1.0,
@@ -31,7 +31,37 @@
             ],
             "depth": [
               0.0,
-              0.45
+              0.82
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:deep_butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.45,
+              -0.24
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.48
             ],
             "offset": 0.0
           }
@@ -40,8 +70,8 @@
           "biome": "buttermod:butter_sea",
           "parameters": {
             "continentalness": [
-              -0.34,
-              -0.1
+              -0.24,
+              -0.06
             ],
             "temperature": [
               -1.0,
@@ -61,7 +91,7 @@
             ],
             "depth": [
               0.0,
-              0.45
+              0.35
             ],
             "offset": 0.0
           }
@@ -70,7 +100,7 @@
           "biome": "buttermod:butter_bay",
           "parameters": {
             "continentalness": [
-              -0.1,
+              -0.06,
               0.14
             ],
             "temperature": [
@@ -100,8 +130,8 @@
           "biome": "buttermod:butter_block",
           "parameters": {
             "continentalness": [
-              -0.1,
-              0.32
+              -0.06,
+              0.3
             ],
             "temperature": [
               0.1,
@@ -131,7 +161,7 @@
           "parameters": {
             "continentalness": [
               0.14,
-              0.32
+              0.3
             ],
             "temperature": [
               -1.0,
@@ -160,7 +190,7 @@
           "biome": "buttermod:creamy_cliffs",
           "parameters": {
             "continentalness": [
-              0.32,
+              0.3,
               1.0
             ],
             "temperature": [
@@ -190,7 +220,7 @@
           "biome": "buttermod:butter_caves",
           "parameters": {
             "continentalness": [
-              -0.1,
+              -0.06,
               1.0
             ],
             "temperature": [
@@ -220,8 +250,8 @@
           "biome": "buttermod:butter_caves",
           "parameters": {
             "continentalness": [
-              -1.0,
-              -0.1
+              -0.24,
+              -0.06
             ],
             "temperature": [
               -1.0,
@@ -240,7 +270,67 @@
               1.0
             ],
             "depth": [
-              0.45,
+              0.35,
+              1.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_caves",
+          "parameters": {
+            "continentalness": [
+              -0.45,
+              -0.24
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.48,
+              1.0
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_caves",
+          "parameters": {
+            "continentalness": [
+              -1.0,
+              -0.45
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.82,
               1.0
             ],
             "offset": 0.0

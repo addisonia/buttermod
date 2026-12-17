@@ -22,7 +22,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
 import net.minecraft.world.entity.ai.goal.TryFindWaterGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -30,12 +30,15 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
 import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 
-public class ButteragonEntity extends WaterAnimal {
+import java.util.EnumSet;
+
+public class ButteragonEntity extends WaterAnimal implements Enemy {
     private static final int BITE_ANIM_DURATION = 16;
 
     private static final EntityDataAccessor<Integer> DATA_BITE_TICKS =
@@ -43,17 +46,17 @@ public class ButteragonEntity extends WaterAnimal {
 
     public ButteragonEntity(EntityType<? extends WaterAnimal> entityType, Level level) {
         super(entityType, level);
-        this.moveControl = new SmoothSwimmingMoveControl(this, 65, 10, 0.028F, 0.08F, true);
+        this.moveControl = new SmoothSwimmingMoveControl(this, 65, 10, 0.032F, 0.09F, true);
         this.lookControl = new SmoothSwimmingLookControl(this, 10);
         this.xpReward = 25;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
         return WaterAnimal.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 120.0)
-                .add(Attributes.MOVEMENT_SPEED, 1.25)
-                .add(Attributes.ATTACK_DAMAGE, 12.0)
-                .add(Attributes.FOLLOW_RANGE, 36.0)
+                .add(Attributes.MAX_HEALTH, 100.0)
+                .add(Attributes.MOVEMENT_SPEED, 1.35)
+                .add(Attributes.ATTACK_DAMAGE, 10.0)
+                .add(Attributes.FOLLOW_RANGE, 44.0)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.85);
     }
@@ -70,15 +73,21 @@ public class ButteragonEntity extends WaterAnimal {
     }
 
     @Override
+    protected boolean shouldDespawnInPeaceful() {
+        return true;
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new TryFindWaterGoal(this));
-        this.goalSelector.addGoal(1, new ButteragonBiteGoal(this, 1.45, true));
-        this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 0.85, 18));
+        this.goalSelector.addGoal(1, new ButteragonHuntGoal(this));
+        this.goalSelector.addGoal(3, new RandomSwimmingGoal(this, 0.9, 16));
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(
-                this, Player.class, 10, true, false,
-                target -> target.isInWaterOrBubble() && this.level().getDifficulty() != Difficulty.PEACEFUL));
+                this, Player.class, 4, true, false,
+                target -> this.level().getDifficulty() != Difficulty.PEACEFUL
+                        && (target.isInWaterOrBubble() || target.isPassenger())));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(
                 this, ButterOceanFishEntity.class, 80, true, false,
                 Entity::isInWaterOrBubble));
@@ -102,7 +111,6 @@ public class ButteragonEntity extends WaterAnimal {
         this.entityData.set(DATA_BITE_TICKS, BITE_ANIM_DURATION);
     }
 
-    /** Returns 0..1 smooth jaw protrusion curve for goblin-shark strike animation. */
     public float getJawExtendProgress() {
         int ticks = this.getBiteTicks();
         if (ticks <= 0) {
@@ -120,9 +128,8 @@ public class ButteragonEntity extends WaterAnimal {
             if (bite > 0) {
                 this.entityData.set(DATA_BITE_TICKS, bite - 1);
             }
-            // Drop aggro if prey escapes completely out of the sea
             LivingEntity target = this.getTarget();
-            if (target != null && (!target.isInWaterOrBubble() || !target.isAlive())) {
+            if (target != null && (!target.isAlive() || (!target.isInWaterOrBubble() && !target.isPassenger()))) {
                 this.setTarget(null);
             }
         }
@@ -133,7 +140,7 @@ public class ButteragonEntity extends WaterAnimal {
         this.triggerBiteAnimation();
         boolean hit = super.doHurtTarget(target);
         if (hit) {
-            this.playSound(SoundEvents.RAVAGER_ATTACK, 1.1F, 0.55F);
+            this.playSound(SoundEvents.RAVAGER_ATTACK, 1.15F, 0.55F);
             if (target instanceof LivingEntity living) {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
                 living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 70, 0));
@@ -184,40 +191,54 @@ public class ButteragonEntity extends WaterAnimal {
     public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
                                              MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         int seaLevel = level.getSeaLevel();
-        return random.nextInt(3) == 0
+        return level.getDifficulty() != Difficulty.PEACEFUL
+                && random.nextInt(4) == 0
                 && pos.getY() >= seaLevel - 46
-                && pos.getY() <= seaLevel - 8
+                && pos.getY() <= seaLevel - 6
                 && level.getFluidState(pos).is(FluidTags.WATER)
                 && level.getFluidState(pos.above()).is(FluidTags.WATER)
                 && level.getFluidState(pos.below()).is(FluidTags.WATER);
     }
 
-    private static class ButteragonBiteGoal extends MeleeAttackGoal {
+    private static class ButteragonHuntGoal extends Goal {
         private final ButteragonEntity shark;
+        private int attackCooldown;
 
-        public ButteragonBiteGoal(ButteragonEntity shark, double speedModifier, boolean followIfNotSeen) {
-            super(shark, speedModifier, followIfNotSeen);
+        public ButteragonHuntGoal(ButteragonEntity shark) {
             this.shark = shark;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
         @Override
         public boolean canUse() {
             LivingEntity target = this.shark.getTarget();
-            return target != null && target.isInWaterOrBubble() && super.canUse();
+            return target != null && target.isAlive() && (target.isInWaterOrBubble() || target.isPassenger());
         }
 
         @Override
-        public boolean canContinueToUse() {
-            LivingEntity target = this.shark.getTarget();
-            return target != null && target.isInWaterOrBubble() && super.canContinueToUse();
+        public void start() {
+            this.attackCooldown = 0;
         }
 
         @Override
         public void tick() {
-            super.tick();
             LivingEntity target = this.shark.getTarget();
-            if (target != null && this.shark.distanceToSqr(target) < 42.0 && this.shark.getBiteTicks() == 0) {
+            if (target == null) {
+                return;
+            }
+            this.shark.getLookControl().setLookAt(target, 30.0F, 30.0F);
+            this.shark.getNavigation().moveTo(target, 1.45);
+            if (this.attackCooldown > 0) {
+                this.attackCooldown--;
+            }
+
+            double distSqr = this.shark.distanceToSqr(target);
+            if (distSqr < 36.0 && this.shark.getBiteTicks() == 0) {
                 this.shark.triggerBiteAnimation();
+            }
+            if (distSqr <= 20.0 && this.attackCooldown == 0) {
+                this.attackCooldown = 22;
+                this.shark.doHurtTarget(target);
             }
         }
     }

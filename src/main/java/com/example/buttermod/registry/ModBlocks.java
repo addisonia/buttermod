@@ -4,15 +4,18 @@ import com.example.buttermod.ButterMod;
 import com.example.buttermod.block.ButterPortalBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
+import com.example.buttermod.block.CushionedButterBlock;
 import com.example.buttermod.block.MeltedButterLiquidBlock;
 import com.example.buttermod.block.MilkCauldronBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -20,50 +23,78 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
-    // Portal frame block (crafted from 9 sticks of butter)
+    // 40% fall damage mitigation (takes 60% damage)
     public static final Block BUTTER_BLOCK = registerWithItem("butter_block",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
                     .strength(0.8F, 1.5F)
                     .friction(0.68F)
                     .sound(SoundType.HONEY_BLOCK)));
 
-    // Butter Bay terrain blocks
-    public static final Block HARDENED_BUTTER = registerWithItem("hardened_butter",
-            new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.PACKED_MUD)));
-
+    // 90% fall damage mitigation (takes 10% damage)
     public static final Block SOFT_BUTTER = registerWithItem("soft_butter",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.10F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
                     .strength(0.45F, 0.8F)
                     .friction(0.68F)
                     .sound(SoundType.HONEY_BLOCK)));
 
+    // Hard butter & stone variants: 25% fall damage mitigation (takes 75% damage)
+    public static final Block HARDENED_BUTTER = registerWithItem("hardened_butter",
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .strength(0.9F, 1.8F)
+                    .sound(SoundType.PACKED_MUD)));
+
     public static final Block CRACKED_BUTTER = registerWithItem("cracked_butter",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_YELLOW)
                     .strength(0.75F, 1.2F)
                     .sound(SoundType.PACKED_MUD)));
 
     public static final Block BUTTERSTONE = registerWithItem("butterstone",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_YELLOW)
                     .strength(1.5F, 6.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.CALCITE)));
 
+    public static final Block CONDENSED_BUTTER = registerWithItem("condensed_butter",
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .strength(2.2F, 6.5F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.DEEPSLATE)));
+
+    public static final Block ULTRA_CONDENSED_BUTTER = registerWithItem("ultra_condensed_butter",
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.2F, 8.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.DEEPSLATE)));
+
+    public static final Block CARBONIZED_BUTTER = registerWithItem("carbonized_butter",
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BROWN)
+                    .strength(4.0F, 9.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.BASALT)));
+
+    public static final Block BUTTER_ORE = registerWithItem("butter_ore",
+            new DropExperienceBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.GOLD)
+                    .strength(3.0F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)));
+
     public static final Block BUTTERCRUNCH = registerWithItem("buttercrunch",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(1.1F, 2.5F)
                     .sound(SoundType.TUFF)));
 
-    // Creamy Cliffs blocks
     public static final Block CREAMY_STONE = registerWithItem("creamy_stone",
-            new Block(BlockBehaviour.Properties.of()
+            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.QUARTZ)
                     .strength(1.6F, 6.0F)
                     .requiresCorrectToolForDrops()
@@ -75,7 +106,6 @@ public final class ModBlocks {
                     .strength(0.35F, 0.5F)
                     .sound(SoundType.SNOW)));
 
-    // Margarine Meadows blocks & plants
     public static final Block MARGARINE_TURF = registerWithItem("margarine_turf",
             new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
@@ -108,7 +138,6 @@ public final class ModBlocks {
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(PushReaction.DESTROY)));
 
-    // Fluid & portal blocks (no BlockItem)
     public static final LiquidBlock MELTED_BUTTER = registerWithoutItem("melted_butter",
             new MeltedButterLiquidBlock(ModFluids.MELTED_BUTTER,
                     BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)

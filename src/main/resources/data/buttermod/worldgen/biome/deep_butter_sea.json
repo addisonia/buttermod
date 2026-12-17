@@ -21,7 +21,14 @@
     "axolotls": [],
     "creature": [],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "buttermod:butteragon",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [
       {
@@ -31,21 +38,27 @@
         "maxCount": 6
       }
     ],
-    "water_creature": [
-      {
-        "type": "buttermod:butteragon",
-        "weight": 4,
-        "minCount": 1,
-        "maxCount": 1
-      }
-    ]
+    "water_creature": []
   },
   "spawn_costs": {
     "buttermod:butteragon": {
       "energy_budget": 0.7,
-      "charge": 0.5
+      "charge": 0.45
     }
   },
   "carvers": {},
-  "features": []
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ]
+  ]
 }

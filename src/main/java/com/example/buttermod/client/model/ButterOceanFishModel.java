@@ -10,6 +10,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
 
 public class ButterOceanFishModel extends HierarchicalModel<ButterOceanFishEntity> {
@@ -24,6 +25,7 @@ public class ButterOceanFishModel extends HierarchicalModel<ButterOceanFishEntit
     private final ModelPart rightFin;
 
     public ButterOceanFishModel(ModelPart root) {
+        super(RenderType::entityCutout);
         this.root = root;
         this.body = root.getChild("body");
         this.tailBase = this.body.getChild("tail_base");
@@ -52,25 +54,25 @@ public class ButterOceanFishModel extends HierarchicalModel<ButterOceanFishEntit
                 CubeListBuilder.create()
                         .texOffs(0, 16)
                         .addBox(0.0F, -3.0F, 0.0F, 0.0F, 3.0F, 7.0F),
-                PartPose.offset(0.0F, -2.5F, -2.0F));
+                PartPose.offset(0.0F, -2.55F, -2.0F));
 
         body.addOrReplaceChild("pelvic_fin",
                 CubeListBuilder.create()
                         .texOffs(16, 16)
                         .addBox(0.0F, 0.0F, 0.0F, 0.0F, 2.0F, 4.0F),
-                PartPose.offset(0.0F, 2.5F, 0.0F));
+                PartPose.offset(0.0F, 2.55F, 0.0F));
 
         body.addOrReplaceChild("right_fin",
                 CubeListBuilder.create()
                         .texOffs(28, 8)
                         .addBox(-4.0F, 0.0F, 0.0F, 4.0F, 0.0F, 3.0F),
-                PartPose.offsetAndRotation(-2.0F, 0.5F, -2.0F, 0.0F, 0.25F, -0.55F));
+                PartPose.offsetAndRotation(-2.08F, 0.5F, -2.0F, 0.0F, 0.25F, -0.55F));
 
         body.addOrReplaceChild("left_fin",
                 CubeListBuilder.create()
                         .texOffs(28, 12)
                         .addBox(0.0F, 0.0F, 0.0F, 4.0F, 0.0F, 3.0F),
-                PartPose.offsetAndRotation(2.0F, 0.5F, -2.0F, 0.0F, -0.25F, 0.55F));
+                PartPose.offsetAndRotation(2.08F, 0.5F, -2.0F, 0.0F, -0.25F, 0.55F));
 
         PartDefinition tailBase = body.addOrReplaceChild("tail_base",
                 CubeListBuilder.create()
@@ -82,7 +84,7 @@ public class ButterOceanFishModel extends HierarchicalModel<ButterOceanFishEntit
                 CubeListBuilder.create()
                         .texOffs(44, 8)
                         .addBox(0.0F, -4.0F, 0.0F, 0.0F, 8.0F, 5.0F),
-                PartPose.offset(0.0F, 0.0F, 4.0F));
+                PartPose.offset(0.0F, 0.0F, 4.05F));
 
         return LayerDefinition.create(mesh, 64, 32);
     }

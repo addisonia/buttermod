@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GGG",
+    "G G"
+  ],
+  "key": {
+    "G": {
+      "item": "buttermod:butter_gem"
+    }
+  },
+  "result": {
+    "id": "buttermod:butter_helmet",
+    "count": 1
+  }
+}

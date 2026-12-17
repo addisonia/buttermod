@@ -3,6 +3,13 @@
   "values": [
     "buttermod:milk_cauldron",
     "buttermod:butter_cauldron",
-    "buttermod:spoiled_milk_cauldron"
+    "buttermod:spoiled_milk_cauldron",
+    "buttermod:butterstone",
+    "buttermod:creamy_stone",
+    "buttermod:buttercrunch",
+    "buttermod:condensed_butter",
+    "buttermod:ultra_condensed_butter",
+    "buttermod:carbonized_butter",
+    "buttermod:butter_ore"
   ]
 }

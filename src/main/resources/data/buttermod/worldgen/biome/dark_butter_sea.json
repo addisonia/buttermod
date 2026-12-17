@@ -1,0 +1,80 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.2,
+  "downfall": 0.8,
+  "effects": {
+    "sky_color": 1970698,
+    "fog_color": 2824717,
+    "water_color": 3678221,
+    "water_fog_color": 1510147,
+    "grass_color": 4664852,
+    "foliage_color": 3808782,
+    "particle": {
+      "options": {
+        "type": "minecraft:ash"
+      },
+      "probability": 0.025
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
+      "tick_delay": 3200,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "buttermod:crusty_king",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "buttermod:butteragon",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "buttermod:butter_ocean_fish",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "water_creature": []
+  },
+  "spawn_costs": {
+    "buttermod:crusty_king": {
+      "energy_budget": 0.8,
+      "charge": 0.7
+    },
+    "buttermod:butteragon": {
+      "energy_budget": 0.7,
+      "charge": 0.45
+    }
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ]
+  ]
+}

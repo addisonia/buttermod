@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PPP",
+    "BBB"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "buttermod:butter_stick"
+    }
+  },
+  "result": {
+    "id": "buttermod:butter_boat",
+    "count": 1
+  }
+}
