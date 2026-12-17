@@ -356,7 +356,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_flats"
+                              "Name": "buttermod:butter_block"
                             }
                           }
                         },
@@ -978,7 +978,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_flats"
+                              "Name": "buttermod:butter_block"
                             }
                           }
                         }
@@ -1020,7 +1020,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_flats"
+                              "Name": "buttermod:butter_block"
                             }
                           }
                         },
@@ -1301,7 +1301,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "buttermod:butter_flats"
+                        "Name": "buttermod:butter_block"
                       }
                     }
                   },
@@ -1389,7 +1389,7 @@
                   {
                     "type": "minecraft:block",
                     "result_state": {
-                      "Name": "buttermod:butter_flats"
+                      "Name": "buttermod:butter_block"
                     }
                   }
                 ]
