@@ -36,7 +36,6 @@
   "entity.buttermod.butterfish": "Butterfish",
   "entity.buttermod.butter_ocean_fish": "Butter Ocean Fish",
   "entity.buttermod.butteragon": "Butteragon",
-  "biome.buttermod.butter_block": "Butter Block",
   "biome.buttermod.butter_sea": "Butter Sea",
   "biome.buttermod.deep_butter_sea": "Deep Butter Sea",
   "item.buttermod.butterknife": "Butterknife",
@@ -116,5 +115,9 @@
   "entity.buttermod.greasy_worm": "Giant Greasy Worm",
   "entity.buttermod.grease_guardian": "Grease Guardian",
   "death.attack.buttermod.stroke": "%1$s had a stroke",
-  "death.attack.buttermod.stroke.player": "%1$s had a stroke while fighting %2$s"
+  "death.attack.buttermod.stroke.player": "%1$s had a stroke while fighting %2$s",
+  "biome.buttermod.butter_flats": "Butter Flats",
+  "item.buttermod.greasy_saddle": "Greasy Saddle",
+  "item.buttermod.butter_hog_spawn_egg": "Butter Hog Spawn Egg",
+  "entity.buttermod.butter_hog": "Butter Hog"
 }

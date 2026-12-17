@@ -35,6 +35,10 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.Merchant;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -45,9 +49,14 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
-public class ButterBoyEntity extends PathfinderMob {
+public class ButterBoyEntity extends PathfinderMob implements Merchant {
     private static final EntityDataAccessor<Boolean> DATA_TRADED =
             SynchedEntityData.defineId(ButterBoyEntity.class, EntityDataSerializers.BOOLEAN);
+
+    @Nullable
+    private Player tradingPlayer;
+    private MerchantOffers offers = new MerchantOffers();
+    private boolean offersInitialized = false;
 
     public ButterBoyEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -87,66 +96,123 @@ public class ButterBoyEntity extends PathfinderMob {
         return false;
     }
 
+    private void ensureOffers(ServerLevel serverLevel) {
+        if (this.offersInitialized && !this.offers.isEmpty()) {
+            return;
+        }
+        MerchantOffers built = new MerchantOffers();
+
+        // 5 Butter Ores or 5 Greasy Gems -> Buttery Map to Mr. Butterman
+        ItemStack map = ButteryMapHelper.createButteryMap(serverLevel, this.blockPosition());
+        if (!map.isEmpty()) {
+            built.add(new MerchantOffer(
+                    new ItemCost(ModBlocks.BUTTER_ORE.asItem(), 5),
+                    map.copy(), 12, 5, 0.05F));
+            built.add(new MerchantOffer(
+                    new ItemCost(ModItems.GREASY_GEM, 5),
+                    map.copy(), 12, 5, 0.05F));
+        }
+
+        // 8 Butter Ores or 8 Greasy Gems -> Greasy Saddle for 2-player Butter Hog riding
+        built.add(new MerchantOffer(
+                new ItemCost(ModBlocks.BUTTER_ORE.asItem(), 8),
+                new ItemStack(ModItems.GREASY_SADDLE), 12, 5, 0.05F));
+        built.add(new MerchantOffer(
+                new ItemCost(ModItems.GREASY_GEM, 8),
+                new ItemStack(ModItems.GREASY_SADDLE), 12, 5, 0.05F));
+
+        this.offers = built;
+        this.offersInitialized = true;
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand != InteractionHand.MAIN_HAND) {
+        if (hand != InteractionHand.MAIN_HAND || !this.isAlive() || this.tradingPlayer != null) {
             return InteractionResult.PASS;
         }
-        ItemStack stack = player.getItemInHand(hand);
-
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
-            boolean validPayment = (stack.is(ModBlocks.BUTTER_ORE.asItem()) || stack.is(ModItems.GREASY_GEM))
-                    && stack.getCount() >= 5;
-
-            if (validPayment) {
-                ItemStack map = ButteryMapHelper.createButteryMap(serverLevel, this.blockPosition());
-                if (map.isEmpty()) {
-                    player.displayClientMessage(
-                            Component.literal("Butter Boy: Hmm... I can't sense Mr. Butterman's temple from this realm!"),
-                            false);
-                    return InteractionResult.CONSUME;
-                }
-
-                if (!player.getAbilities().instabuild) {
-                    stack.shrink(5);
-                }
-                if (!player.getInventory().add(map)) {
-                    player.drop(map, false);
-                }
-
-                this.setHasTraded(true);
-                serverLevel.playSound(null, this.blockPosition(), SoundEvents.VILLAGER_YES,
-                        SoundSource.NEUTRAL, 1.0F, 1.35F);
-                serverLevel.sendParticles(
-                        ParticleTypes.HAPPY_VILLAGER,
-                        this.getX(), this.getY() + 0.8, this.getZ(),
-                        12, 0.35, 0.35, 0.35, 0.05);
-                player.displayClientMessage(
-                        Component.literal("Butter Boy: Follow this Buttery Map straight to Mr. Butterman's temple!")
-                                .withStyle(ChatFormatting.GOLD),
-                        false);
-                return InteractionResult.SUCCESS;
-            } else {
-                this.setHasTraded(true); // Stops persistently trailing once you've spoken to him
-                serverLevel.playSound(null, this.blockPosition(), SoundEvents.VILLAGER_AMBIENT,
-                        SoundSource.NEUTRAL, 0.9F, 1.4F);
-                player.displayClientMessage(
-                        Component.literal("Butter Boy: Trade me 5 Butter Ores or 5 Greasy Gems for a Buttery Map to Mr. Butterman!")
-                                .withStyle(ChatFormatting.YELLOW),
-                        false);
-                return InteractionResult.CONSUME;
-            }
+            this.setHasTraded(true);
+            ensureOffers(serverLevel);
+            this.setTradingPlayer(player);
+            this.openTradingScreen(player, this.getDisplayName(), 1);
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
+    // --- Merchant implementation ---
+
+    @Override
+    public void setTradingPlayer(@Nullable Player tradingPlayer) {
+        this.tradingPlayer = tradingPlayer;
+    }
+
+    @Nullable
+    @Override
+    public Player getTradingPlayer() {
+        return this.tradingPlayer;
+    }
+
+    @Override
+    public MerchantOffers getOffers() {
+        if (this.level() instanceof ServerLevel serverLevel) {
+            ensureOffers(serverLevel);
+        }
+        return this.offers;
+    }
+
+    @Override
+    public void overrideOffers(MerchantOffers offers) {
+        this.offers = offers;
+    }
+
+    @Override
+    public void notifyTrade(MerchantOffer offer) {
+        offer.increaseUses();
+        this.ambientSoundTime = -this.getAmbientSoundInterval();
+        this.playSound(SoundEvents.VILLAGER_YES, 1.0F, this.getVoicePitch());
+        if (this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(
+                    ParticleTypes.HAPPY_VILLAGER,
+                    this.getX(), this.getY() + 0.8, this.getZ(),
+                    10, 0.35, 0.35, 0.35, 0.05);
+        }
+    }
+
+    @Override
+    public void notifyTradeUpdated(ItemStack stack) {}
+
+    @Override
+    public int getVillagerXp() {
+        return 0;
+    }
+
+    @Override
+    public void overrideXp(int xp) {}
+
+    @Override
+    public boolean showProgressBar() {
+        return false;
+    }
+
+    @Override
+    public SoundEvent getNotifyTradeSound() {
+        return SoundEvents.VILLAGER_YES;
+    }
+
+    @Override
+    public boolean isClientSide() {
+        return this.level().isClientSide;
+    }
+
+    // --- Death & 7 Giant Greasy Worms Revenge ---
+
     @Override
     public void die(DamageSource damageSource) {
+        this.setTradingPlayer(null);
         super.die(damageSource);
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
             BlockPos deathPos = this.blockPosition();
 
-            // Flash ominous title right on screen for all nearby players
             Component title = Component.literal("The Butterworld Remembers...")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
             for (ServerPlayer sp : serverLevel.players()) {
@@ -157,7 +223,6 @@ public class ButterBoyEntity extends PathfinderMob {
                 }
             }
 
-            // Pop 7 Giant Greasy Worms straight out of the ground around the death site
             List<UUID> spawnedWormIds = new ArrayList<>();
             BlockState groundState = serverLevel.getBlockState(deathPos.below());
             if (groundState.isAir()) {
@@ -237,7 +302,7 @@ public class ButterBoyEntity extends PathfinderMob {
 
         @Override
         public boolean canUse() {
-            if (this.boy.hasTraded()) {
+            if (this.boy.hasTraded() || this.boy.getTradingPlayer() != null) {
                 return false;
             }
             this.targetPlayer = this.boy.level().getNearestPlayer(this.boy, 28.0);
@@ -247,6 +312,7 @@ public class ButterBoyEntity extends PathfinderMob {
         @Override
         public boolean canContinueToUse() {
             return !this.boy.hasTraded()
+                    && this.boy.getTradingPlayer() == null
                     && this.targetPlayer != null
                     && this.targetPlayer.isAlive()
                     && this.boy.distanceToSqr(this.targetPlayer) <= 32.0 * 32.0;

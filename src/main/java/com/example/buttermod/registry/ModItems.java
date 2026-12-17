@@ -257,6 +257,12 @@ public final class ModItems {
         public static final Item GREASE_GUARDIAN_SPAWN_EGG = register("grease_guardian_spawn_egg",
                         new SpawnEggItem(ModEntities.GREASE_GUARDIAN, 0x3A2E1E, 0xFFCC29, new Item.Properties()));
 
+        public static final Item GREASY_SADDLE = register("greasy_saddle",
+                        new Item(new Item.Properties().stacksTo(1)));
+
+        public static final Item BUTTER_HOG_SPAWN_EGG = register("butter_hog_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_HOG, 0xF5C742, 0xD97D54, new Item.Properties()));
+
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);
         }

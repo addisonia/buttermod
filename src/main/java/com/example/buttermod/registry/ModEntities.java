@@ -4,6 +4,7 @@ import com.example.buttermod.ButterMod;
 import com.example.buttermod.entity.ButterBoatEntity;
 import com.example.buttermod.entity.ButterBoyEntity;
 import com.example.buttermod.entity.ButterBugEntity;
+import com.example.buttermod.entity.ButterHogEntity;
 import com.example.buttermod.entity.ButterMissileEntity;
 import com.example.buttermod.entity.ButterOceanFishEntity;
 import com.example.buttermod.entity.ButterSlugEntity;
@@ -202,6 +203,15 @@ public final class ModEntities {
                                         .clientTrackingRange(16)
                                         .build(ButterMod.id("grease_guardian").toString()));
 
+        public static final EntityType<ButterHogEntity> BUTTER_HOG = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("butter_hog"),
+                        EntityType.Builder.of(ButterHogEntity::new, MobCategory.CREATURE)
+                                        .sized(1.65F, 1.55F)
+                                        .eyeHeight(1.15F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("butter_hog").toString()));
+
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
@@ -219,6 +229,13 @@ public final class ModEntities {
                 FabricDefaultAttributeRegistry.register(BUTTER_BOY, ButterBoyEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(GREASY_WORM, GreasyWormEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(GREASE_GUARDIAN, GreaseGuardianEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(BUTTER_HOG, ButterHogEntity.createAttributes());
+
+                SpawnPlacements.register(
+                                BUTTER_HOG,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                ButterHogEntity::canHogSpawn);
 
                 SpawnPlacements.register(
                                 GREASE_GUARDIAN,

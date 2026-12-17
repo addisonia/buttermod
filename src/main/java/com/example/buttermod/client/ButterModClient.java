@@ -2,6 +2,7 @@ package com.example.buttermod.client;
 
 import com.example.buttermod.client.model.ButterBoyModel;
 import com.example.buttermod.client.model.ButterBugModel;
+import com.example.buttermod.client.model.ButterHogModel;
 import com.example.buttermod.client.model.ButterMissileModel;
 import com.example.buttermod.client.model.ButterOceanFishModel;
 import com.example.buttermod.client.model.ButterSlugModel;
@@ -80,6 +81,10 @@ public class ButterModClient implements ClientModInitializer {
                 EntityRendererRegistry.register(ModEntities.BUTTER_BOY, ButterBoyRenderer::new);
                 EntityRendererRegistry.register(ModEntities.GREASY_WORM, GreasyWormRenderer::new);
                 EntityRendererRegistry.register(ModEntities.GREASE_GUARDIAN, GreaseGuardianRenderer::new);
+
+                EntityModelLayerRegistry.registerModelLayer(ButterHogModel.LAYER_LOCATION,
+                                ButterHogModel::createBodyLayer);
+                EntityRendererRegistry.register(ModEntities.BUTTER_HOG, ButterHogRenderer::new);
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
                                 ModFluids.MELTED_BUTTER,

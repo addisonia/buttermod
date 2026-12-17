@@ -307,7 +307,7 @@
               "if_true": {
                 "type": "minecraft:biome",
                 "biome_is": [
-                  "buttermod:butter_block"
+                  "buttermod:butter_flats"
                 ]
               },
               "then_run": {
@@ -356,7 +356,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_block"
+                              "Name": "buttermod:butter_flats"
                             }
                           }
                         },
@@ -978,7 +978,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_block"
+                              "Name": "buttermod:butter_flats"
                             }
                           }
                         }
@@ -1020,7 +1020,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "buttermod:butter_block"
+                              "Name": "buttermod:butter_flats"
                             }
                           }
                         },
@@ -1301,7 +1301,7 @@
                     "then_run": {
                       "type": "minecraft:block",
                       "result_state": {
-                        "Name": "buttermod:butter_block"
+                        "Name": "buttermod:butter_flats"
                       }
                     }
                   },
@@ -1389,7 +1389,7 @@
                   {
                     "type": "minecraft:block",
                     "result_state": {
-                      "Name": "buttermod:butter_block"
+                      "Name": "buttermod:butter_flats"
                     }
                   }
                 ]

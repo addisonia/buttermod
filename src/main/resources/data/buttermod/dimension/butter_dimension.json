@@ -157,7 +157,7 @@
           }
         },
         {
-          "biome": "buttermod:butter_block",
+          "biome": "buttermod:butter_flats",
           "parameters": {
             "continentalness": [
               -0.06,
@@ -337,7 +337,7 @@
           }
         },
         {
-          "biome": "buttermod:butter_block",
+          "biome": "buttermod:butter_flats",
           "parameters": {
             "continentalness": [
               0.14,

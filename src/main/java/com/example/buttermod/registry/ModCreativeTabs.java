@@ -94,6 +94,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.BUTTER_BOY_SPAWN_EGG);
                         output.accept(ModItems.GREASY_WORM_SPAWN_EGG);
                         output.accept(ModItems.GREASE_GUARDIAN_SPAWN_EGG);
+
+                        output.accept(ModItems.GREASY_SADDLE);
+                        output.accept(ModItems.BUTTER_HOG_SPAWN_EGG);
                     })
                     .build());
 

@@ -1,6 +1,6 @@
 # Butter Mod (`buttermod`)
 
-A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 13-biome dairy realm featuring golden lakes, high-elevation flowing Whole Milk rivers, terraced Hot Creams springs, Avatar/Aether-like floating butter islands, towering dripping Carboniferous Butter Trees, Salty Spines, subterranean Butter Caves, temple-crowned Butter Mountains ruled by **Mr. Butterman** & patrolled by colossal **Grease Guardians**, and a pitch-dark abyssal ocean ruled by the 1,000 HP **Crusty King**.
+A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 13-biome dairy realm featuring golden lakes, high-elevation flowing Whole Milk rivers, terraced Hot Creams springs, Avatar/Aether-like floating butter islands, towering dripping Carboniferous Butter Trees, Salty Spines, subterranean Butter Caves, rideable 2-player Butter Hogs, temple-crowned Butter Mountains ruled by **Mr. Butterman** & patrolled by colossal **Grease Guardians**, and a pitch-dark abyssal ocean ruled by the 1,000 HP **Crusty King**.
 
 ---
 
@@ -12,11 +12,13 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 1
 3. Leave it in **direct daytime sunlight** for **60 seconds** -> it turns into a **Spoiled Milk Cauldron**. Scooping grants `Not Fine Wine` and yields a drinkable **Bucket of Spoiled Milk** (Nausea & Poison).
 4. Craft **9 Sticks of Butter** into a **Block of Butter**.
 
-### 2. Entering the Butter Dimension & Meeting Butter Boy
+### 2. Entering the Butter Dimension & Trading With Butter Boy
 1. Build a Nether-style portal frame out of **Blocks of Butter** (minimum 4x5 outer / 2x3 interior, up to 21x21 interior).
 2. Right-click the inside of the frame with a **Milk Bucket** or **Bucket of Whole Milk** — it lights the **Butter Portal** and returns an empty **Bucket**.
-3. Step through to unlock **`Big Dairy`**. On your very first visit, the half-height **Butter Boy** spawns nearby and follows you until you interact with him!
-4. Trade Butter Boy **5 Butter Ores** or **5 Greasy Gems** (`Butterball` + `Diamond` or `Emerald`) to receive a **Buttery Map** guiding you straight to **Mr. Butterman's Butter Temple**.
+3. Step through to unlock **`Big Dairy`**. On your very first visit, the half-height **Butter Boy** spawns nearby and follows you until you open his trading screen!
+4. **Butter Boy Trades:**
+   * **5 Butter Ores** or **5 Greasy Gems** (`Butterball` + `Diamond` or `Emerald`) -> **Buttery Map** pointing straight to **Mr. Butterman's Butter Temple**.
+   * **8 Butter Ores** or **8 Greasy Gems** -> **Greasy Saddle** (equips onto a **Butter Hog** so **2 players** can ride together).
 5. *Warning:* Killing Butter Boy flashes **`"The Butterworld Remembers..."`** across the screen and summons **7 Giant Greasy Worms** bursting from underground (8 dmg/hit). Butter Boy respawns once all 7 worms are slain or all nearby players fall.
 6. *Sleeping:* Lying in a bed inside the Butter Dimension lets you rest for ~3 seconds before waking up nauseous and granting **`Rested And Weary`**.
 
@@ -36,10 +38,10 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 1
 
 | Biome | ID | Terrain & Highlights | Wildlife / Bosses |
 | :--- | :--- | :--- | :--- |
-| **Butter Bay** | `buttermod:butter_bay` | Golden plains of Hardened, Soft, and Cracked Butter with low-elevation **Melted Butter** lakes & rivers. | 12-variant **Butterfish**, **Butter Slugs**, **Fatty Falcons** |
-| **Butter Block** | `buttermod:butter_block` | Sweeping golden flats pierced by massive tilted **Blocks of Butter** jutting from the earth. | **Cream Cows** |
-| **Margarine Meadows** | `buttermod:margarine_meadows` | Carboniferous rolling hills of Margarine Turf, 3-5 block tall **Buttergrass**, **Buttercups**, and high-elevation **Whole Milk Ponds**. | **Butterbees**, **Cream Cows**, **Butter Slugs**, **Fatty Falcons** |
-| **Forested Fields** | `buttermod:forested_fields` | Wide prehistoric fields with spaced-out **22-36 block tall dripping Carboniferous Butter Trees** (`Butter Log`, `Butter Leaves`, `Butter Sapling`). | **Slimers** *(Small tree-climbers & Large)*, **Butterbees**, **Cream Cows**, **Butter Slugs**, **Fatty Falcons** |
+| **Butter Bay** | `buttermod:butter_bay` | Golden plains of Hardened, Soft, and Cracked Butter with low-elevation **Melted Butter** lakes & rivers. | 12-variant **Butterfish**, **Butter Hogs**, **Butter Slugs**, **Fatty Falcons** |
+| **Butter Flats** | `buttermod:butter_flats` | Sweeping golden flats pierced by massive tilted **Blocks of Butter** jutting from the earth. | **Butter Hogs**, **Cream Cows** |
+| **Margarine Meadows** | `buttermod:margarine_meadows` | Carboniferous rolling hills of Margarine Turf, 3-5 block tall **Buttergrass**, **Buttercups**, and high-elevation **Whole Milk Ponds**. | **Butterbees**, **Cream Cows**, **Butter Hogs**, **Butter Slugs**, **Fatty Falcons** |
+| **Forested Fields** | `buttermod:forested_fields` | Wide prehistoric fields with spaced-out **22-36 block tall dripping Carboniferous Butter Trees** (`Butter Log`, `Butter Leaves`, `Butter Sapling`). | **Slimers** *(Small tree-climbers & Large)*, **Butter Hogs**, **Butterbees**, **Cream Cows**, **Butter Slugs**, **Fatty Falcons** |
 | **Salty Spines** | `buttermod:salty_spines` | Pale crystalline flats & ridges bristling with **Salted Butter**, **Hardened Salted Butter**, and **Aged Salted Butter** spines + high-elevation **Whole Milk Streams**. | **Butter Slugs**, **Fatty Falcons** |
 | **Hot Creams** | `buttermod:hot_creams` | Natural terraced travertine hot springs filled with steaming **Hot Cream** fluid that **deep-fries** any thrown raw OR cooked meat/fish and grants `Deep Fried` when you jump in. | **Cream Cows**, **Butter Slugs** |
 | **Floaters** | `buttermod:floaters` | Avatar/Aether-inspired floating butter islands suspended high in the air with cascading **Melted Butter waterfalls**. | **Fatty Falcons**, **Butterbees** |
@@ -56,10 +58,11 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 1
 
 | Mob | Health | Behavior | Habitat | Drops |
 | :--- | :---: | :--- | :--- | :--- |
-| **Butter Boy** | 20 HP | Half-height trader spawning on first dimension entry; follows you until spoken to; trades **Buttery Map** for 5 Butter Ores or 5 Greasy Gems. Killing him summons **7 Giant Greasy Worms** | Butter Dimension entry | -- |
+| **Butter Boy** | 20 HP | Half-height trader spawning on first dimension entry; follows you until spoken to; trades **Buttery Map** (5) & **Greasy Saddle** (8) for Butter Ores or Greasy Gems. Killing him summons **7 Giant Greasy Worms** | Butter Dimension entry | -- |
 | **Giant Greasy Worm** | 45 HP | **Hostile** subterranean avenger (8 dmg/hit) that pops out of the ground in packs of 7 if Butter Boy is killed | Summoned on Butter Boy's death | 2-4 Butterballs, chance of Greasy Gem |
+| **Butter Hog** | 44 HP | Large weird butter-hump hog; equip a **Greasy Saddle** to ride with **up to 2 players at once** (Sneak + empty hand removes saddle). Breedable with Butterballs, Sticks, Buttergrass, or Buttercups | Butter Bay, Butter Flats, Margarine Meadows, Forested Fields | 2-4 Porkchops/Cooked Porkchops, 2-4 Butterballs (+ Greasy Saddle if equipped) |
 | **Butterbee** | 12 HP | Neutral pollinator drawn to Buttercups | Margarine Meadows, Forested Fields, Floaters | -- |
-| **Cream Cow** | 14 HP | Passive; milkable (`Extra Thick`); breedable with Wheat, Buttergrass, or Buttercups | Meadows, Fields, Butter Block, Hot Creams | Leather, Beef/Steak + **Butterballs** |
+| **Cream Cow** | 14 HP | Passive; milkable (`Extra Thick`); breedable with Wheat, Buttergrass, or Buttercups | Meadows, Fields, Butter Flats, Hot Creams | Leather, Beef/Steak + **Butterballs** |
 | **Butter Slug** | 8 HP | Passive plump butter slug leaving faint butter drips | Butter Bay *(common)*, Meadows, Fields, Spines, Hot Creams | 1-2 Butterballs |
 | **Cream Crow** | 8 HP | Passive white mountain crow with a golden beak | Butter Mountain | 1-2 Feathers, chance of Butterball |
 | **Fatty Falcon** | 22 HP | High-soaring gray-and-yellow golden-eagle raptor that glides overhead and occasionally dives to hunt **Butter Slugs** | Skies across open biomes | 2-4 Feathers, 1-2 Butterballs |
@@ -102,7 +105,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 1
 
 * **Full Butter Armor Set Bonus:** Crafted from **Butter Gems** (Diamond defense/toughness, Iron durability). Wearing all 4 pieces **reduces all butter attacks by 50%** and makes you **immune to sticky & slimy butter splatter effects**.
 * **Butter Beacon Weapon:** Dropped by **Mr. Butterman**. Hold right-click to spray a wide golden butter beam (up to 4s, **10 damage/second**), followed by a **10-second cooldown**.
-* **Buttery Map & Greasy Gems:** Craft a **Greasy Gem** (`Butterball` + `Diamond` or `Emerald`) and trade 5 Greasy Gems (or 5 Butter Ores) to **Butter Boy** for a **Buttery Map** pointing straight to Mr. Butterman's temple.
+* **Buttery Map, Greasy Saddle & Greasy Gems:** Craft a **Greasy Gem** (`Butterball` + `Diamond` or `Emerald`) and trade with **Butter Boy**: **5** for a **Buttery Map** (guides to Mr. Butterman) or **8** for a **Greasy Saddle** (for 2-player **Butter Hog** riding).
 * **Throwable Butterballs:** Right-click to hurl a **Butterball** — deals **0.5 hearts**, applies **Buttered**, and creates a **Butter Splash** on impact (also crafts 4 -> 1 Stick of Butter).
 * **Bottle of Butter:** Right-click **Melted Butter** with an empty **Glass Bottle** to scoop a drinkable **Bottle of Butter**.
 * **Whole Milk & Hot Cream Fluids:** Scoop high-elevation **Whole Milk** streams with a Bucket (`Bucket of Whole Milk` — lights Butter Portals & fills Cauldrons). Toss any **raw or cooked** meat/fish into **Hot Cream** springs to fry it into **Deep Fried** food.
@@ -122,11 +125,13 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — a 1
 
 # Locate the Butter Temple & biomes
 /locate structure buttermod:butter_temple
+/locate biome buttermod:butter_flats
 /locate biome buttermod:butter_mountain
 /locate biome buttermod:hot_creams
 /locate biome buttermod:floaters
 
 # Summon new entities
+/summon buttermod:butter_hog
 /summon buttermod:butter_boy
 /summon buttermod:grease_guardian
 /summon buttermod:greasy_worm
