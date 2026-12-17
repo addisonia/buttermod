@@ -2,6 +2,7 @@ package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.entity.ButterBoatEntity;
+import com.example.buttermod.entity.ButterBoyEntity;
 import com.example.buttermod.entity.ButterBugEntity;
 import com.example.buttermod.entity.ButterMissileEntity;
 import com.example.buttermod.entity.ButterOceanFishEntity;
@@ -13,6 +14,8 @@ import com.example.buttermod.entity.CreamCowEntity;
 import com.example.buttermod.entity.CreamCrowEntity;
 import com.example.buttermod.entity.CrustyKingEntity;
 import com.example.buttermod.entity.FattyFalconEntity;
+import com.example.buttermod.entity.GreaseGuardianEntity;
+import com.example.buttermod.entity.GreasyWormEntity;
 import com.example.buttermod.entity.MegaSlimerEntity;
 import com.example.buttermod.entity.MrButtermanEntity;
 import com.example.buttermod.entity.SlimerEntity;
@@ -172,6 +175,33 @@ public final class ModEntities {
                                         .updateInterval(10)
                                         .build(ButterMod.id("thrown_butterball").toString()));
 
+        public static final EntityType<ButterBoyEntity> BUTTER_BOY = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("butter_boy"),
+                        EntityType.Builder.of(ButterBoyEntity::new, MobCategory.CREATURE)
+                                        .sized(0.55F, 0.95F)
+                                        .eyeHeight(0.8F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("butter_boy").toString()));
+
+        public static final EntityType<GreasyWormEntity> GREASY_WORM = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("greasy_worm"),
+                        EntityType.Builder.of(GreasyWormEntity::new, MobCategory.MONSTER)
+                                        .sized(1.4F, 1.1F)
+                                        .eyeHeight(0.75F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("greasy_worm").toString()));
+
+        public static final EntityType<GreaseGuardianEntity> GREASE_GUARDIAN = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("grease_guardian"),
+                        EntityType.Builder.of(GreaseGuardianEntity::new, MobCategory.CREATURE)
+                                        .sized(3.2F, 2.0F)
+                                        .eyeHeight(1.1F)
+                                        .clientTrackingRange(16)
+                                        .build(ButterMod.id("grease_guardian").toString()));
+
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
@@ -186,6 +216,15 @@ public final class ModEntities {
                 FabricDefaultAttributeRegistry.register(BUTTER_BUG, ButterBugEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_CROW, CreamCrowEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(FATTY_FALCON, FattyFalconEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(BUTTER_BOY, ButterBoyEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(GREASY_WORM, GreasyWormEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(GREASE_GUARDIAN, GreaseGuardianEntity.createAttributes());
+
+                SpawnPlacements.register(
+                                GREASE_GUARDIAN,
+                                SpawnPlacementTypes.NO_RESTRICTIONS,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                GreaseGuardianEntity::canGuardianSpawn);
 
                 SpawnPlacements.register(
                                 CREAM_CROW,

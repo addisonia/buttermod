@@ -30,7 +30,11 @@ import com.example.buttermod.item.ButterballItem;
 
 public final class ModItems {
         public static final Item BUTTER_STICK = register("butter_stick",
-                        new ButterStickItem(new Item.Properties()));
+                        new ButterStickItem(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(3)
+                                        .saturationModifier(0.35F)
+                                        .alwaysEdible()
+                                        .build())));
 
         public static final Item BUTTERBALL = register("butterball",
                         new ButterballItem(new Item.Properties()));
@@ -155,9 +159,6 @@ public final class ModItems {
         public static final Item BUTTERBEE_SPAWN_EGG = register("butterbee_spawn_egg",
                         new SpawnEggItem(ModEntities.BUTTERBEE, 0xF6D34A, 0xFFF7D6, new Item.Properties()));
 
-        public static final Item CREAM_COW_SPAWN_EGG = register("cream_cow_spawn_egg",
-                        new SpawnEggItem(ModEntities.CREAM_COW, 0xFFF6DC, 0xE6B94C, new Item.Properties()));
-
         public static final Item BUTTERFISH_SPAWN_EGG = register("butterfish_spawn_egg",
                         new SpawnEggItem(ModEntities.BUTTERFISH, 0xF7D44A, 0xE88B28, new Item.Properties()));
 
@@ -235,11 +236,26 @@ public final class ModItems {
                         new Item(new Item.Properties().food(new FoodProperties.Builder()
                                         .nutrition(9).saturationModifier(0.95F).build())));
 
+        public static final Item CREAM_COW_SPAWN_EGG = register("cream_cow_spawn_egg",
+                        new SpawnEggItem(ModEntities.CREAM_COW, 0xD9A243, 0xFFF3CC, new Item.Properties()));
+
         public static final Item CREAM_CROW_SPAWN_EGG = register("cream_crow_spawn_egg",
-                        new SpawnEggItem(ModEntities.CREAM_CROW, 0xFFFDF5, 0xF5C22B, new Item.Properties()));
+                        new SpawnEggItem(ModEntities.CREAM_CROW, 0xFFFFFF, 0x262933, new Item.Properties()));
 
         public static final Item FATTY_FALCON_SPAWN_EGG = register("fatty_falcon_spawn_egg",
                         new SpawnEggItem(ModEntities.FATTY_FALCON, 0x7A786E, 0xF0C946, new Item.Properties()));
+
+        public static final Item GREASY_GEM = register("greasy_gem",
+                        new Item(new Item.Properties()));
+
+        public static final Item BUTTER_BOY_SPAWN_EGG = register("butter_boy_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_BOY, 0xFFE35C, 0x3D6EC9, new Item.Properties()));
+
+        public static final Item GREASY_WORM_SPAWN_EGG = register("greasy_worm_spawn_egg",
+                        new SpawnEggItem(ModEntities.GREASY_WORM, 0xA88A28, 0x6E1E24, new Item.Properties()));
+
+        public static final Item GREASE_GUARDIAN_SPAWN_EGG = register("grease_guardian_spawn_egg",
+                        new SpawnEggItem(ModEntities.GREASE_GUARDIAN, 0x3A2E1E, 0xFFCC29, new Item.Properties()));
 
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);

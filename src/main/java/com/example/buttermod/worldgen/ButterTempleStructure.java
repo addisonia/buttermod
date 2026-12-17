@@ -19,15 +19,34 @@ public class ButterTempleStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-        int cx = context.chunkPos().getMiddleBlockX();
-        int cz = context.chunkPos().getMiddleBlockZ();
-        int surfaceY = context.chunkGenerator().getFirstOccupiedHeight(
-                cx, cz, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+        int baseX = context.chunkPos().getMiddleBlockX();
+        int baseZ = context.chunkPos().getMiddleBlockZ();
 
-        int clampedY = Mth.clamp(surfaceY, 96, context.heightAccessor().getMaxBuildHeight() - 26);
+        // Pick the highest point in a small cross around the chunk center to crown the peak
+        int bestX = baseX;
+        int bestZ = baseZ;
+        int bestY = context.chunkGenerator().getFirstOccupiedHeight(
+                baseX, baseZ, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+
+        int[][] samples = {{6, 0}, {-6, 0}, {0, 6}, {0, -6}};
+        for (int[] s : samples) {
+            int sx = baseX + s[0];
+            int sz = baseZ + s[1];
+            int sy = context.chunkGenerator().getFirstOccupiedHeight(
+                    sx, sz, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+            if (sy > bestY) {
+                bestY = sy;
+                bestX = sx;
+                bestZ = sz;
+            }
+        }
+
+        int clampedY = Mth.clamp(bestY, 84, context.heightAccessor().getMaxBuildHeight() - 26);
+        final int finalX = bestX;
+        final int finalZ = bestZ;
         return Optional.of(new GenerationStub(
-                new BlockPos(cx, clampedY, cz),
-                builder -> builder.addPiece(new ButterTemplePiece(cx, clampedY, cz))));
+                new BlockPos(finalX, clampedY, finalZ),
+                builder -> builder.addPiece(new ButterTemplePiece(finalX, clampedY, finalZ))));
     }
 
     @Override

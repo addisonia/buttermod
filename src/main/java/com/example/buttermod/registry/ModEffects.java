@@ -2,6 +2,7 @@ package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.effect.ButteredEffect;
+import com.example.buttermod.effect.HeartDiseaseEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,6 +13,11 @@ public final class ModEffects {
             BuiltInRegistries.MOB_EFFECT,
             ButterMod.id("buttered"),
             new ButteredEffect());
+
+    public static final Holder<MobEffect> HEART_DISEASE = Registry.registerForHolder(
+            BuiltInRegistries.MOB_EFFECT,
+            ButterMod.id("heart_disease"),
+            new HeartDiseaseEffect());
 
     public static void register() {}
 

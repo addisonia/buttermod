@@ -89,6 +89,11 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.DEEP_FRIED_BUTTERFISH);
                         output.accept(ModItems.CREAM_CROW_SPAWN_EGG);
                         output.accept(ModItems.FATTY_FALCON_SPAWN_EGG);
+
+                        output.accept(ModItems.GREASY_GEM);
+                        output.accept(ModItems.BUTTER_BOY_SPAWN_EGG);
+                        output.accept(ModItems.GREASY_WORM_SPAWN_EGG);
+                        output.accept(ModItems.GREASE_GUARDIAN_SPAWN_EGG);
                     })
                     .build());
 

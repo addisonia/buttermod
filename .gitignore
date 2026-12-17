@@ -40,3 +40,16 @@ replay_*.log
 *.jfr
 
 .venv/
+
+
+# python scripts:
+add_survival_content.py
+generate_textures.py
+update_butter_abyss_and_gear.py
+update_butter_caves_and_knife.py 
+update_butter_cholesterol_and_guardians.py 
+update_butter_expansion.py 
+update_butter_final.py 
+update_butter_mega_expansion.py 
+update_butter_sky_and_springs.py
+

@@ -1,8 +1,10 @@
 package com.example.buttermod.item;
 
 import com.example.buttermod.registry.ModEffects;
+import com.example.buttermod.util.ModAdvancements;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -14,9 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import com.example.buttermod.util.ModAdvancements;
-import net.minecraft.server.level.ServerPlayer;
-
 
 public class ButterStickItem extends Item {
     private static final int BUTTERED_TICKS = 600; // 30 seconds
@@ -44,7 +43,8 @@ public class ButterStickItem extends Item {
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
-        return InteractionResultHolder.pass(stack);
+        // Normal right-click eats the Stick of Butter!
+        return super.use(level, player, hand);
     }
 
     private void applyButter(Level level, LivingEntity target, Player user, ItemStack stack) {

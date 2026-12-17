@@ -4,7 +4,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LivingEntityButteredMixin",
-    "BoatMeltedButterMixin"
+    "BoatMeltedButterMixin",
+    "LivingEntityEatMixin"
+  ],
+  "client": [
+    "HeartDiseaseHudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

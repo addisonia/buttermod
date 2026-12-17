@@ -4,6 +4,7 @@ import com.example.buttermod.ButterMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
 
 public final class ModTags {
@@ -25,6 +26,13 @@ public final class ModTags {
                 TagKey.create(Registries.FLUID, ButterMod.id("hot_cream"));
 
         private Fluids() {}
+    }
+
+    public static final class Structures {
+        public static final TagKey<Structure> BUTTER_TEMPLE =
+                TagKey.create(Registries.STRUCTURE, ButterMod.id("butter_temple"));
+
+        private Structures() {}
     }
 
     private ModTags() {}

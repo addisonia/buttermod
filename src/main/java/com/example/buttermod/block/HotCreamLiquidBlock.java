@@ -63,14 +63,22 @@ public class HotCreamLiquidBlock extends LiquidBlock {
     }
 
     @Nullable
-    private static Item getDeepFriedResult(Item raw) {
-        if (raw == Items.BEEF) return ModItems.DEEP_FRIED_BEEF;
-        if (raw == Items.PORKCHOP) return ModItems.DEEP_FRIED_PORKCHOP;
-        if (raw == Items.CHICKEN) return ModItems.DEEP_FRIED_CHICKEN;
-        if (raw == Items.MUTTON) return ModItems.DEEP_FRIED_MUTTON;
-        if (raw == Items.RABBIT) return ModItems.DEEP_FRIED_RABBIT;
-        if (raw == Items.COD || raw == Items.SALMON) return ModItems.DEEP_FRIED_FISH;
-        if (raw == ModItems.RAW_BUTTERFISH) return ModItems.DEEP_FRIED_BUTTERFISH;
+    private static Item getDeepFriedResult(Item food) {
+        if (food == Items.BEEF || food == Items.COOKED_BEEF)
+            return ModItems.DEEP_FRIED_BEEF;
+        if (food == Items.PORKCHOP || food == Items.COOKED_PORKCHOP)
+            return ModItems.DEEP_FRIED_PORKCHOP;
+        if (food == Items.CHICKEN || food == Items.COOKED_CHICKEN)
+            return ModItems.DEEP_FRIED_CHICKEN;
+        if (food == Items.MUTTON || food == Items.COOKED_MUTTON)
+            return ModItems.DEEP_FRIED_MUTTON;
+        if (food == Items.RABBIT || food == Items.COOKED_RABBIT)
+            return ModItems.DEEP_FRIED_RABBIT;
+        if (food == Items.COD || food == Items.SALMON || food == Items.COOKED_COD || food == Items.COOKED_SALMON) {
+            return ModItems.DEEP_FRIED_FISH;
+        }
+        if (food == ModItems.RAW_BUTTERFISH)
+            return ModItems.DEEP_FRIED_BUTTERFISH;
         return null;
     }
 }

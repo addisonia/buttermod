@@ -49,20 +49,20 @@ public class MrButtermanEntity extends Monster {
     public static final int BEACON_FIRING = 2;
 
     public static final int CHARGE_DURATION = 200; // 10 seconds
-    public static final int FIRE_DURATION = 80;    // 4 seconds
+    public static final int FIRE_DURATION = 80; // 4 seconds
     private static final double BEACON_RANGE = 26.0;
     private static final double BEACON_RADIUS = 2.4;
 
-    private static final EntityDataAccessor<Integer> DATA_BEACON_STATE =
-            SynchedEntityData.defineId(MrButtermanEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Integer> DATA_BEACON_TICKS =
-            SynchedEntityData.defineId(MrButtermanEntity.class, EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Float> DATA_BEAM_X =
-            SynchedEntityData.defineId(MrButtermanEntity.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> DATA_BEAM_Y =
-            SynchedEntityData.defineId(MrButtermanEntity.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<Float> DATA_BEAM_Z =
-            SynchedEntityData.defineId(MrButtermanEntity.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> DATA_BEACON_STATE = SynchedEntityData
+            .defineId(MrButtermanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_BEACON_TICKS = SynchedEntityData
+            .defineId(MrButtermanEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> DATA_BEAM_X = SynchedEntityData.defineId(MrButtermanEntity.class,
+            EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_BEAM_Y = SynchedEntityData.defineId(MrButtermanEntity.class,
+            EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> DATA_BEAM_Z = SynchedEntityData.defineId(MrButtermanEntity.class,
+            EntityDataSerializers.FLOAT);
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(
             this.getDisplayName(),
@@ -178,7 +178,8 @@ public class MrButtermanEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {}
+    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    }
 
     @Override
     public void travel(Vec3 travelVector) {
@@ -233,6 +234,20 @@ public class MrButtermanEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        // Guarantee strictly 1 Mr. Butterman per Butter Mountain biome (safe
+        // post-worldgen check)
+        if (this.tickCount == 20 && this.level() instanceof ServerLevel serverLevel) {
+            List<MrButtermanEntity> nearby = serverLevel.getEntitiesOfClass(
+                    MrButtermanEntity.class,
+                    this.getBoundingBox().inflate(180.0),
+                    other -> other != this && other.isAlive());
+            for (MrButtermanEntity other : nearby) {
+                if (this.getUUID().compareTo(other.getUUID()) > 0) {
+                    this.discard();
+                    return;
+                }
+            }
+        }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.bossEvent.setName(this.getDisplayName());
         this.bossEvent.setColor(this.isPhaseTwo() ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.YELLOW);
@@ -296,9 +311,11 @@ public class MrButtermanEntity extends Monster {
         for (double d = 1.5; d <= BEACON_RANGE; d += 1.6) {
             Vec3 p = origin.add(dir.scale(d));
             double spread = 0.4 + (d / BEACON_RANGE) * 1.1;
-            serverLevel.sendParticles(ParticleTypes.FALLING_HONEY, p.x, p.y, p.z, 4, spread, spread * 0.75, spread, 0.03);
+            serverLevel.sendParticles(ParticleTypes.FALLING_HONEY, p.x, p.y, p.z, 4, spread, spread * 0.75, spread,
+                    0.03);
             if (fireTick % 2 == 0) {
-                serverLevel.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, spread * 0.35, spread * 0.35, spread * 0.35, 0.01);
+                serverLevel.sendParticles(ParticleTypes.END_ROD, p.x, p.y, p.z, 1, spread * 0.35, spread * 0.35,
+                        spread * 0.35, 0.01);
             }
         }
 
@@ -306,7 +323,8 @@ public class MrButtermanEntity extends Monster {
             this.playSound(SoundEvents.BEACON_AMBIENT, 2.0F, 1.25F);
         }
 
-        // Exact 10 damage/second -> 5.0 damage every 10 ticks (50% reduced by full Butter Armor)
+        // Exact 10 damage/second -> 5.0 damage every 10 ticks (50% reduced by full
+        // Butter Armor)
         if (fireTick % 10 == 0) {
             AABB searchBox = this.getBoundingBox().expandTowards(dir.scale(BEACON_RANGE)).inflate(BEACON_RADIUS + 1.5);
             List<LivingEntity> victims = serverLevel.getEntitiesOfClass(
@@ -389,7 +407,8 @@ public class MrButtermanEntity extends Monster {
 
             this.boss.getLookControl().setLookAt(target, 30.0F, 30.0F);
 
-            // Smoothly orbit above the player (slower and steadier while charging/firing the Butter Beacon)
+            // Smoothly orbit above the player (slower and steadier while charging/firing
+            // the Butter Beacon)
             this.orbitAngle += (this.beaconState == BEACON_IDLE) ? 0.045F : 0.015F;
             double radius = (this.beaconState == BEACON_IDLE) ? 10.5 : 9.0;
             double desiredX = target.getX() + Mth.cos(this.orbitAngle) * radius;
@@ -404,7 +423,8 @@ public class MrButtermanEntity extends Monster {
                 this.boss.setDeltaMovement(this.boss.getDeltaMovement().add(toDesired.normalize().scale(0.055)));
             }
 
-            // Phase 2 (<= 50% HP): slowly bring out & charge the Butter Beacon (10s), then spray (4s)
+            // Phase 2 (<= 50% HP): slowly bring out & charge the Butter Beacon (10s), then
+            // spray (4s)
             if (this.beaconState == BEACON_CHARGING) {
                 this.beaconTimer++;
                 this.smoothedAim = target.getBoundingBox().getCenter();
@@ -466,7 +486,7 @@ public class MrButtermanEntity extends Monster {
             }
             if (this.boss.distanceToSqr(target) <= 44.0 * 44.0) {
                 if (this.shotsUntilBarrage <= 0) {
-                    for (float angle : new float[]{-22.0F, -11.0F, 0.0F, 11.0F, 22.0F}) {
+                    for (float angle : new float[] { -22.0F, -11.0F, 0.0F, 11.0F, 22.0F }) {
                         this.boss.fireButterMissile(target, angle, 1.05);
                     }
                     this.boss.playSound(SoundEvents.BLAZE_SHOOT, 1.5F, 0.72F);
