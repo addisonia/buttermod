@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "buttermod:milk_cauldron",
+    "buttermod:butter_cauldron",
+    "buttermod:spoiled_milk_cauldron"
+  ]
+}

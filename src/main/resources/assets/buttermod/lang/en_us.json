@@ -1,6 +1,5 @@
 {
   "itemGroup.buttermod.butter_dimension": "Butter Dimension",
-
   "block.buttermod.butter_block": "Block of Butter",
   "block.buttermod.hardened_butter": "Hardened Butter",
   "block.buttermod.soft_butter": "Soft Butter",
@@ -15,16 +14,18 @@
   "block.buttermod.buttercup": "Buttercup",
   "block.buttermod.melted_butter": "Melted Butter",
   "block.buttermod.butter_portal": "Butter Portal",
-
   "item.buttermod.butter_stick": "Stick of Butter",
   "item.buttermod.melted_butter_bucket": "Bucket of Melted Butter",
   "item.buttermod.butterbee_spawn_egg": "Butterbee Spawn Egg",
   "item.buttermod.cream_cow_spawn_egg": "Cream Cow Spawn Egg",
-
   "entity.buttermod.butterbee": "Butterbee",
   "entity.buttermod.cream_cow": "Cream Cow",
-
   "biome.buttermod.butter_bay": "Butter Bay",
   "biome.buttermod.creamy_cliffs": "Creamy Cliffs",
-  "biome.buttermod.margarine_meadows": "Margarine Meadows"
+  "biome.buttermod.margarine_meadows": "Margarine Meadows",
+  "block.buttermod.milk_cauldron": "Milk Cauldron",
+  "block.buttermod.butter_cauldron": "Butter Cauldron",
+  "block.buttermod.spoiled_milk_cauldron": "Spoiled Milk Cauldron",
+  "item.buttermod.butter_bucket": "Bucket of Butter",
+  "item.buttermod.spoiled_milk_bucket": "Bucket of Spoiled Milk"
 }
