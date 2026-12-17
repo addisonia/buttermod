@@ -3,14 +3,47 @@ package com.example.buttermod.registry;
 import com.example.buttermod.ButterMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.UseAnim;
 
 public final class ModItems {
     public static final Item BUTTER_STICK = register("butter_stick",
             new Item(new Item.Properties()));
+
+    public static final Item BUTTER_BUCKET = register("butter_bucket",
+            new Item(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+    public static final Item SPOILED_MILK_BUCKET = register("spoiled_milk_bucket",
+            new Item(new Item.Properties()
+                    .craftRemainder(Items.BUCKET)
+                    .stacksTo(1)
+                    .food(new FoodProperties.Builder()
+                            .nutrition(1)
+                            .saturationModifier(0.1F)
+                            .alwaysEdible()
+                            .usingConvertsTo(Items.BUCKET)
+                            .effect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0), 1.0F)
+                            .effect(new MobEffectInstance(MobEffects.POISON, 120, 0), 0.85F)
+                            .build())) {
+                @Override
+                public UseAnim getUseAnimation(ItemStack stack) {
+                    return UseAnim.DRINK;
+                }
+
+                @Override
+                public SoundEvent getEatingSound() {
+                    return SoundEvents.GENERIC_DRINK;
+                }
+            });
 
     public static final Item MELTED_BUTTER_BUCKET = register("melted_butter_bucket",
             new BucketItem(ModFluids.MELTED_BUTTER,

@@ -29,6 +29,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BUTTERGRASS);
                         output.accept(ModBlocks.BUTTERCUP);
                         output.accept(ModItems.BUTTER_STICK);
+                        output.accept(ModItems.BUTTER_BUCKET);
+                        output.accept(ModItems.SPOILED_MILK_BUCKET);
                         output.accept(ModItems.MELTED_BUTTER_BUCKET);
                         output.accept(ModItems.BUTTERBEE_SPAWN_EGG);
                         output.accept(ModItems.CREAM_COW_SPAWN_EGG);

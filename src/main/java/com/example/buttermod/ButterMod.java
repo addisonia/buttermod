@@ -31,6 +31,16 @@ public class ButterMod implements ModInitializer {
         ModCreativeTabs.register();
         ButterPortalHelper.registerPoi();
         ButterPortalHelper.registerIgnitionEvent();
+        ModFluids.register();
+        ModBlocks.register();
+        ModBlockEntities.register();
+        ModEntities.register();
+        ModItems.register();
+        ModCauldronInteractions.register();
+        ModFeatures.register();
+        ModCreativeTabs.register();
+        ButterPortalHelper.registerPoi();
+        ButterPortalHelper.registerIgnitionEvent();
 
         LOGGER.info("Loaded Butter Mod!");
     }

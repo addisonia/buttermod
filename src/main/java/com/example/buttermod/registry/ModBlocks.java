@@ -130,6 +130,15 @@ public final class ModBlocks {
                     .noLootTable()
                     .pushReaction(PushReaction.BLOCK)));
 
+    public static final Block MILK_CAULDRON = registerWithoutItem("milk_cauldron",
+            new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+
+    public static final Block BUTTER_CAULDRON = registerWithoutItem("butter_cauldron",
+            new MilkCauldronBlock.Butter(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+
+    public static final Block SPOILED_MILK_CAULDRON = registerWithoutItem("spoiled_milk_cauldron",
+            new MilkCauldronBlock.SpoiledMilk(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+
     private static <T extends Block> T registerWithItem(String name, T block) {
         T registered = registerWithoutItem(name, block);
         Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name),

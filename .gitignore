@@ -1,25 +1,42 @@
-# Gradle & Build
+# gradle
+
 .gradle/
 build/
-!gradle/wrapper/gradle-wrapper.jar
+out/
+classes/
 
-# Minecraft test environment (saves, logs, crash reports)
-run/
+# eclipse
 
-# IDE & Editor settings
+*.launch
+
+# idea
+
 .idea/
 *.iml
 *.ipr
 *.iws
-.vscode/
+
+# vscode
+
 .settings/
+.vscode/
+bin/
 .classpath
 .project
-bin/
 
-# OS files
-.DS_Store
-Thumbs.db
+# macos
 
+*.DS_Store
 
-.venv
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+.venv/
