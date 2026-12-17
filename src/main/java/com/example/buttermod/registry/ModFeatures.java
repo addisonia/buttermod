@@ -2,6 +2,8 @@ package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.worldgen.ButterCaveFormationFeature;
+import com.example.buttermod.worldgen.ButterTempleFeature;
+import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
 import net.minecraft.core.Registry;
@@ -24,6 +26,16 @@ public final class ModFeatures {
             BuiltInRegistries.FEATURE,
             ButterMod.id("butter_cave_formation"),
             new ButterCaveFormationFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> CARBONIFEROUS_BUTTER_TREE = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("carboniferous_butter_tree"),
+            new CarboniferousButterTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final Feature<NoneFeatureConfiguration> BUTTER_TEMPLE = Registry.register(
+            BuiltInRegistries.FEATURE,
+            ButterMod.id("butter_temple"),
+            new ButterTempleFeature(NoneFeatureConfiguration.CODEC));
 
     public static void register() {}
 

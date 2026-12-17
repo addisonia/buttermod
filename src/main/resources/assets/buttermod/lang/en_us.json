@@ -62,5 +62,14 @@
   "item.buttermod.crusty_king_spawn_egg": "Crusty King Spawn Egg",
   "entity.buttermod.crusty_king": "Crusty King",
   "entity.buttermod.butter_boat": "Butter Boat",
-  "biome.buttermod.dark_butter_sea": "Dark Butter Sea"
+  "biome.buttermod.dark_butter_sea": "Dark Butter Sea",
+  "block.buttermod.butter_log": "Butter Log",
+  "block.buttermod.butter_planks": "Butter Planks",
+  "block.buttermod.butter_leaves": "Butter Leaves",
+  "block.buttermod.butter_splash": "Butter Splash",
+  "item.buttermod.mr_butterman_spawn_egg": "Mr. Butterman Spawn Egg",
+  "entity.buttermod.mr_butterman": "Mr. Butterman",
+  "entity.buttermod.butter_missile": "Butter Missile",
+  "biome.buttermod.forested_fields": "Forested Fields",
+  "biome.buttermod.butter_mountain": "Butter Mountain"
 }

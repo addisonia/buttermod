@@ -1,0 +1,77 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.7,
+  "creature_spawn_probability": 0.15,
+  "effects": {
+    "sky_color": 14676395,
+    "fog_color": 15725496,
+    "water_color": 15257423,
+    "water_fog_color": 11574064,
+    "grass_color": 11589704,
+    "foliage_color": 12440122,
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.009
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:cream_cow",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:butterbee",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ],
+    [],
+    [],
+    [
+      "buttermod:carboniferous_butter_tree",
+      "buttermod:patch_buttergrass",
+      "buttermod:patch_buttercup"
+    ]
+  ]
+}

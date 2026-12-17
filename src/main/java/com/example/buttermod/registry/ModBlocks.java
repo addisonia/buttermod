@@ -2,6 +2,7 @@ package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.block.ButterPortalBlock;
+import com.example.buttermod.block.ButterSplashBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
 import com.example.buttermod.block.CushionedButterBlock;
@@ -11,176 +12,221 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
-    // 40% fall damage mitigation (takes 60% damage)
-    public static final Block BUTTER_BLOCK = registerWithItem("butter_block",
-            new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GOLD)
-                    .strength(0.8F, 1.5F)
-                    .friction(0.68F)
-                    .sound(SoundType.HONEY_BLOCK)));
+        // 40% fall damage mitigation (takes 60% damage)
+        public static final Block BUTTER_BLOCK = registerWithItem("butter_block",
+                        new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .strength(0.8F, 1.5F)
+                                        .friction(0.68F)
+                                        .sound(SoundType.HONEY_BLOCK)));
 
-    // 90% fall damage mitigation (takes 10% damage)
-    public static final Block SOFT_BUTTER = registerWithItem("soft_butter",
-            new CushionedButterBlock(0.10F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .strength(0.45F, 0.8F)
-                    .friction(0.68F)
-                    .sound(SoundType.HONEY_BLOCK)));
+        // 90% fall damage mitigation (takes 10% damage) + squishy landing sound
+        public static final Block SOFT_BUTTER = registerWithItem("soft_butter",
+                        new CushionedButterBlock(0.10F, true, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SAND)
+                                        .strength(0.45F, 0.8F)
+                                        .friction(0.68F)
+                                        .sound(SoundType.HONEY_BLOCK)));
 
-    // Hard butter & stone variants: 25% fall damage mitigation (takes 75% damage)
-    public static final Block HARDENED_BUTTER = registerWithItem("hardened_butter",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.PACKED_MUD)));
+        // Hard butter & stone variants: 25% fall damage mitigation (takes 75% damage)
+        public static final Block HARDENED_BUTTER = registerWithItem("hardened_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_YELLOW)
+                                        .strength(0.9F, 1.8F)
+                                        .sound(SoundType.PACKED_MUD)));
 
-    public static final Block CRACKED_BUTTER = registerWithItem("cracked_butter",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_YELLOW)
-                    .strength(0.75F, 1.2F)
-                    .sound(SoundType.PACKED_MUD)));
+        public static final Block CRACKED_BUTTER = registerWithItem("cracked_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.TERRACOTTA_YELLOW)
+                                        .strength(0.75F, 1.2F)
+                                        .sound(SoundType.PACKED_MUD)));
 
-    public static final Block BUTTERSTONE = registerWithItem("butterstone",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_YELLOW)
-                    .strength(1.5F, 6.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.CALCITE)));
+        public static final Block BUTTERSTONE = registerWithItem("butterstone",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.TERRACOTTA_YELLOW)
+                                        .strength(1.5F, 6.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.CALCITE)));
 
-    public static final Block CONDENSED_BUTTER = registerWithItem("condensed_butter",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GOLD)
-                    .strength(2.2F, 6.5F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.DEEPSLATE)));
+        public static final Block CONDENSED_BUTTER = registerWithItem("condensed_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .strength(2.2F, 6.5F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.DEEPSLATE)));
 
-    public static final Block ULTRA_CONDENSED_BUTTER = registerWithItem("ultra_condensed_butter",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(3.2F, 8.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.DEEPSLATE)));
+        public static final Block ULTRA_CONDENSED_BUTTER = registerWithItem("ultra_condensed_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_ORANGE)
+                                        .strength(3.2F, 8.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.DEEPSLATE)));
 
-    public static final Block CARBONIZED_BUTTER = registerWithItem("carbonized_butter",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BROWN)
-                    .strength(4.0F, 9.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.BASALT)));
+        public static final Block CARBONIZED_BUTTER = registerWithItem("carbonized_butter",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_BROWN)
+                                        .strength(4.0F, 9.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.BASALT)));
 
-    public static final Block BUTTER_ORE = registerWithItem("butter_ore",
-            new DropExperienceBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GOLD)
-                    .strength(3.0F, 3.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.STONE)));
+        public static final Block BUTTER_ORE = registerWithItem("butter_ore",
+                        new DropExperienceBlock(UniformInt.of(3, 7), BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .strength(3.0F, 3.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.STONE)));
 
-    public static final Block BUTTERCRUNCH = registerWithItem("buttercrunch",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_ORANGE)
-                    .strength(1.1F, 2.5F)
-                    .sound(SoundType.TUFF)));
+        public static final Block BUTTERCRUNCH = registerWithItem("buttercrunch",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.TERRACOTTA_ORANGE)
+                                        .strength(1.1F, 2.5F)
+                                        .sound(SoundType.TUFF)));
 
-    public static final Block CREAMY_STONE = registerWithItem("creamy_stone",
-            new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.QUARTZ)
-                    .strength(1.6F, 6.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.CALCITE)));
+        public static final Block CREAMY_STONE = registerWithItem("creamy_stone",
+                        new CushionedButterBlock(0.75F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.QUARTZ)
+                                        .strength(1.6F, 6.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .sound(SoundType.CALCITE)));
 
-    public static final Block WHIPPED_CREAM_BLOCK = registerWithItem("whipped_cream_block",
-            new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.35F, 0.5F)
-                    .sound(SoundType.SNOW)));
+        public static final Block WHIPPED_CREAM_BLOCK = registerWithItem("whipped_cream_block",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SNOW)
+                                        .strength(0.35F, 0.5F)
+                                        .sound(SoundType.SNOW)));
 
-    public static final Block MARGARINE_TURF = registerWithItem("margarine_turf",
-            new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
-                    .strength(0.65F, 0.8F)
-                    .sound(SoundType.MOSS)));
+        public static final Block MARGARINE_TURF = registerWithItem("margarine_turf",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                                        .strength(0.65F, 0.8F)
+                                        .sound(SoundType.MOSS)));
 
-    public static final Block MARGARINE_SOIL = registerWithItem("margarine_soil",
-            new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .strength(0.55F, 0.7F)
-                    .sound(SoundType.ROOTED_DIRT)));
+        public static final Block MARGARINE_SOIL = registerWithItem("margarine_soil",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SAND)
+                                        .strength(0.55F, 0.7F)
+                                        .sound(SoundType.ROOTED_DIRT)));
 
-    public static final Block BUTTERGRASS = registerWithItem("buttergrass",
-            new ButtergrassBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.PLANT)
-                    .replaceable()
-                    .noCollission()
-                    .instabreak()
-                    .sound(SoundType.GRASS)
-                    .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .ignitedByLava()
-                    .pushReaction(PushReaction.DESTROY)));
+        // Carboniferous Butter Trees (Forested Fields biome)
+        public static final Block BUTTER_LOG = registerWithItem("butter_log",
+                        new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.WOOD)
+                                        .strength(2.0F)
+                                        .ignitedByLava()
+                                        .sound(SoundType.WOOD)));
 
-    public static final Block BUTTERCUP = registerWithItem("buttercup",
-            new ButtercupBlock(MobEffects.MOVEMENT_SPEED, 6.0F, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_YELLOW)
-                    .noCollission()
-                    .instabreak()
-                    .sound(SoundType.GRASS)
-                    .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .pushReaction(PushReaction.DESTROY)));
+        public static final Block BUTTER_PLANKS = registerWithItem("butter_planks",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .strength(2.0F, 3.0F)
+                                        .ignitedByLava()
+                                        .sound(SoundType.WOOD)));
 
-    public static final LiquidBlock MELTED_BUTTER = registerWithoutItem("melted_butter",
-            new MeltedButterLiquidBlock(ModFluids.MELTED_BUTTER,
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
-                            .mapColor(MapColor.GOLD)
-                            .replaceable()
-                            .noCollission()
-                            .strength(100.0F)
-                            .pushReaction(PushReaction.DESTROY)
-                            .noLootTable()
-                            .liquid()
-                            .sound(SoundType.EMPTY)));
+        public static final Block BUTTER_LEAVES = registerWithItem("butter_leaves",
+                        new LeavesBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_YELLOW)
+                                        .strength(0.2F)
+                                        .randomTicks()
+                                        .sound(SoundType.GRASS)
+                                        .noOcclusion()
+                                        .isValidSpawn((state, level, pos, type) -> type == EntityType.OCELOT
+                                                        || type == EntityType.PARROT)
+                                        .isSuffocating((state, level, pos) -> false)
+                                        .isViewBlocking((state, level, pos) -> false)
+                                        .ignitedByLava()
+                                        .pushReaction(PushReaction.DESTROY)
+                                        .isRedstoneConductor((state, level, pos) -> false)));
 
-    public static final Block BUTTER_PORTAL = registerWithoutItem("butter_portal",
-            new ButterPortalBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GOLD)
-                    .noCollission()
-                    .strength(-1.0F)
-                    .sound(SoundType.GLASS)
-                    .lightLevel(state -> 11)
-                    .noLootTable()
-                    .pushReaction(PushReaction.BLOCK)));
+        public static final Block BUTTER_SPLASH = registerWithItem("butter_splash",
+                        new ButterSplashBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .replaceable()
+                                        .noCollission()
+                                        .instabreak()
+                                        .noOcclusion()
+                                        .sound(SoundType.HONEY_BLOCK)
+                                        .pushReaction(PushReaction.DESTROY)));
 
-    public static final Block MILK_CAULDRON = registerWithoutItem("milk_cauldron",
-            new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+        public static final Block BUTTERGRASS = registerWithItem("buttergrass",
+                        new ButtergrassBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.PLANT)
+                                        .replaceable()
+                                        .noCollission()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .offsetType(BlockBehaviour.OffsetType.XZ)
+                                        .ignitedByLava()
+                                        .pushReaction(PushReaction.DESTROY)));
 
-    public static final Block BUTTER_CAULDRON = registerWithoutItem("butter_cauldron",
-            new MilkCauldronBlock.Butter(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+        public static final Block BUTTERCUP = registerWithItem("buttercup",
+                        new ButtercupBlock(MobEffects.MOVEMENT_SPEED, 6.0F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_YELLOW)
+                                        .noCollission()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .offsetType(BlockBehaviour.OffsetType.XZ)
+                                        .pushReaction(PushReaction.DESTROY)));
 
-    public static final Block SPOILED_MILK_CAULDRON = registerWithoutItem("spoiled_milk_cauldron",
-            new MilkCauldronBlock.SpoiledMilk(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+        public static final LiquidBlock MELTED_BUTTER = registerWithoutItem("melted_butter",
+                        new MeltedButterLiquidBlock(ModFluids.MELTED_BUTTER,
+                                        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                                                        .mapColor(MapColor.GOLD)
+                                                        .replaceable()
+                                                        .noCollission()
+                                                        .strength(100.0F)
+                                                        .pushReaction(PushReaction.DESTROY)
+                                                        .noLootTable()
+                                                        .liquid()
+                                                        .sound(SoundType.EMPTY)));
 
-    private static <T extends Block> T registerWithItem(String name, T block) {
-        T registered = registerWithoutItem(name, block);
-        Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name),
-                new BlockItem(registered, new Item.Properties()));
-        return registered;
-    }
+        public static final Block BUTTER_PORTAL = registerWithoutItem("butter_portal",
+                        new ButterPortalBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.GOLD)
+                                        .noCollission()
+                                        .strength(-1.0F)
+                                        .sound(SoundType.GLASS)
+                                        .lightLevel(state -> 11)
+                                        .noLootTable()
+                                        .pushReaction(PushReaction.BLOCK)));
 
-    private static <T extends Block> T registerWithoutItem(String name, T block) {
-        return Registry.register(BuiltInRegistries.BLOCK, ButterMod.id(name), block);
-    }
+        public static final Block MILK_CAULDRON = registerWithoutItem("milk_cauldron",
+                        new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
 
-    public static void register() {}
+        public static final Block BUTTER_CAULDRON = registerWithoutItem("butter_cauldron",
+                        new MilkCauldronBlock.Butter(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
 
-    private ModBlocks() {}
+        public static final Block SPOILED_MILK_CAULDRON = registerWithoutItem("spoiled_milk_cauldron",
+                        new MilkCauldronBlock.SpoiledMilk(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+
+        private static <T extends Block> T registerWithItem(String name, T block) {
+                T registered = registerWithoutItem(name, block);
+                Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name),
+                                new BlockItem(registered, new Item.Properties()));
+                return registered;
+        }
+
+        private static <T extends Block> T registerWithoutItem(String name, T block) {
+                return Registry.register(BuiltInRegistries.BLOCK, ButterMod.id(name), block);
+        }
+
+        public static void register() {
+        }
+
+        private ModBlocks() {
+        }
 }

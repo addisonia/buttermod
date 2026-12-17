@@ -1,0 +1,58 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.25,
+  "effects": {
+    "sky_color": 16570224,
+    "fog_color": 16768652,
+    "water_color": 16171840,
+    "water_fog_color": 12554008,
+    "grass_color": 15254855,
+    "foliage_color": 14530356,
+    "particle": {
+      "options": {
+        "type": "minecraft:falling_nectar"
+      },
+      "probability": 0.014
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 5200,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:butter_temple"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ]
+  ]
+}

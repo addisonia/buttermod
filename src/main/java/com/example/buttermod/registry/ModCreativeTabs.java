@@ -30,8 +30,12 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.WHIPPED_CREAM_BLOCK);
                         output.accept(ModBlocks.MARGARINE_TURF);
                         output.accept(ModBlocks.MARGARINE_SOIL);
+                        output.accept(ModBlocks.BUTTER_LOG);
+                        output.accept(ModBlocks.BUTTER_PLANKS);
+                        output.accept(ModBlocks.BUTTER_LEAVES);
                         output.accept(ModBlocks.BUTTERGRASS);
                         output.accept(ModBlocks.BUTTERCUP);
+                        output.accept(ModBlocks.BUTTER_SPLASH);
 
                         output.accept(ModItems.BUTTER_STICK);
                         output.accept(ModItems.BUTTERBALL);
@@ -58,6 +62,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.BUTTER_OCEAN_FISH_SPAWN_EGG);
                         output.accept(ModItems.BUTTERAGON_SPAWN_EGG);
                         output.accept(ModItems.CRUSTY_KING_SPAWN_EGG);
+                        output.accept(ModItems.MR_BUTTERMAN_SPAWN_EGG);
                         output.accept(ModItems.BUTTER_BUG_SPAWN_EGG);
                     })
                     .build());

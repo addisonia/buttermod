@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "buttermod:butter_log"
+    }
+  ],
+  "result": {
+    "id": "buttermod:butter_planks",
+    "count": 4
+  }
+}

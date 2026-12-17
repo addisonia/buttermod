@@ -41,6 +41,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -289,15 +290,19 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
         return 2.2F;
     }
 
-    public static boolean canCrustyKingSpawn(EntityType<CrustyKingEntity> type, ServerLevelAccessor level,
+public static boolean canCrustyKingSpawn(EntityType<CrustyKingEntity> type, ServerLevelAccessor level,
                                              MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        return level.getDifficulty() != Difficulty.PEACEFUL
-                && random.nextInt(10) == 0
-                && pos.getY() >= -26
-                && pos.getY() <= 26
-                && level.getFluidState(pos).is(FluidTags.WATER)
-                && level.getFluidState(pos.above(3)).is(FluidTags.WATER)
-                && level.getFluidState(pos.below(2)).is(FluidTags.WATER);
+        if (level.getDifficulty() == Difficulty.PEACEFUL
+                || random.nextInt(40) != 0
+                || pos.getY() < -26
+                || pos.getY() > 26
+                || !level.getFluidState(pos).is(FluidTags.WATER)
+                || !level.getFluidState(pos.above(3)).is(FluidTags.WATER)
+                || !level.getFluidState(pos.below(2)).is(FluidTags.WATER)) {
+            return false;
+        }
+        // Strictly 1 Crusty King per 512x512 sea basin
+        return level.getEntitiesOfClass(CrustyKingEntity.class, new AABB(pos).inflate(256.0)).isEmpty();
     }
 
     private static class CrustyKingCombatGoal extends Goal {

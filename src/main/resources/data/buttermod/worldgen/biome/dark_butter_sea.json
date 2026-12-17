@@ -30,13 +30,13 @@
     "monster": [
       {
         "type": "buttermod:crusty_king",
-        "weight": 3,
+        "weight": 1,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "buttermod:butteragon",
-        "weight": 6,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 1
       }
@@ -54,12 +54,12 @@
   },
   "spawn_costs": {
     "buttermod:crusty_king": {
-      "energy_budget": 0.8,
-      "charge": 0.7
+      "energy_budget": 0.6,
+      "charge": 1.25
     },
     "buttermod:butteragon": {
-      "energy_budget": 0.7,
-      "charge": 0.45
+      "energy_budget": 0.65,
+      "charge": 0.95
     }
   },
   "carvers": {},

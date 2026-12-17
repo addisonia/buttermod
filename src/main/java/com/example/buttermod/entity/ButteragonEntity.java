@@ -35,6 +35,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 
 import java.util.EnumSet;
 
@@ -188,16 +189,20 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
         return 1.35F;
     }
 
-    public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
+public static boolean canButteragonSpawn(EntityType<ButteragonEntity> type, ServerLevelAccessor level,
                                              MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         int seaLevel = level.getSeaLevel();
-        return level.getDifficulty() != Difficulty.PEACEFUL
-                && random.nextInt(4) == 0
-                && pos.getY() >= seaLevel - 46
-                && pos.getY() <= seaLevel - 6
-                && level.getFluidState(pos).is(FluidTags.WATER)
-                && level.getFluidState(pos.above()).is(FluidTags.WATER)
-                && level.getFluidState(pos.below()).is(FluidTags.WATER);
+        if (level.getDifficulty() == Difficulty.PEACEFUL
+                || random.nextInt(32) != 0
+                || pos.getY() < seaLevel - 46
+                || pos.getY() > seaLevel - 8
+                || !level.getFluidState(pos).is(FluidTags.WATER)
+                || !level.getFluidState(pos.above()).is(FluidTags.WATER)
+                || !level.getFluidState(pos.below()).is(FluidTags.WATER)) {
+            return false;
+        }
+        // Keep at most 1 Butteragon per 72-block radius
+        return level.getEntitiesOfClass(ButteragonEntity.class, new AABB(pos).inflate(72.0)).isEmpty();
     }
 
     private static class ButteragonHuntGoal extends Goal {

@@ -1,10 +1,12 @@
 package com.example.buttermod.client;
 
 import com.example.buttermod.client.model.ButterBugModel;
+import com.example.buttermod.client.model.ButterMissileModel;
 import com.example.buttermod.client.model.ButterOceanFishModel;
 import com.example.buttermod.client.model.ButteragonModel;
 import com.example.buttermod.client.model.ButterfishModel;
 import com.example.buttermod.client.model.CrustyKingModel;
+import com.example.buttermod.client.model.MrButtermanModel;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFluids;
@@ -23,6 +25,8 @@ public class ButterModClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ButterOceanFishModel.LAYER_LOCATION, ButterOceanFishModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ButteragonModel.LAYER_LOCATION, ButteragonModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(CrustyKingModel.LAYER_LOCATION, CrustyKingModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(MrButtermanModel.LAYER_LOCATION, MrButtermanModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ButterMissileModel.LAYER_LOCATION, ButterMissileModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ButterBugModel.LAYER_LOCATION, ButterBugModel::createBodyLayer);
 
         EntityRendererRegistry.register(ModEntities.BUTTERBEE, ButterbeeRenderer::new);
@@ -31,6 +35,8 @@ public class ButterModClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.BUTTER_OCEAN_FISH, ButterOceanFishRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTERAGON, ButteragonRenderer::new);
         EntityRendererRegistry.register(ModEntities.CRUSTY_KING, CrustyKingRenderer::new);
+        EntityRendererRegistry.register(ModEntities.MR_BUTTERMAN, MrButtermanRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BUTTER_MISSILE, ButterMissileRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTER_BUG, ButterBugRenderer::new);
         EntityRendererRegistry.register(ModEntities.BUTTER_BOAT, ButterBoatRenderer::new);
 
@@ -47,8 +53,10 @@ public class ButterModClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlocks(
                 RenderType.cutout(),
                 ModBlocks.BUTTERGRASS,
-                ModBlocks.BUTTERCUP);
+                ModBlocks.BUTTERCUP,
+                ModBlocks.BUTTER_SPLASH);
 
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_LEAVES, RenderType.cutoutMipped());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_PORTAL, RenderType.translucent());
     }
 }

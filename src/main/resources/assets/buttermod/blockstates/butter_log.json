@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "buttermod:block/butter_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "buttermod:block/butter_log"
+    },
+    "axis=z": {
+      "model": "buttermod:block/butter_log_horizontal",
+      "x": 90
+    }
+  }
+}

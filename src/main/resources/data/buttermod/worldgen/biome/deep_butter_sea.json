@@ -24,7 +24,7 @@
     "monster": [
       {
         "type": "buttermod:butteragon",
-        "weight": 8,
+        "weight": 2,
         "minCount": 1,
         "maxCount": 1
       }
@@ -42,8 +42,8 @@
   },
   "spawn_costs": {
     "buttermod:butteragon": {
-      "energy_budget": 0.7,
-      "charge": 0.45
+      "energy_budget": 0.65,
+      "charge": 0.95
     }
   },
   "carvers": {},

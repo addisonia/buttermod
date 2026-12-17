@@ -3,12 +3,14 @@ package com.example.buttermod.registry;
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.entity.ButterBoatEntity;
 import com.example.buttermod.entity.ButterBugEntity;
+import com.example.buttermod.entity.ButterMissileEntity;
 import com.example.buttermod.entity.ButterOceanFishEntity;
 import com.example.buttermod.entity.ButteragonEntity;
 import com.example.buttermod.entity.ButterbeeEntity;
 import com.example.buttermod.entity.ButterfishEntity;
 import com.example.buttermod.entity.CreamCowEntity;
 import com.example.buttermod.entity.CrustyKingEntity;
+import com.example.buttermod.entity.MrButtermanEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -73,6 +75,24 @@ public final class ModEntities {
                     .clientTrackingRange(16)
                     .build(ButterMod.id("crusty_king").toString()));
 
+    public static final EntityType<MrButtermanEntity> MR_BUTTERMAN = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("mr_butterman"),
+            EntityType.Builder.of(MrButtermanEntity::new, MobCategory.MONSTER)
+                    .sized(1.4F, 2.8F)
+                    .eyeHeight(2.1F)
+                    .clientTrackingRange(14)
+                    .build(ButterMod.id("mr_butterman").toString()));
+
+    public static final EntityType<ButterMissileEntity> BUTTER_MISSILE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ButterMod.id("butter_missile"),
+            EntityType.Builder.<ButterMissileEntity>of(ButterMissileEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build(ButterMod.id("butter_missile").toString()));
+
     public static final EntityType<ButterBugEntity> BUTTER_BUG = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             ButterMod.id("butter_bug"),
@@ -98,6 +118,7 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(BUTTER_OCEAN_FISH, ButterOceanFishEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BUTTERAGON, ButteragonEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CRUSTY_KING, CrustyKingEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MR_BUTTERMAN, MrButtermanEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(BUTTER_BUG, ButterBugEntity.createAttributes());
 
         SpawnPlacements.register(

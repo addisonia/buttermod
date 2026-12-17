@@ -105,7 +105,7 @@
             ],
             "temperature": [
               -1.0,
-              0.1
+              0.18
             ],
             "humidity": [
               -1.0,
@@ -131,10 +131,10 @@
           "parameters": {
             "continentalness": [
               -0.06,
-              0.3
+              0.14
             ],
             "temperature": [
-              0.1,
+              0.18,
               1.0
             ],
             "humidity": [
@@ -161,14 +161,104 @@
           "parameters": {
             "continentalness": [
               0.14,
-              0.3
+              0.34
             ],
             "temperature": [
               -1.0,
-              0.1
+              0.18
             ],
             "humidity": [
               -1.0,
+              0.05
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:forested_fields",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              -1.0,
+              0.18
+            ],
+            "humidity": [
+              0.05,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_block",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              0.18,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              0.2
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:forested_fields",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              0.18,
+              1.0
+            ],
+            "humidity": [
+              0.2,
               1.0
             ],
             "erosion": [
@@ -190,11 +280,41 @@
           "biome": "buttermod:creamy_cliffs",
           "parameters": {
             "continentalness": [
-              0.3,
+              0.34,
               1.0
             ],
             "temperature": [
               -1.0,
+              0.42
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_mountain",
+          "parameters": {
+            "continentalness": [
+              0.34,
+              1.0
+            ],
+            "temperature": [
+              0.42,
               1.0
             ],
             "humidity": [
