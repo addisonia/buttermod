@@ -1,0 +1,27 @@
+package com.example.buttermod.registry;
+
+import com.example.buttermod.ButterMod;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.Fluid;
+
+public final class ModTags {
+    public static final class Blocks {
+        public static final TagKey<Block> BUTTER_PLANTABLE =
+                TagKey.create(Registries.BLOCK, ButterMod.id("butter_plantable"));
+        public static final TagKey<Block> PORTAL_FRAME_BLOCKS =
+                TagKey.create(Registries.BLOCK, ButterMod.id("portal_frame_blocks"));
+
+        private Blocks() {}
+    }
+
+    public static final class Fluids {
+        public static final TagKey<Fluid> MELTED_BUTTER =
+                TagKey.create(Registries.FLUID, ButterMod.id("melted_butter"));
+
+        private Fluids() {}
+    }
+
+    private ModTags() {}
+}

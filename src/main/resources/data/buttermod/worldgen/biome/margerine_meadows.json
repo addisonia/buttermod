@@ -1,0 +1,66 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.85,
+  "downfall": 0.75,
+  "creature_spawn_probability": 0.16,
+  "effects": {
+    "sky_color": 15003829,
+    "fog_color": 15922632,
+    "water_color": 15257423,
+    "water_fog_color": 11901736,
+    "grass_color": 12046667,
+    "foliage_color": 10468411,
+    "particle": {
+      "options": {
+        "type": "minecraft:spore_blossom_air"
+      },
+      "probability": 0.008
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:cream_cow",
+        "weight": 12,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "buttermod:butterbee",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:patch_buttergrass",
+      "buttermod:patch_buttercup"
+    ]
+  ]
+}

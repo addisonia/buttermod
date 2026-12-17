@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "buttermod:margarine_turf",
+    "buttermod:margarine_soil",
+    "buttermod:soft_butter",
+    "buttermod:hardened_butter"
+  ]
+}

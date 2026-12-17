@@ -1,0 +1,32 @@
+package com.example.buttermod.registry;
+
+import com.example.buttermod.ButterMod;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
+
+public final class ModItems {
+    public static final Item BUTTER_STICK = register("butter_stick",
+            new Item(new Item.Properties()));
+
+    public static final Item MELTED_BUTTER_BUCKET = register("melted_butter_bucket",
+            new BucketItem(ModFluids.MELTED_BUTTER,
+                    new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+    public static final Item BUTTERBEE_SPAWN_EGG = register("butterbee_spawn_egg",
+            new SpawnEggItem(ModEntities.BUTTERBEE, 0xF6D34A, 0xFFF7D6, new Item.Properties()));
+
+    public static final Item CREAM_COW_SPAWN_EGG = register("cream_cow_spawn_egg",
+            new SpawnEggItem(ModEntities.CREAM_COW, 0xFFF6DC, 0xE6B94C, new Item.Properties()));
+
+    private static <T extends Item> T register(String name, T item) {
+        return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);
+    }
+
+    public static void register() {}
+
+    private ModItems() {}
+}

@@ -1,0 +1,44 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.35,
+  "downfall": 0.3,
+  "effects": {
+    "sky_color": 15133943,
+    "fog_color": 16249313,
+    "water_color": 15451742,
+    "water_fog_color": 12095274,
+    "grass_color": 14665848,
+    "foliage_color": 13615242,
+    "particle": {
+      "options": {
+        "type": "minecraft:white_ash"
+      },
+      "probability": 0.012
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:cream_spire"
+    ]
+  ]
+}

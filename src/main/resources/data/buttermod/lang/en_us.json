@@ -1,0 +1,30 @@
+{
+  "itemGroup.buttermod.butter_dimension": "Butter Dimension",
+
+  "block.buttermod.butter_block": "Block of Butter",
+  "block.buttermod.hardened_butter": "Hardened Butter",
+  "block.buttermod.soft_butter": "Soft Butter",
+  "block.buttermod.cracked_butter": "Cracked Butter",
+  "block.buttermod.butterstone": "Butterstone",
+  "block.buttermod.buttercrunch": "Buttercrunch",
+  "block.buttermod.creamy_stone": "Creamy Stone",
+  "block.buttermod.whipped_cream_block": "Whipped Cream Block",
+  "block.buttermod.margarine_turf": "Margarine Turf",
+  "block.buttermod.margarine_soil": "Margarine Soil",
+  "block.buttermod.buttergrass": "Buttergrass",
+  "block.buttermod.buttercup": "Buttercup",
+  "block.buttermod.melted_butter": "Melted Butter",
+  "block.buttermod.butter_portal": "Butter Portal",
+
+  "item.buttermod.butter_stick": "Stick of Butter",
+  "item.buttermod.melted_butter_bucket": "Bucket of Melted Butter",
+  "item.buttermod.butterbee_spawn_egg": "Butterbee Spawn Egg",
+  "item.buttermod.cream_cow_spawn_egg": "Cream Cow Spawn Egg",
+
+  "entity.buttermod.butterbee": "Butterbee",
+  "entity.buttermod.cream_cow": "Cream Cow",
+
+  "biome.buttermod.butter_bay": "Butter Bay",
+  "biome.buttermod.creamy_cliffs": "Creamy Cliffs",
+  "biome.buttermod.margarine_meadows": "Margarine Meadows"
+}

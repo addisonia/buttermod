@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=x": { "model": "buttermod:block/butter_portal_ns" },
+    "axis=z": { "model": "buttermod:block/butter_portal_ew" }
+  }
+}

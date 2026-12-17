@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "part=bottom": { "model": "buttermod:block/buttergrass_bottom" },
+    "part=middle": { "model": "buttermod:block/buttergrass_middle" },
+    "part=top": { "model": "buttermod:block/buttergrass_top" }
+  }
+}

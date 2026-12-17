@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "buttermod",
+  "version": "${version}",
+  "name": "Butter Mod",
+  "description": "Adds the Butter Dimension with Butter Bay, Creamy Cliffs, and Margarine Meadows.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.buttermod.ButterMod"
+    ],
+    "client": [
+      "com.example.buttermod.client.ButterModClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

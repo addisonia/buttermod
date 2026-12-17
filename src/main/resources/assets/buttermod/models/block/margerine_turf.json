@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "buttermod:block/margarine_turf_top",
+    "side": "buttermod:block/margarine_turf_side",
+    "bottom": "buttermod:block/margarine_soil"
+  }
+}

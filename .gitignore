@@ -1,0 +1,22 @@
+# Gradle & Build
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft test environment (saves, logs, crash reports)
+run/
+
+# IDE & Editor settings
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# OS files
+.DS_Store
+Thumbs.db

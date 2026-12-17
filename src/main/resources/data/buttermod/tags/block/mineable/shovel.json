@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "buttermod:butter_block",
+    "buttermod:hardened_butter",
+    "buttermod:soft_butter",
+    "buttermod:cracked_butter",
+    "buttermod:whipped_cream_block",
+    "buttermod:margarine_turf",
+    "buttermod:margarine_soil"
+  ]
+}

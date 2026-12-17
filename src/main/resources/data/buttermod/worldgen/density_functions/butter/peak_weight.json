@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "buttermod:butter/continents",
+      "points": [
+        { "location": 0.16, "value": 0.00, "derivative": 0.0 },
+        { "location": 0.22, "value": 0.12, "derivative": 0.0 },
+        { "location": 0.36, "value": 0.42, "derivative": 0.0 },
+        { "location": 0.55, "value": 0.66, "derivative": 0.0 },
+        { "location": 0.85, "value": 0.78, "derivative": 0.0 }
+      ]
+    }
+  }
+}
