@@ -24,7 +24,17 @@ public class SoftButterIslandFeature extends Feature<NoneFeatureConfiguration> {
 
         int cx = ((context.origin().getX() >> 4) << 4) + 5 + random.nextInt(6);
         int cz = ((context.origin().getZ() >> 4) << 4) + 5 + random.nextInt(6);
-        int seaY = level.getSeaLevel() - 1; // Top surface of Melted Butter sea (Y = 62)
+        int seaY = -1;
+        for (int y = 65; y >= 59; y--) {
+            BlockPos check = new BlockPos(cx, y, cz);
+            if ((level.getBlockState(check).is(ModBlocks.MELTED_BUTTER) || level.getFluidState(check).is(ModTags.Fluids.MELTED_BUTTER)) && level.getBlockState(check.above()).isAir()) {
+                seaY = y;
+                break;
+            }
+        }
+        if (seaY < 0) {
+            return false;
+        }
 
         BlockPos probe = new BlockPos(cx, seaY, cz);
         if (!level.getFluidState(probe).is(ModTags.Fluids.MELTED_BUTTER) || !level.getBlockState(probe.above()).isAir()) {

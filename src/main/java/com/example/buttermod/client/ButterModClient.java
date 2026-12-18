@@ -1,5 +1,6 @@
 package com.example.buttermod.client;
 
+import com.example.buttermod.ButterMod;
 import com.example.buttermod.client.model.ButterBearModel;
 import com.example.buttermod.client.model.ButterBeaverModel;
 import com.example.buttermod.client.model.ButterBouncerModel;
@@ -159,12 +160,12 @@ public class ButterModClient implements ClientModInitializer {
                                 SimpleFluidRenderHandler.coloredWater(0x8FA33B));
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
-                                ModFluids.BOILING_BUTTER,
-                                ModFluids.FLOWING_BOILING_BUTTER,
-                                new SimpleFluidRenderHandler(
-                                                ResourceLocation.withDefaultNamespace("block/lava_still"),
-                                                ResourceLocation.withDefaultNamespace("block/lava_flow"),
-                                                0xFFD23A));
+                ModFluids.BOILING_BUTTER,
+                ModFluids.FLOWING_BOILING_BUTTER,
+                new SimpleFluidRenderHandler(
+                        ButterMod.id("block/boiling_butter_still"),
+                        ButterMod.id("block/boiling_butter_flow"),
+                        0xFFFFFF));
 
                 BlockRenderLayerMap.INSTANCE.putFluids(
                                 RenderType.translucent(),
@@ -232,6 +233,7 @@ public class ButterModClient implements ClientModInitializer {
 
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_LEAVES, RenderType.cutoutMipped());
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_PORTAL, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SOGGY_BUTTER, RenderType.translucent());
 
                 BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.CRISPY_SHRUB);
                 ButterRainClient.register();

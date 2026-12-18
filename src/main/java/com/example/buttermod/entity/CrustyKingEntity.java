@@ -308,7 +308,7 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
             return false;
         }
         if (serverLevel.getDifficulty() == Difficulty.PEACEFUL
-                || random.nextInt(40) != 0
+                || random.nextInt(80) != 0
                 || pos.getY() < -26
                 || pos.getY() > 26
                 || !serverLevel.getFluidState(pos).is(FluidTags.WATER)
@@ -316,7 +316,7 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
                 || !serverLevel.getFluidState(pos.below(2)).is(FluidTags.WATER)) {
             return false;
         }
-        return serverLevel.getEntitiesOfClass(CrustyKingEntity.class, new AABB(pos).inflate(256.0)).isEmpty();
+        return serverLevel.getEntitiesOfClass(CrustyKingEntity.class, new AABB(pos).inflate(360.0)).isEmpty();
     }
 
     private static class CrustyKingCombatGoal extends Goal {

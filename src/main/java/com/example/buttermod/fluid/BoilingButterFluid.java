@@ -72,13 +72,13 @@ public abstract class BoilingButterFluid extends FlowingFluid {
 
     @Override
     protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos,
-            Fluid fluid, Direction direction) {
+                                        Fluid fluid, Direction direction) {
         return direction == Direction.DOWN && !isSame(fluid);
     }
 
     @Override
     public int getTickDelay(LevelReader level) {
-        return 24;
+        return 20;
     }
 
     @Override
@@ -100,32 +100,42 @@ public abstract class BoilingButterFluid extends FlowingFluid {
     @Nullable
     @Override
     public ParticleOptions getDripParticle() {
-        return ParticleTypes.DRIPPING_LAVA;
+        return ParticleTypes.FALLING_HONEY;
     }
 
     @Override
     public void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random) {
         BlockPos above = pos.above();
         if (level.getBlockState(above).isAir() && !level.getBlockState(above).isSolidRender(level, above)) {
-            if (random.nextInt(45) == 0) {
-                double x = pos.getX() + random.nextDouble();
-                double y = pos.getY() + 1.0;
-                double z = pos.getZ() + random.nextDouble();
-                level.addParticle(ParticleTypes.LAVA, x, y, z, 0.0, 0.0, 0.0);
-                level.playLocalSound(x, y, z, SoundEvents.LAVA_POP, SoundSource.BLOCKS,
-                        0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
+            if (random.nextInt(10) == 0) {
+                level.addParticle(
+                        ParticleTypes.BUBBLE_POP,
+                        pos.getX() + random.nextDouble(),
+                        pos.getY() + 0.94,
+                        pos.getZ() + random.nextDouble(),
+                        0.0, 0.04, 0.0);
             }
-            if (random.nextInt(32) == 0) {
-                level.addParticle(ParticleTypes.SMOKE,
+            if (random.nextInt(18) == 0) {
+                level.addParticle(
+                        ParticleTypes.CAMPFIRE_COSY_SMOKE,
                         pos.getX() + random.nextDouble(),
                         pos.getY() + 0.96,
                         pos.getZ() + random.nextDouble(),
+                        0.0, 0.045, 0.0);
+            }
+            if (random.nextInt(26) == 0) {
+                level.addParticle(
+                        ParticleTypes.FALLING_NECTAR,
+                        pos.getX() + random.nextDouble(),
+                        pos.getY() + 0.95,
+                        pos.getZ() + random.nextDouble(),
                         0.0, 0.03, 0.0);
             }
-            if (random.nextInt(200) == 0) {
-                level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                        SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS,
-                        0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
+            if (random.nextInt(95) == 0) {
+                level.playLocalSound(
+                        pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
+                        SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS,
+                        0.28F + random.nextFloat() * 0.14F, 1.15F + random.nextFloat() * 0.25F, false);
             }
         }
     }

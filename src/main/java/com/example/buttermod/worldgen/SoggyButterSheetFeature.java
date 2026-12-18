@@ -17,6 +17,22 @@ public class SoggyButterSheetFeature extends Feature<NoneFeatureConfiguration> {
         super(codec);
     }
 
+    private static boolean isMeltedButterFluid(WorldGenLevel level, BlockPos pos) {
+        return level.getBlockState(pos).is(ModBlocks.MELTED_BUTTER)
+                || level.getFluidState(pos).is(ModTags.Fluids.MELTED_BUTTER);
+    }
+
+    private static int findOceanSurfaceY(WorldGenLevel level, int x, int z) {
+        BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
+        for (int y = 65; y >= 59; y--) {
+            probe.set(x, y, z);
+            if (isMeltedButterFluid(level, probe) && level.getBlockState(probe.above()).isAir()) {
+                return y;
+            }
+        }
+        return -1;
+    }
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
@@ -24,16 +40,13 @@ public class SoggyButterSheetFeature extends Feature<NoneFeatureConfiguration> {
 
         int cx = ((context.origin().getX() >> 4) << 4) + 5 + random.nextInt(6);
         int cz = ((context.origin().getZ() >> 4) << 4) + 5 + random.nextInt(6);
-        int seaY = 63; // Top fluid surface of Melted Butter oceans (sea_level = 64)
-
-        BlockPos probe = new BlockPos(cx, seaY, cz);
-        if (!level.getFluidState(probe).is(ModTags.Fluids.MELTED_BUTTER)
-                || !level.getBlockState(probe.above()).isAir()) {
+        int seaY = findOceanSurfaceY(level, cx, cz);
+        if (seaY < 0) {
             return false;
         }
 
-        double rx = 2.4 + random.nextDouble() * 3.4;
-        double rz = 2.4 + random.nextDouble() * 3.4;
+        double rx = 2.8 + random.nextDouble() * 3.4;
+        double rz = 2.8 + random.nextDouble() * 3.4;
         int bound = Mth.ceil(Math.max(rx, rz)) + 1;
         double phase1 = random.nextDouble() * Math.PI * 2.0;
         double phase2 = random.nextDouble() * Math.PI * 2.0;
@@ -52,14 +65,12 @@ public class SoggyButterSheetFeature extends Feature<NoneFeatureConfiguration> {
                 if (norm > 1.0) {
                     continue;
                 }
-                // Slight organic tattered rim on the outer edge
                 if (norm > 0.84 && random.nextFloat() < 0.35F) {
                     continue;
                 }
 
                 pos.set(cx + dx, seaY, cz + dz);
-                if (level.getFluidState(pos).is(ModTags.Fluids.MELTED_BUTTER)
-                        && level.getBlockState(pos.above()).isAir()) {
+                if (isMeltedButterFluid(level, pos) && level.getBlockState(pos.above()).isAir()) {
                     level.setBlock(pos, soggy, 2);
                     placed++;
                 }

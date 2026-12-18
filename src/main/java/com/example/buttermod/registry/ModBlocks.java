@@ -1,5 +1,6 @@
 package com.example.buttermod.registry;
 
+import com.example.buttermod.block.SoggyButterBlock;
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.block.BoilingButterLiquidBlock;
 import com.example.buttermod.block.ButterLeavesBlock;
@@ -431,12 +432,13 @@ public final class ModBlocks {
                                         .pushReaction(PushReaction.DESTROY)));
 
         public static final Block SOGGY_BUTTER = registerWithItem("soggy_butter",
-                        new CushionedButterBlock(0.20F, true, BlockBehaviour.Properties.of()
+                        new SoggyButterBlock(0.20F, true, BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.COLOR_YELLOW)
                                         .strength(0.35F, 0.5F)
                                         .speedFactor(0.85F)
                                         .friction(0.72F)
-                                        .sound(SoundType.HONEY_BLOCK)));
+                                        .noOcclusion()
+                    .sound(SoundType.HONEY_BLOCK)));
 
         public static final LiquidBlock BOILING_BUTTER = registerWithoutItem("boiling_butter",
                         new BoilingButterLiquidBlock(ModFluids.BOILING_BUTTER,

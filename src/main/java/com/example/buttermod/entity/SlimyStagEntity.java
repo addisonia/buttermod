@@ -512,6 +512,9 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
                 || below.is(ModBlocks.CREAMY_STONE)
                 || below.is(ModBlocks.BUTTERSTONE)
                 || below.is(ModBlocks.HARDENED_BUTTER);
+        if ((below.is(ModBlocks.CREAMY_STONE) || below.is(ModBlocks.BUTTERSTONE)) && random.nextInt(5) != 0) {
+            return false;
+        }
         return coldOrCliffGround && (spawnType == MobSpawnType.SPAWNER || level.getRawBrightness(pos, 0) > 8);
     }
 }
