@@ -432,7 +432,7 @@ public final class ModBlocks {
                                         .pushReaction(PushReaction.DESTROY)));
 
         public static final Block SOGGY_BUTTER = registerWithItem("soggy_butter",
-                        new SoggyButterBlock(0.20F, true, BlockBehaviour.Properties.of()
+                        new SoggyButterBlock(0.0F, true, BlockBehaviour.Properties.of()
                                         .mapColor(MapColor.COLOR_YELLOW)
                                         .strength(0.35F, 0.5F)
                                         .speedFactor(0.85F)

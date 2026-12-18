@@ -1,7 +1,7 @@
 package com.example.buttermod.entity;
 
-import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModEffects;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -76,8 +77,23 @@ public class GreasyWormEntity extends Monster {
     }
 
     @Override
+    public boolean hurt(DamageSource source, float amount) {
+        // Never suffocate inside blocks while emerging from underground
+        if (source.is(DamageTypes.IN_WALL) && (this.getEmergeTicks() > 0 || this.tickCount < 60)) {
+            return false;
+        }
+        return super.hurt(source, amount);
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
+        if (!this.level().isClientSide && (this.getEmergeTicks() > 0 || this.tickCount < 45)) {
+            // Smoothly pop clear of any overlapping terrain/slope blocks on spawn
+            if (this.isInWall() || !this.level().noCollision(this)) {
+                this.setPos(this.getX(), this.getY() + 0.35, this.getZ());
+            }
+        }
         int emerge = this.getEmergeTicks();
         if (emerge > 0) {
             if (!this.level().isClientSide) {

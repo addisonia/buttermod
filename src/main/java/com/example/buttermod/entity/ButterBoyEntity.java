@@ -263,7 +263,7 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
 
                 GreasyWormEntity worm = ModEntities.GREASY_WORM.create(serverLevel);
                 if (worm != null) {
-                    worm.moveTo(wx + 0.5, wy - 0.5, wz + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
+                    worm.moveTo(wx + 0.5, wy + 0.15, wz + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
                     worm.setDeltaMovement(0.0, 0.58, 0.0);
                     worm.startEmerging();
                     worm.setPersistenceRequired();
