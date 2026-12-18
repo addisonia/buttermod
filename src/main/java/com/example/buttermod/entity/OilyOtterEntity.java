@@ -116,8 +116,23 @@ public class OilyOtterEntity extends Animal {
     }
 
     public static boolean canOtterSpawn(EntityType<OilyOtterEntity> type, ServerLevelAccessor level,
-                                        MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        return level.getFluidState(pos).is(ModTags.Fluids.HEAVY_CREAM)
-                || level.getFluidState(pos.below()).is(ModTags.Fluids.HEAVY_CREAM);
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (level.getFluidState(pos).is(ModTags.Fluids.HEAVY_CREAM)
+                || level.getFluidState(pos.below()).is(ModTags.Fluids.HEAVY_CREAM)) {
+            return true;
+        }
+        // Also allow spawning on frozen/cream riverbanks right beside Heavy Cream
+        if (level.getBlockState(pos.below()).isSolidRender(level, pos.below())
+                && level.getBlockState(pos).isAir()) {
+            for (int dx = -4; dx <= 4; dx += 2) {
+                for (int dz = -4; dz <= 4; dz += 2) {
+                    if (level.getFluidState(pos.offset(dx, -1, dz)).is(ModTags.Fluids.HEAVY_CREAM)
+                            || level.getFluidState(pos.offset(dx, 0, dz)).is(ModTags.Fluids.HEAVY_CREAM)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

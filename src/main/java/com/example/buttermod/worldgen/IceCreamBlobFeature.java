@@ -3,6 +3,7 @@ package com.example.buttermod.worldgen;
 import com.example.buttermod.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,14 +28,42 @@ public class IceCreamBlobFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        double rx = 2.0 + random.nextDouble() * 1.8;
-        double ry = 1.6 + random.nextDouble() * 1.2;
-        double rz = 2.0 + random.nextDouble() * 1.8;
-
         BlockState iceCream = ModBlocks.ICE_CREAM_BLOCK.defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int placed = 0;
 
+        // 1/3 protrude proudly out of the ground as dome-shaped Ice Cream Mounds
+        boolean protrudingMound = random.nextInt(3) == 0;
+        if (protrudingMound) {
+            double rx = 2.6 + random.nextDouble() * 2.0;
+            double ry = 2.4 + random.nextDouble() * 1.8;
+            double rz = 2.6 + random.nextDouble() * 2.0;
+            int rMax = Mth.ceil(Math.max(rx, rz));
+            int hMax = Mth.ceil(ry);
+
+            for (int dx = -rMax; dx <= rMax; dx++) {
+                for (int dy = -2; dy <= hMax; dy++) {
+                    for (int dz = -rMax; dz <= rMax; dz++) {
+                        double yNorm = dy < 0 ? (dy / 2.2) : (dy / ry);
+                        double norm = (dx * dx) / (rx * rx) + (yNorm * yNorm) + (dz * dz) / (rz * rz);
+                        if (norm <= 1.0 + (random.nextDouble() - 0.5) * 0.2) {
+                            pos.set(ground.getX() + dx, ground.getY() + dy, ground.getZ() + dz);
+                            BlockState existing = level.getBlockState(pos);
+                            if (existing.isAir() || existing.canBeReplaced() || dy <= 0) {
+                                level.setBlock(pos, iceCream, 2);
+                                placed++;
+                            }
+                        }
+                    }
+                }
+            }
+            return placed > 0;
+        }
+
+        // Remaining 2/3 are embedded ice cream blobs flush inside the ground
+        double rx = 2.0 + random.nextDouble() * 1.8;
+        double ry = 1.6 + random.nextDouble() * 1.2;
+        double rz = 2.0 + random.nextDouble() * 1.8;
         for (int dx = -4; dx <= 4; dx++) {
             for (int dy = -3; dy <= 1; dy++) {
                 for (int dz = -4; dz <= 4; dz++) {
@@ -44,9 +73,9 @@ public class IceCreamBlobFeature extends Feature<NoneFeatureConfiguration> {
                         BlockState existing = level.getBlockState(pos);
                         if (!existing.isAir() && existing.getFluidState().isEmpty()
                                 && (existing.is(ModBlocks.FROZEN_BUTTER)
-                                || existing.is(ModBlocks.WHIPPED_CREAM_BLOCK)
-                                || existing.is(ModBlocks.BUTTERSTONE)
-                                || existing.is(ModBlocks.HARDENED_BUTTER))) {
+                                        || existing.is(ModBlocks.WHIPPED_CREAM_BLOCK)
+                                        || existing.is(ModBlocks.BUTTERSTONE)
+                                        || existing.is(ModBlocks.HARDENED_BUTTER))) {
                             level.setBlock(pos, iceCream, 2);
                             placed++;
                         }

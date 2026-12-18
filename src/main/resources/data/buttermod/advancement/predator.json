@@ -1,0 +1,19 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "buttermod:slippery_stone"
+    },
+    "title": "Predator",
+    "description": "Hunt down and slay the rare Giant Velvet Antler Stag.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

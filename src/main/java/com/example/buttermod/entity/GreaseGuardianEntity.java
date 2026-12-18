@@ -137,7 +137,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
         if (!(level instanceof ServerLevel serverLevel)) {
             return false;
         }
-        if (random.nextInt(6) != 0 || pos.getY() < 85 || !serverLevel.isEmptyBlock(pos)
+        if (random.nextInt(6) != 0 || pos.getY() < 76 || !serverLevel.isEmptyBlock(pos)
                 || !serverLevel.canSeeSky(pos)) {
             return false;
         }

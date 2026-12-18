@@ -113,6 +113,17 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.LARD_LEECH_SPAWN_EGG);
                         output.accept(ModItems.OILY_OTTER_SPAWN_EGG);
                         output.accept(ModItems.SLIMY_STAG_SPAWN_EGG);
+
+                        output.accept(ModItems.SLIPPERY_STONE);
+                        output.accept(ModItems.BUTTER_BOUNCER_SPAWN_EGG);
+                        output.accept(ModItems.SALTY_SNAKE_SPAWN_EGG);
+                        output.accept(ModItems.BUTTER_BEAR_SPAWN_EGG);
+                        output.accept(ModItems.SLIPPERY_SLOTH_SPAWN_EGG);
+                        output.accept(ModItems.CREAMY_COYOTE_SPAWN_EGG);
+                        output.accept(ModItems.BUTTERY_BAT_SPAWN_EGG);
+                        output.accept(ModItems.SLIPPERY_SPIDER_SPAWN_EGG);
+                        output.accept(ModItems.SLIPPERY_SCORPION_SPAWN_EGG);
+                        output.accept(ModItems.SLIMY_FISH_SPAWN_EGG);
                     })
                     .build());
 

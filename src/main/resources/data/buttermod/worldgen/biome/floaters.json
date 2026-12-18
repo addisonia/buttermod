@@ -37,6 +37,18 @@
         "weight": 10,
         "minCount": 2,
         "maxCount": 4
+      },
+      {
+        "type": "buttermod:butter_bouncer",
+        "weight": 18,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:butter_bear",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],

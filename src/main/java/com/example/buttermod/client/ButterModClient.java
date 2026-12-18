@@ -1,5 +1,7 @@
 package com.example.buttermod.client;
 
+import com.example.buttermod.client.model.ButterBearModel;
+import com.example.buttermod.client.model.ButterBouncerModel;
 import com.example.buttermod.client.model.ButterBoyModel;
 import com.example.buttermod.client.model.ButterBugModel;
 import com.example.buttermod.client.model.ButterHogModel;
@@ -9,6 +11,7 @@ import com.example.buttermod.client.model.ButterSlugModel;
 import com.example.buttermod.client.model.ButteragonModel;
 import com.example.buttermod.client.model.ButterfishModel;
 import com.example.buttermod.client.model.CreamCrowModel;
+import com.example.buttermod.client.model.CreamyCoyoteModel;
 import com.example.buttermod.client.model.CrustyKingModel;
 import com.example.buttermod.client.model.FattyFalconModel;
 import com.example.buttermod.client.model.GreaseGuardianModel;
@@ -16,6 +19,7 @@ import com.example.buttermod.client.model.GreasyWormModel;
 import com.example.buttermod.client.model.MegaSlimerModel;
 import com.example.buttermod.client.model.MrButtermanModel;
 import com.example.buttermod.client.model.SlimerModel;
+import com.example.buttermod.client.model.SlimyFishModel;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFluids;
@@ -29,7 +33,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import com.example.buttermod.client.model.LardLeechModel;
 import com.example.buttermod.client.model.OilyOtterModel;
+import com.example.buttermod.client.model.SaltySnakeModel;
 import com.example.buttermod.client.model.SlimyStagModel;
+import com.example.buttermod.client.model.SlipperyScorpionModel;
+import com.example.buttermod.client.model.SlipperySlothModel;
 import com.example.buttermod.registry.ModItems;
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -105,6 +112,31 @@ public class ButterModClient implements ClientModInitializer {
                 EntityRendererRegistry.register(ModEntities.LARD_LEECH, LardLeechRenderer::new);
                 EntityRendererRegistry.register(ModEntities.OILY_OTTER, OilyOtterRenderer::new);
                 EntityRendererRegistry.register(ModEntities.SLIMY_STAG, SlimyStagRenderer::new);
+
+                EntityModelLayerRegistry.registerModelLayer(ButterBouncerModel.LAYER_LOCATION,
+                                ButterBouncerModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(SaltySnakeModel.LAYER_LOCATION,
+                                SaltySnakeModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(ButterBearModel.LAYER_LOCATION,
+                                ButterBearModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(SlipperySlothModel.LAYER_LOCATION,
+                                SlipperySlothModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(CreamyCoyoteModel.LAYER_LOCATION,
+                                CreamyCoyoteModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(SlipperyScorpionModel.LAYER_LOCATION,
+                                SlipperyScorpionModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(SlimyFishModel.LAYER_LOCATION,
+                                SlimyFishModel::createBodyLayer);
+
+                EntityRendererRegistry.register(ModEntities.BUTTER_BOUNCER, ButterBouncerRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SALTY_SNAKE, SaltySnakeRenderer::new);
+                EntityRendererRegistry.register(ModEntities.BUTTER_BEAR, ButterBearRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SLIPPERY_SLOTH, SlipperySlothRenderer::new);
+                EntityRendererRegistry.register(ModEntities.CREAMY_COYOTE, CreamyCoyoteRenderer::new);
+                EntityRendererRegistry.register(ModEntities.BUTTERY_BAT, ButteryBatRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SLIPPERY_SPIDER, SlipperySpiderRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SLIPPERY_SCORPION, SlipperyScorpionRenderer::new);
+                EntityRendererRegistry.register(ModEntities.SLIMY_FISH, SlimyFishRenderer::new);
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
                                 ModFluids.HEAVY_CREAM,

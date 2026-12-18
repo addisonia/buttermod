@@ -1,0 +1,66 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.65,
+  "downfall": 0.6,
+  "effects": {
+    "sky_color": 16306332,
+    "fog_color": 16640196,
+    "water_color": 16171840,
+    "water_fog_color": 13277220,
+    "grass_color": 14933942,
+    "foliage_color": 14464310,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "buttermod:butterfish",
+        "weight": 18,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "buttermod:butter_ocean_fish",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "buttermod:slimy_fish",
+        "weight": 18,
+        "minCount": 3,
+        "maxCount": 6
+      }
+    ],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:soft_butter_island"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ]
+  ]
+}

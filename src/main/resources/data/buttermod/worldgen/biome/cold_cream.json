@@ -37,20 +37,19 @@
         "weight": 4,
         "minCount": 1,
         "maxCount": 2
-      }
-    ],
-    "misc": [],
-    "monster": [],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": [
+      },
       {
         "type": "buttermod:oily_otter",
         "weight": 14,
         "minCount": 1,
         "maxCount": 3
       }
-    ]
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
   },
   "spawn_costs": {},
   "carvers": {

@@ -23,7 +23,14 @@
     }
   },
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "buttermod:buttery_bat",
+        "weight": 14,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "axolotls": [],
     "creature": [],
     "misc": [],
@@ -43,6 +50,12 @@
       {
         "type": "buttermod:lard_leech",
         "weight": 22,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "buttermod:slippery_spider",
+        "weight": 26,
         "minCount": 1,
         "maxCount": 3
       }

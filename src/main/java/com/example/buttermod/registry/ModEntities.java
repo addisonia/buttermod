@@ -1,7 +1,9 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.entity.ButterBearEntity;
 import com.example.buttermod.entity.ButterBoatEntity;
+import com.example.buttermod.entity.ButterBouncerEntity;
 import com.example.buttermod.entity.ButterBoyEntity;
 import com.example.buttermod.entity.ButterBugEntity;
 import com.example.buttermod.entity.ButterHogEntity;
@@ -11,8 +13,10 @@ import com.example.buttermod.entity.ButterSlugEntity;
 import com.example.buttermod.entity.ButteragonEntity;
 import com.example.buttermod.entity.ButterbeeEntity;
 import com.example.buttermod.entity.ButterfishEntity;
+import com.example.buttermod.entity.ButteryBatEntity;
 import com.example.buttermod.entity.CreamCowEntity;
 import com.example.buttermod.entity.CreamCrowEntity;
+import com.example.buttermod.entity.CreamyCoyoteEntity;
 import com.example.buttermod.entity.CrustyKingEntity;
 import com.example.buttermod.entity.FattyFalconEntity;
 import com.example.buttermod.entity.GreaseGuardianEntity;
@@ -21,8 +25,13 @@ import com.example.buttermod.entity.LardLeechEntity;
 import com.example.buttermod.entity.MegaSlimerEntity;
 import com.example.buttermod.entity.MrButtermanEntity;
 import com.example.buttermod.entity.OilyOtterEntity;
+import com.example.buttermod.entity.SaltySnakeEntity;
 import com.example.buttermod.entity.SlimerEntity;
+import com.example.buttermod.entity.SlimyFishEntity;
 import com.example.buttermod.entity.SlimyStagEntity;
+import com.example.buttermod.entity.SlipperyScorpionEntity;
+import com.example.buttermod.entity.SlipperySlothEntity;
+import com.example.buttermod.entity.SlipperySpiderEntity;
 import com.example.buttermod.entity.ThrownButterballEntity;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -242,6 +251,87 @@ public final class ModEntities {
                                         .clientTrackingRange(10)
                                         .build(ButterMod.id("slimy_stag").toString()));
 
+        public static final EntityType<ButterBouncerEntity> BUTTER_BOUNCER = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("butter_bouncer"),
+                        EntityType.Builder.of(ButterBouncerEntity::new, MobCategory.CREATURE)
+                                        .sized(0.7F, 0.45F)
+                                        .eyeHeight(0.32F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("butter_bouncer").toString()));
+
+        public static final EntityType<SaltySnakeEntity> SALTY_SNAKE = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("salty_snake"),
+                        EntityType.Builder.of(SaltySnakeEntity::new, MobCategory.MONSTER)
+                                        .sized(0.75F, 0.35F)
+                                        .eyeHeight(0.2F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("salty_snake").toString()));
+
+        public static final EntityType<ButterBearEntity> BUTTER_BEAR = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("butter_bear"),
+                        EntityType.Builder.of(ButterBearEntity::new, MobCategory.CREATURE)
+                                        .sized(2.1F, 2.0F)
+                                        .eyeHeight(1.55F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("butter_bear").toString()));
+
+        public static final EntityType<SlipperySlothEntity> SLIPPERY_SLOTH = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("slippery_sloth"),
+                        EntityType.Builder.of(SlipperySlothEntity::new, MobCategory.CREATURE)
+                                        .sized(0.8F, 0.75F)
+                                        .eyeHeight(0.55F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("slippery_sloth").toString()));
+
+        public static final EntityType<CreamyCoyoteEntity> CREAMY_COYOTE = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("creamy_coyote"),
+                        EntityType.Builder.of(CreamyCoyoteEntity::new, MobCategory.CREATURE)
+                                        .sized(0.7F, 0.9F)
+                                        .eyeHeight(0.72F)
+                                        .clientTrackingRange(10)
+                                        .build(ButterMod.id("creamy_coyote").toString()));
+
+        public static final EntityType<ButteryBatEntity> BUTTERY_BAT = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("buttery_bat"),
+                        EntityType.Builder.of(ButteryBatEntity::new, MobCategory.AMBIENT)
+                                        .sized(0.5F, 0.9F)
+                                        .eyeHeight(0.45F)
+                                        .clientTrackingRange(6)
+                                        .build(ButterMod.id("buttery_bat").toString()));
+
+        public static final EntityType<SlipperySpiderEntity> SLIPPERY_SPIDER = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("slippery_spider"),
+                        EntityType.Builder.of(SlipperySpiderEntity::new, MobCategory.MONSTER)
+                                        .sized(1.4F, 0.9F)
+                                        .eyeHeight(0.65F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("slippery_spider").toString()));
+
+        public static final EntityType<SlipperyScorpionEntity> SLIPPERY_SCORPION = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("slippery_scorpion"),
+                        EntityType.Builder.of(SlipperyScorpionEntity::new, MobCategory.MONSTER)
+                                        .sized(0.9F, 0.55F)
+                                        .eyeHeight(0.35F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("slippery_scorpion").toString()));
+
+        public static final EntityType<SlimyFishEntity> SLIMY_FISH = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("slimy_fish"),
+                        EntityType.Builder.of(SlimyFishEntity::new, MobCategory.WATER_AMBIENT)
+                                        .sized(0.6F, 0.4F)
+                                        .eyeHeight(0.2F)
+                                        .clientTrackingRange(8)
+                                        .build(ButterMod.id("slimy_fish").toString()));
+
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
@@ -263,6 +353,61 @@ public final class ModEntities {
                 FabricDefaultAttributeRegistry.register(LARD_LEECH, LardLeechEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(OILY_OTTER, OilyOtterEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(SLIMY_STAG, SlimyStagEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(BUTTER_BOUNCER, ButterBouncerEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SALTY_SNAKE, SaltySnakeEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(BUTTER_BEAR, ButterBearEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SLIPPERY_SLOTH, SlipperySlothEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(CREAMY_COYOTE, CreamyCoyoteEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(BUTTERY_BAT, ButteryBatEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SLIPPERY_SPIDER, SlipperySpiderEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SLIPPERY_SCORPION, SlipperyScorpionEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(SLIMY_FISH, SlimyFishEntity.createAttributes());
+
+                SpawnPlacements.register(
+                                BUTTER_BOUNCER,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                ButterBouncerEntity::canBouncerSpawn);
+                SpawnPlacements.register(
+                                SALTY_SNAKE,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SaltySnakeEntity::canSnakeSpawn);
+                SpawnPlacements.register(
+                                BUTTER_BEAR,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                ButterBearEntity::canBearSpawn);
+                SpawnPlacements.register(
+                                SLIPPERY_SLOTH,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SlipperySlothEntity::canSlothSpawn);
+                SpawnPlacements.register(
+                                CREAMY_COYOTE,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                CreamyCoyoteEntity::canCoyoteSpawn);
+                SpawnPlacements.register(
+                                BUTTERY_BAT,
+                                SpawnPlacementTypes.NO_RESTRICTIONS,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                ButteryBatEntity::canButterBatSpawn);
+                SpawnPlacements.register(
+                                SLIPPERY_SPIDER,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SlipperySpiderEntity::canSlipperySpiderSpawn);
+                SpawnPlacements.register(
+                                SLIPPERY_SCORPION,
+                                SpawnPlacementTypes.ON_GROUND,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SlipperyScorpionEntity::canScorpionSpawn);
+                SpawnPlacements.register(
+                                SLIMY_FISH,
+                                SpawnPlacementTypes.IN_WATER,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                                SlimyFishEntity::canSlimyFishSpawn);
 
                 SpawnPlacements.register(
                                 LARD_LEECH,

@@ -305,6 +305,36 @@ public final class ModItems {
         public static final Item SLIMY_STAG_SPAWN_EGG = register("slimy_stag_spawn_egg",
                         new SpawnEggItem(ModEntities.SLIMY_STAG, 0x9AD1A8, 0xF5E27A, new Item.Properties()));
 
+        public static final Item SLIPPERY_STONE = register("slippery_stone",
+                        new Item(new Item.Properties().rarity(Rarity.RARE)));
+
+        public static final Item BUTTER_BOUNCER_SPAWN_EGG = register("butter_bouncer_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_BOUNCER, 0xFFAE2B, 0xD92B2B, new Item.Properties()));
+
+        public static final Item SALTY_SNAKE_SPAWN_EGG = register("salty_snake_spawn_egg",
+                        new SpawnEggItem(ModEntities.SALTY_SNAKE, 0xE6D8B5, 0x5C9E31, new Item.Properties()));
+
+        public static final Item BUTTER_BEAR_SPAWN_EGG = register("butter_bear_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_BEAR, 0xE8B84B, 0xFFF2C2, new Item.Properties()));
+
+        public static final Item SLIPPERY_SLOTH_SPAWN_EGG = register("slippery_sloth_spawn_egg",
+                        new SpawnEggItem(ModEntities.SLIPPERY_SLOTH, 0xA89268, 0xF5E087, new Item.Properties()));
+
+        public static final Item CREAMY_COYOTE_SPAWN_EGG = register("creamy_coyote_spawn_egg",
+                        new SpawnEggItem(ModEntities.CREAMY_COYOTE, 0xF2DFB6, 0xB88B4A, new Item.Properties()));
+
+        public static final Item BUTTERY_BAT_SPAWN_EGG = register("buttery_bat_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTERY_BAT, 0xC9982E, 0x5E4014, new Item.Properties()));
+
+        public static final Item SLIPPERY_SPIDER_SPAWN_EGG = register("slippery_spider_spawn_egg",
+                        new SpawnEggItem(ModEntities.SLIPPERY_SPIDER, 0x4A3C19, 0xA2E62E, new Item.Properties()));
+
+        public static final Item SLIPPERY_SCORPION_SPAWN_EGG = register("slippery_scorpion_spawn_egg",
+                        new SpawnEggItem(ModEntities.SLIPPERY_SCORPION, 0xD4BF83, 0x69297D, new Item.Properties()));
+
+        public static final Item SLIMY_FISH_SPAWN_EGG = register("slimy_fish_spawn_egg",
+                        new SpawnEggItem(ModEntities.SLIMY_FISH, 0xE8A82E, 0x73D998, new Item.Properties()));
+
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);
         }

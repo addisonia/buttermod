@@ -9,10 +9,13 @@ import com.example.buttermod.worldgen.ColdCreamSurfaceFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
 import com.example.buttermod.worldgen.FloatingButterIslandFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
+import com.example.buttermod.worldgen.GiantVerticalButterStickFeature;
 import com.example.buttermod.worldgen.HighElevationMilkFeature;
 import com.example.buttermod.worldgen.HotSpringFeature;
 import com.example.buttermod.worldgen.IceCreamBlobFeature;
 import com.example.buttermod.worldgen.SaltySpineFeature;
+import com.example.buttermod.worldgen.SoftButterIslandFeature;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -78,6 +81,16 @@ public final class ModFeatures {
                         BuiltInRegistries.FEATURE,
                         ButterMod.id("butterscotch_arch"),
                         new ButterscotchArchFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> GIANT_VERTICAL_BUTTER_STICK = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("giant_vertical_butter_stick"),
+                        new GiantVerticalButterStickFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> SOFT_BUTTER_ISLAND = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("soft_butter_island"),
+                        new SoftButterIslandFeature(NoneFeatureConfiguration.CODEC));
 
         public static void register() {
         }

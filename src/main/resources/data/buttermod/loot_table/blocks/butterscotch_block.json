@@ -36,7 +36,11 @@
                 {
                   "function": "minecraft:set_count",
                   "add": false,
-                  "count": 3.0
+                  "count": {
+                    "type": "minecraft:uniform",
+                    "min": 1.0,
+                    "max": 3.0
+                  }
                 },
                 {
                   "function": "minecraft:explosion_decay"

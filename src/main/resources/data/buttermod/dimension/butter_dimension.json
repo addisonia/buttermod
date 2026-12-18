@@ -71,10 +71,130 @@
           "parameters": {
             "continentalness": [
               -0.24,
+              -0.13
+            ],
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.35
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.13,
               -0.06
             ],
             "temperature": [
               -1.0,
+              -0.35
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.35
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.13,
+              -0.06
+            ],
+            "temperature": [
+              -0.35,
+              0.25
+            ],
+            "humidity": [
+              -1.0,
+              0.25
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.35
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:shallow_butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.13,
+              -0.06
+            ],
+            "temperature": [
+              -0.35,
+              0.25
+            ],
+            "humidity": [
+              0.25,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.35
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:butter_sea",
+          "parameters": {
+            "continentalness": [
+              -0.13,
+              -0.06
+            ],
+            "temperature": [
+              0.25,
               1.0
             ],
             "humidity": [
@@ -195,6 +315,36 @@
             ],
             "temperature": [
               0.18,
+              0.56
+            ],
+            "humidity": [
+              -1.0,
+              0.28
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:the_big_stick",
+          "parameters": {
+            "continentalness": [
+              -0.06,
+              0.14
+            ],
+            "temperature": [
+              0.56,
               1.0
             ],
             "humidity": [
@@ -405,6 +555,36 @@
             ],
             "temperature": [
               0.18,
+              0.62
+            ],
+            "humidity": [
+              -1.0,
+              0.12
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:the_big_stick",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              0.62,
               1.0
             ],
             "humidity": [

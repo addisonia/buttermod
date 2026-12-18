@@ -32,17 +32,19 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.CakeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
 public final class ButterHealthEvents {
-    public static final ResourceKey<DamageType> STROKE_DAMAGE =
-            ResourceKey.create(Registries.DAMAGE_TYPE, ButterMod.id("stroke"));
+    public static final ResourceKey<DamageType> STROKE_DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            ButterMod.id("stroke"));
 
     public static void register() {
-        // Track eating Cake slices (a full 7-bite cake totals exactly 5 sugar equivalents)
+        // Track eating Cake slices (a full 7-bite cake totals exactly 5 sugar
+        // equivalents)
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
             if (!level.isClientSide && player instanceof ServerPlayer sp && sp.canEat(false)) {
                 BlockState state = level.getBlockState(hitResult.getBlockPos());
@@ -95,7 +97,8 @@ public final class ButterHealthEvents {
                     }
                 }
 
-                // 3. Permanent Heart Disease I..V & Type 2 Diabetes enforcement + 1-minute rolls
+                // 3. Permanent Heart Disease I..V & Type 2 Diabetes enforcement + 1-minute
+                // rolls
                 ButterWorldData.PlayerHealthRecord rec = data.getHealth(player.getUUID());
                 if (rec.hasType2Diabetes && !player.hasEffect(ModEffects.TYPE_2_DIABETES)) {
                     player.addEffect(new MobEffectInstance(
@@ -161,7 +164,15 @@ public final class ButterHealthEvents {
                                 w.discard();
                             }
                         }
-                        spawnButterBoyNear(butterLevel, center);
+                        BlockPos respawnAnchor = center;
+                        ServerPlayer nearest = butterLevel.players().stream()
+                                .filter(p -> p.isAlive() && !p.isSpectator())
+                                .min(java.util.Comparator.comparingDouble(p -> p.blockPosition().distSqr(center)))
+                                .orElse(null);
+                        if (nearest != null) {
+                            respawnAnchor = nearest.blockPosition();
+                        }
+                        spawnButterBoyNear(butterLevel, respawnAnchor);
                         data.clearButterBoyRevenge();
                         for (ServerPlayer p : butterLevel.players()) {
                             if (p.blockPosition().distSqr(center) <= 96 * 96) {
@@ -173,7 +184,8 @@ public final class ButterHealthEvents {
             }
         });
 
-        // On player death: grant "Cholesterol" if stroke, and reset Heart Disease + Type 2 Diabetes
+        // On player death: grant "Cholesterol" if stroke, and reset Heart Disease +
+        // Type 2 Diabetes
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {
             if (entity instanceof ServerPlayer player && player.getServer() != null) {
                 if (damageSource.is(STROKE_DAMAGE)) {
@@ -218,40 +230,46 @@ public final class ButterHealthEvents {
             rec.consecutiveButters = 0;
         }
 
-        // 2. Cholesterol / Heart Disease I..V tracking (6 pts = 1 fried food equivalent)
+        // 2. Cholesterol / Heart Disease I..V tracking (6 pts = 1 fried food
+        // equivalent)
         int cholPoints = getCholesterolPoints(item);
         if (cholPoints > 0) {
-            rec.intakeHistory.add(new long[]{now, cholPoints});
+            rec.intakeHistory.add(new long[] { now, cholPoints });
             int total = rec.totalCholesterolPoints(now);
 
-            if (rec.heartDiseaseLevel == 0 && total >= 60) {         // 10 fried eq
+            if (rec.heartDiseaseLevel == 0 && total >= 60) { // 10 fried eq
                 rec.heartDiseaseLevel = 1;
                 rec.minuteTickCounter = 0;
                 rec.intakeHistory.clear();
                 applyHeartDiseaseEffect(player, 1);
                 ModAdvancements.grant(player, "who_needs_nutrition_anyways");
-                player.displayClientMessage(Component.literal("Your arteries tighten... You developed Heart Disease I!"), false);
-            } else if (rec.heartDiseaseLevel == 1 && total >= 48) {  // +8 fried eq
+                player.displayClientMessage(
+                        Component.literal("Your arteries tighten... You developed Heart Disease I!"), false);
+            } else if (rec.heartDiseaseLevel == 1 && total >= 48) { // +8 fried eq
                 rec.heartDiseaseLevel = 2;
                 rec.intakeHistory.clear();
                 applyHeartDiseaseEffect(player, 2);
-                player.displayClientMessage(Component.literal("Your chest aches... Heart Disease progressed to II!"), false);
-            } else if (rec.heartDiseaseLevel == 2 && total >= 36) {  // +6 fried eq
+                player.displayClientMessage(Component.literal("Your chest aches... Heart Disease progressed to II!"),
+                        false);
+            } else if (rec.heartDiseaseLevel == 2 && total >= 36) { // +6 fried eq
                 rec.heartDiseaseLevel = 3;
                 rec.intakeHistory.clear();
                 applyHeartDiseaseEffect(player, 3);
-                player.displayClientMessage(Component.literal("Critical cholesterol! Heart Disease progressed to III!"), false);
-            } else if (rec.heartDiseaseLevel == 3 && total >= 24) {  // +4 fried eq
+                player.displayClientMessage(Component.literal("Critical cholesterol! Heart Disease progressed to III!"),
+                        false);
+            } else if (rec.heartDiseaseLevel == 3 && total >= 24) { // +4 fried eq
                 rec.heartDiseaseLevel = 4;
                 rec.intakeHistory.clear();
                 applyHeartDiseaseEffect(player, 4);
-                player.displayClientMessage(Component.literal("Severe chest pains! Heart Disease progressed to IV!"), false);
-            } else if (rec.heartDiseaseLevel == 4 && total >= 18) {  // +3 fried eq
+                player.displayClientMessage(Component.literal("Severe chest pains! Heart Disease progressed to IV!"),
+                        false);
+            } else if (rec.heartDiseaseLevel == 4 && total >= 18) { // +3 fried eq
                 rec.heartDiseaseLevel = 5;
                 rec.intakeHistory.clear();
                 applyHeartDiseaseEffect(player, 5);
                 ModAdvancements.grant(player, "obesity");
-                player.displayClientMessage(Component.literal("Heart failure imminent! Heart Disease progressed to V!"), false);
+                player.displayClientMessage(Component.literal("Heart failure imminent! Heart Disease progressed to V!"),
+                        false);
             }
         }
 
@@ -272,7 +290,7 @@ public final class ButterHealthEvents {
         ButterWorldData.PlayerHealthRecord rec = data.getHealth(player.getUUID());
         long now = player.level().getGameTime();
 
-        rec.sugarHistory.add(new long[]{now, sugarEquivalents});
+        rec.sugarHistory.add(new long[] { now, sugarEquivalents });
         int totalSugar = rec.totalSugarPoints(now);
 
         if (!rec.hasType2Diabetes && totalSugar >= 20) {
@@ -370,15 +388,36 @@ public final class ButterHealthEvents {
         if (boy == null) {
             return;
         }
-        double x = nearPos.getX() + 2.5;
-        double y = nearPos.getY() + 0.5;
-        double z = nearPos.getZ() + 2.5;
-        boy.moveTo(x, y, z, level.random.nextFloat() * 360.0F, 0.0F);
+        BlockPos safePos = findSafeSpotNear(level, nearPos);
+        boy.moveTo(safePos.getX() + 0.5, safePos.getY(), safePos.getZ() + 0.5,
+                level.random.nextFloat() * 360.0F, 0.0F);
         boy.setPersistenceRequired();
         level.addFreshEntity(boy);
         if (level.getServer() != null) {
             ButterWorldData.get(level.getServer()).updateButterBoyPos(boy.blockPosition());
         }
+    }
+
+    private static BlockPos findSafeSpotNear(ServerLevel level, BlockPos origin) {
+        for (int radius = 2; radius <= 10; radius++) {
+            for (int angleStep = 0; angleStep < 12; angleStep++) {
+                double angle = (angleStep * Math.PI * 2.0) / 12.0;
+                int x = origin.getX() + (int) Math.round(Math.cos(angle) * radius);
+                int z = origin.getZ() + (int) Math.round(Math.sin(angle) * radius);
+                int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos candidate = new BlockPos(x, surfaceY, z);
+                BlockPos below = candidate.below();
+                if (surfaceY > level.getMinBuildHeight() + 4
+                        && level.getBlockState(below).isSolidRender(level, below)
+                        && level.getFluidState(below).isEmpty()
+                        && level.getFluidState(candidate).isEmpty()
+                        && level.getBlockState(candidate).isAir()
+                        && level.getBlockState(candidate.above()).isAir()) {
+                    return candidate;
+                }
+            }
+        }
+        return origin.above();
     }
 
     private static boolean isButterFood(Item item) {
@@ -397,7 +436,8 @@ public final class ButterHealthEvents {
                 || item == ModItems.DEEP_FRIED_BUTTERFISH) {
             return 6;
         }
-        // 2 sticks/bottles of butter, 2 marinated pork, or 2 buttery venison = 1 fried eq (3 pts each)
+        // 2 sticks/bottles of butter, 2 marinated pork, or 2 buttery venison = 1 fried
+        // eq (3 pts each)
         if (item == ModItems.BUTTER_STICK
                 || item == ModItems.BUTTER_BOTTLE
                 || item == ModItems.MARINATED_PORKCHOP
@@ -423,5 +463,6 @@ public final class ButterHealthEvents {
         return 0;
     }
 
-    private ButterHealthEvents() {}
+    private ButterHealthEvents() {
+    }
 }
