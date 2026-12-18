@@ -17,7 +17,7 @@ public class ButteryBatEntity extends Bat {
     }
 
     public static boolean canButterBatSpawn(EntityType<ButteryBatEntity> type, ServerLevelAccessor level,
-                                            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         return pos.getY() < 56
                 && level.isEmptyBlock(pos)
                 && level.getFluidState(pos).isEmpty()
@@ -25,8 +25,8 @@ public class ButteryBatEntity extends Bat {
     }
 
     @Override
-    protected SoundEvent getAmbientSound() {
-        return ModSounds.BUTTERY_BAT_AMBIENT;
+    public SoundEvent getAmbientSound() {
+        return this.isResting() && this.random.nextInt(4) != 0 ? null : ModSounds.BUTTERY_BAT_AMBIENT;
     }
 
     @Override
