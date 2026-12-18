@@ -1,5 +1,8 @@
 package com.example.buttermod.entity;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModTags;
@@ -68,5 +71,15 @@ public class ButterbeeEntity extends Bee {
         boolean validGround = below.is(ModTags.Blocks.BUTTER_PLANTABLE)
                 || below.is(BlockTags.ANIMALS_SPAWNABLE_ON);
         return validGround && (spawnType == MobSpawnType.SPAWNER || level.getRawBrightness(pos, 0) > 8);
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return ModSounds.BUTTERBEE_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.BUTTERBEE_DEATH;
     }
 }

@@ -1,0 +1,1010 @@
+{
+  "entity.butterbee.loop": {
+    "subtitle": "subtitles.buttermod.entity.butterbee.loop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.loop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterbee.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butterbee.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterbee.death": {
+    "subtitle": "subtitles.buttermod.entity.butterbee.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bee.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_cow.ambient": {
+    "subtitle": "subtitles.buttermod.entity.cream_cow.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cow.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_cow.hurt": {
+    "subtitle": "subtitles.buttermod.entity.cream_cow.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cow.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_cow.death": {
+    "subtitle": "subtitles.buttermod.entity.cream_cow.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cow.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_slug.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_slug.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_slug.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_slug.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_slug.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_slug.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimer.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slimer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimer.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slimer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimer.death": {
+    "subtitle": "subtitles.buttermod.entity.slimer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mega_slimer.ambient": {
+    "subtitle": "subtitles.buttermod.entity.mega_slimer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mega_slimer.hurt": {
+    "subtitle": "subtitles.buttermod.entity.mega_slimer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mega_slimer.death": {
+    "subtitle": "subtitles.buttermod.entity.mega_slimer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mega_slimer.attack": {
+    "subtitle": "subtitles.buttermod.entity.mega_slimer.attack",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_hog.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_hog.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_hog.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_hog.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_hog.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_hog.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.hoglin.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_stag.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slimy_stag.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_stag.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slimy_stag.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_stag.death": {
+    "subtitle": "subtitles.buttermod.entity.slimy_stag.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_stag.jump": {
+    "subtitle": "subtitles.buttermod.entity.slimy_stag.jump",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.long_jump",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.oily_otter.ambient": {
+    "subtitle": "subtitles.buttermod.entity.oily_otter.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.oily_otter.hurt": {
+    "subtitle": "subtitles.buttermod.entity.oily_otter.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.oily_otter.death": {
+    "subtitle": "subtitles.buttermod.entity.oily_otter.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bear.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_bear.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bear.warning": {
+    "subtitle": "subtitles.buttermod.entity.butter_bear.warning",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.warning",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bear.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_bear.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bear.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_bear.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bear.step": {
+    "subtitle": "subtitles.buttermod.entity.butter_bear.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.step",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_sloth.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slippery_sloth.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_sloth.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slippery_sloth.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_sloth.death": {
+    "subtitle": "subtitles.buttermod.entity.slippery_sloth.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.creamy_coyote.ambient": {
+    "subtitle": "subtitles.buttermod.entity.creamy_coyote.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.creamy_coyote.howl": {
+    "subtitle": "subtitles.buttermod.entity.creamy_coyote.howl",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.screech",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.creamy_coyote.bite": {
+    "subtitle": "subtitles.buttermod.entity.creamy_coyote.bite",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.bite",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.creamy_coyote.hurt": {
+    "subtitle": "subtitles.buttermod.entity.creamy_coyote.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.creamy_coyote.death": {
+    "subtitle": "subtitles.buttermod.entity.creamy_coyote.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bouncer.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_bouncer.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.frog.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bouncer.jump": {
+    "subtitle": "subtitles.buttermod.entity.butter_bouncer.jump",
+    "sounds": [
+      {
+        "name": "minecraft:entity.frog.long_jump",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bouncer.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_bouncer.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.frog.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bouncer.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_bouncer.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.frog.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.salty_snake.ambient": {
+    "subtitle": "subtitles.buttermod.entity.salty_snake.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.salty_snake.hurt": {
+    "subtitle": "subtitles.buttermod.entity.salty_snake.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.salty_snake.death": {
+    "subtitle": "subtitles.buttermod.entity.salty_snake.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_scorpion.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slippery_scorpion.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_scorpion.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slippery_scorpion.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_scorpion.death": {
+    "subtitle": "subtitles.buttermod.entity.slippery_scorpion.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_spider.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slippery_spider.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_spider.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slippery_spider.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slippery_spider.death": {
+    "subtitle": "subtitles.buttermod.entity.slippery_spider.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.spider.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.buttery_bat.ambient": {
+    "subtitle": "subtitles.buttermod.entity.buttery_bat.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.buttery_bat.hurt": {
+    "subtitle": "subtitles.buttermod.entity.buttery_bat.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.buttery_bat.death": {
+    "subtitle": "subtitles.buttermod.entity.buttery_bat.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.bat.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.stinky_spoonbill.ambient": {
+    "subtitle": "subtitles.buttermod.entity.stinky_spoonbill.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.stinky_spoonbill.fly": {
+    "subtitle": "subtitles.buttermod.entity.stinky_spoonbill.fly",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.fly",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.stinky_spoonbill.hurt": {
+    "subtitle": "subtitles.buttermod.entity.stinky_spoonbill.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.stinky_spoonbill.death": {
+    "subtitle": "subtitles.buttermod.entity.stinky_spoonbill.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_beaver.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_beaver.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_beaver.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_beaver.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_beaver.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_beaver.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.panda.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.goopy_gecko.ambient": {
+    "subtitle": "subtitles.buttermod.entity.goopy_gecko.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.axolotl.idle_air",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.goopy_gecko.hurt": {
+    "subtitle": "subtitles.buttermod.entity.goopy_gecko.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.axolotl.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.goopy_gecko.death": {
+    "subtitle": "subtitles.buttermod.entity.goopy_gecko.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.axolotl.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_crow.ambient": {
+    "subtitle": "subtitles.buttermod.entity.cream_crow.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_crow.hurt": {
+    "subtitle": "subtitles.buttermod.entity.cream_crow.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.cream_crow.death": {
+    "subtitle": "subtitles.buttermod.entity.cream_crow.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.fatty_falcon.ambient": {
+    "subtitle": "subtitles.buttermod.entity.fatty_falcon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.fatty_falcon.hurt": {
+    "subtitle": "subtitles.buttermod.entity.fatty_falcon.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.fatty_falcon.death": {
+    "subtitle": "subtitles.buttermod.entity.fatty_falcon.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.parrot.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grease_guardian.ambient": {
+    "subtitle": "subtitles.buttermod.entity.grease_guardian.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.screech",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grease_guardian.swoop": {
+    "subtitle": "subtitles.buttermod.entity.grease_guardian.swoop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.fox.screech",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grease_guardian.hurt": {
+    "subtitle": "subtitles.buttermod.entity.grease_guardian.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.grease_guardian.death": {
+    "subtitle": "subtitles.buttermod.entity.grease_guardian.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.phantom.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bug.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_bug.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bug.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_bug.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_bug.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_bug.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lard_leech.ambient": {
+    "subtitle": "subtitles.buttermod.entity.lard_leech.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.squish_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lard_leech.hurt": {
+    "subtitle": "subtitles.buttermod.entity.lard_leech.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.lard_leech.death": {
+    "subtitle": "subtitles.buttermod.entity.lard_leech.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death_small",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_boy.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_boy.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_boy.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_boy.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_boy.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_boy.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.greasy_worm.ambient": {
+    "subtitle": "subtitles.buttermod.entity.greasy_worm.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.silverfish.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.greasy_worm.hurt": {
+    "subtitle": "subtitles.buttermod.entity.greasy_worm.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.greasy_worm.death": {
+    "subtitle": "subtitles.buttermod.entity.greasy_worm.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.slime.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterfish.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butterfish.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterfish.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butterfish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterfish.death": {
+    "subtitle": "subtitles.buttermod.entity.butterfish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butterfish.flop": {
+    "subtitle": "subtitles.buttermod.entity.butterfish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.cod.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_ocean_fish.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butter_ocean_fish.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_ocean_fish.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butter_ocean_fish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_ocean_fish.death": {
+    "subtitle": "subtitles.buttermod.entity.butter_ocean_fish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butter_ocean_fish.flop": {
+    "subtitle": "subtitles.buttermod.entity.butter_ocean_fish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_fish.ambient": {
+    "subtitle": "subtitles.buttermod.entity.slimy_fish.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_fish.hurt": {
+    "subtitle": "subtitles.buttermod.entity.slimy_fish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_fish.death": {
+    "subtitle": "subtitles.buttermod.entity.slimy_fish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.slimy_fish.flop": {
+    "subtitle": "subtitles.buttermod.entity.slimy_fish.flop",
+    "sounds": [
+      {
+        "name": "minecraft:entity.salmon.flop",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butteragon.ambient": {
+    "subtitle": "subtitles.buttermod.entity.butteragon.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butteragon.bite": {
+    "subtitle": "subtitles.buttermod.entity.butteragon.bite",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butteragon.hurt": {
+    "subtitle": "subtitles.buttermod.entity.butteragon.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.butteragon.death": {
+    "subtitle": "subtitles.buttermod.entity.butteragon.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.elder_guardian.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.crusty_king.ambient": {
+    "subtitle": "subtitles.buttermod.entity.crusty_king.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.crusty_king.bite": {
+    "subtitle": "subtitles.buttermod.entity.crusty_king.bite",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.attack",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.crusty_king.sonar": {
+    "subtitle": "subtitles.buttermod.entity.crusty_king.sonar",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.crusty_king.hurt": {
+    "subtitle": "subtitles.buttermod.entity.crusty_king.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.hurt",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.crusty_king.death": {
+    "subtitle": "subtitles.buttermod.entity.crusty_king.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.death",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mr_butterman.ambient": {
+    "subtitle": "subtitles.buttermod.entity.mr_butterman.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mr_butterman.shoot": {
+    "subtitle": "subtitles.buttermod.entity.mr_butterman.shoot",
+    "sounds": [
+      {
+        "name": "minecraft:entity.blaze.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mr_butterman.hurt": {
+    "subtitle": "subtitles.buttermod.entity.mr_butterman.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.break",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.mr_butterman.death": {
+    "subtitle": "subtitles.buttermod.entity.mr_butterman.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wither.death",
+        "type": "event"
+      }
+    ]
+  }
+}

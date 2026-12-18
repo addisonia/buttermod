@@ -398,8 +398,8 @@ public final class ModEntities {
 
                 SpawnPlacements.register(
                                 GOOPY_GECKO,
-                                SpawnPlacementTypes.ON_GROUND,
-                                Heightmap.Types.MOTION_BLOCKING,
+                                SpawnPlacementTypes.NO_RESTRICTIONS,
+                                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                                 GoopyGeckoEntity::canGeckoSpawn);
 
                 SpawnPlacements.register(

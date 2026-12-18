@@ -1,8 +1,10 @@
 package com.example.buttermod.entity;
 
 import com.example.buttermod.registry.ModBlocks;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -28,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 public class SlipperyScorpionEntity extends Monster {
     public SlipperyScorpionEntity(EntityType<? extends Monster> entityType, Level level) {
@@ -37,9 +40,9 @@ public class SlipperyScorpionEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 7.0)     // Exact 7 health
+                .add(Attributes.MAX_HEALTH, 7.0) // Exact 7 health
                 .add(Attributes.MOVEMENT_SPEED, 0.31)
-                .add(Attributes.ATTACK_DAMAGE, 6.0)  // Exact 3 hearts
+                .add(Attributes.ATTACK_DAMAGE, 6.0) // Exact 3 hearts
                 .add(Attributes.FOLLOW_RANGE, 18.0);
     }
 
@@ -65,7 +68,7 @@ public class SlipperyScorpionEntity extends Monster {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit && target instanceof LivingEntity living) {
-            this.playSound(SoundEvents.SPIDER_AMBIENT, 0.9F, 1.4F);
+            this.playSound(ModSounds.SLIPPERY_SCORPION_AMBIENT, 0.9F, 1.4F);
             // Inflicts Wither + Poison II (amplifier 1)
             living.addEffect(new MobEffectInstance(MobEffects.WITHER, 140, 0));
             living.addEffect(new MobEffectInstance(MobEffects.POISON, 160, 1));
@@ -74,27 +77,27 @@ public class SlipperyScorpionEntity extends Monster {
     }
 
     @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SPIDER_AMBIENT;
+        return ModSounds.SLIPPERY_SCORPION_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SPIDER_HURT;
+        return ModSounds.SLIPPERY_SCORPION_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SPIDER_DEATH;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return 1.45F + this.random.nextFloat() * 0.15F;
+        return ModSounds.SLIPPERY_SCORPION_DEATH;
     }
 
     public static boolean canScorpionSpawn(EntityType<SlipperyScorpionEntity> type, ServerLevelAccessor level,
-                                           MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             return false;
         }
@@ -102,7 +105,23 @@ public class SlipperyScorpionEntity extends Monster {
         boolean saltyGround = below.is(ModBlocks.SALTED_BUTTER)
                 || below.is(ModBlocks.HARDENED_SALTED_BUTTER)
                 || below.is(ModBlocks.AGED_SALTED_BUTTER)
-                || below.is(ModBlocks.HARDENED_BUTTER);
-        return saltyGround && level.isEmptyBlock(pos);
+                || below.is(ModBlocks.HARDENED_BUTTER)
+                || below.is(ModBlocks.SOFT_BUTTER)
+                || below.is(ModBlocks.CRACKED_BUTTER)
+                || below.is(ModBlocks.BUTTER_BLOCK)
+                || below.is(ModBlocks.BUTTERSTONE);
+        if (!saltyGround || !level.isEmptyBlock(pos) || !level.getFluidState(pos).isEmpty()) {
+            return false;
+        }
+        if (level instanceof ServerLevel sl) {
+            return sl.getEntitiesOfClass(SlipperyScorpionEntity.class, new AABB(pos).inflate(44.0)).size() < 4;
+        }
+        return true;
     }
+
+    @Override
+    public float getVoicePitch() {
+        return 1.45F + this.random.nextFloat() * 0.15F;
+    }
+
 }

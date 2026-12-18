@@ -1,8 +1,10 @@
 package com.example.buttermod.entity;
 
 import com.example.buttermod.registry.ModBlocks;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -28,6 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 public class SaltySnakeEntity extends Monster {
     public SaltySnakeEntity(EntityType<? extends Monster> entityType, Level level) {
@@ -65,7 +68,7 @@ public class SaltySnakeEntity extends Monster {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
-            this.playSound(SoundEvents.SILVERFISH_AMBIENT, 1.0F, 0.65F);
+            this.playSound(ModSounds.SALTY_SNAKE_AMBIENT, 1.0F, 0.65F);
             // 40% chance to inflict 1 minute (1200 ticks) of Poison III (amplifier 2)
             if (target instanceof LivingEntity living && this.random.nextFloat() < 0.40F) {
                 living.addEffect(new MobEffectInstance(MobEffects.POISON, 1200, 2));
@@ -75,23 +78,23 @@ public class SaltySnakeEntity extends Monster {
     }
 
     @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return false;
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.CAT_HISS;
+        return ModSounds.SALTY_SNAKE_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SILVERFISH_HURT;
+        return ModSounds.SALTY_SNAKE_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SILVERFISH_DEATH;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return 1.35F + this.random.nextFloat() * 0.2F;
+        return ModSounds.SALTY_SNAKE_DEATH;
     }
 
     public static boolean canSnakeSpawn(EntityType<SaltySnakeEntity> type, ServerLevelAccessor level,
@@ -108,6 +111,18 @@ public class SaltySnakeEntity extends Monster {
                 || below.is(ModBlocks.CRACKED_BUTTER)
                 || below.is(ModBlocks.BUTTER_BLOCK)
                 || below.is(ModBlocks.BUTTERSTONE);
-        return saltyGround && level.isEmptyBlock(pos) && level.getFluidState(pos).isEmpty();
+        if (!saltyGround || !level.isEmptyBlock(pos) || !level.getFluidState(pos).isEmpty()) {
+            return false;
+        }
+        if (level instanceof ServerLevel sl) {
+            return sl.getEntitiesOfClass(SaltySnakeEntity.class, new AABB(pos).inflate(44.0)).size() < 4;
+        }
+        return true;
     }
+
+    @Override
+    public float getVoicePitch() {
+        return 1.35F + this.random.nextFloat() * 0.2F;
+    }
+
 }

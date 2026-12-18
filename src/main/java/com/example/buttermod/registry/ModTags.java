@@ -43,6 +43,9 @@ public final class ModTags {
                 }
         }
 
+        public static final TagKey<Fluid> BOILING_BUTTER = TagKey.create(Registries.FLUID,
+                        ButterMod.id("boiling_butter"));
+
         private ModTags() {
         }
 }

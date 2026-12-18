@@ -1,6 +1,7 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.worldgen.BoilingButterCaveFeature;
 import com.example.buttermod.worldgen.ButterCaveFormationFeature;
 import com.example.buttermod.worldgen.ButterTempleFeature;
 import com.example.buttermod.worldgen.ButterscotchArchFeature;
@@ -18,6 +19,7 @@ import com.example.buttermod.worldgen.IceCreamBlobFeature;
 import com.example.buttermod.worldgen.MargarineMangroveFeature;
 import com.example.buttermod.worldgen.SaltySpineFeature;
 import com.example.buttermod.worldgen.SoftButterIslandFeature;
+import com.example.buttermod.worldgen.SoggyButterSheetFeature;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -109,6 +111,16 @@ public final class ModFeatures {
                         BuiltInRegistries.FEATURE,
                         ButterMod.id("creamy_cactus"),
                         new CreamyCactusFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> BOILING_BUTTER_CAVE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("boiling_butter_cave"),
+                        new BoilingButterCaveFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> SOGGY_BUTTER_SHEET = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("soggy_butter_sheet"),
+                        new SoggyButterSheetFeature(NoneFeatureConfiguration.CODEC));
 
         public static void register() {
         }

@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -200,7 +201,7 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
-            this.playSound(SoundEvents.RAVAGER_ATTACK, 1.8F, 0.38F);
+            this.playSound(ModSounds.CRUSTY_KING_BITE, 1.8F, 0.38F);
             if (target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
                 living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 0));
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
@@ -237,7 +238,7 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
                 mouthPos.x, mouthPos.y, mouthPos.z,
                 36, 3.0, 2.0, 3.0, 0.15);
 
-        this.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 0.52F);
+        this.playSound(ModSounds.CRUSTY_KING_SONAR, 3.0F, 0.52F);
 
         // Damage primary target + any nearby swimmers caught in the sonar pulse
         List<LivingEntity> victims = serverLevel.getEntitiesOfClass(
@@ -278,17 +279,17 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.WARDEN_AMBIENT;
+        return ModSounds.CRUSTY_KING_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.WARDEN_HURT;
+        return ModSounds.CRUSTY_KING_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WARDEN_DEATH;
+        return ModSounds.CRUSTY_KING_DEATH;
     }
 
     @Override
@@ -375,7 +376,7 @@ public class CrustyKingEntity extends WaterAnimal implements Enemy {
             } else if (this.sonarCooldown == 0 && distSqr <= SONAR_RANGE * SONAR_RANGE && distSqr >= 36.0) {
                 this.sonarWindup = 24;
                 this.king.triggerSonarVisual();
-                this.king.playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2.5F, 0.55F);
+                this.king.playSound(ModSounds.CRUSTY_KING_SONAR, 2.5F, 0.55F);
             }
         }
     }

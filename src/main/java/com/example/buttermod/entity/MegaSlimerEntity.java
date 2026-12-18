@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.util.ButterArmorHelper;
@@ -70,7 +71,7 @@ public class MegaSlimerEntity extends Monster {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
-            this.playSound(SoundEvents.SLIME_ATTACK, 1.5F, 0.45F);
+            this.playSound(ModSounds.MEGA_SLIMER_ATTACK, 1.5F, 0.45F);
             if (target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
                 living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 0));
@@ -81,17 +82,17 @@ public class MegaSlimerEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SLIME_SQUISH;
+        return ModSounds.MEGA_SLIMER_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SLIME_HURT;
+        return ModSounds.MEGA_SLIMER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SLIME_DEATH;
+        return ModSounds.MEGA_SLIMER_DEATH;
     }
 
     @Override

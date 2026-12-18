@@ -1,5 +1,8 @@
 package com.example.buttermod.entity;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import com.example.buttermod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -19,5 +22,20 @@ public class ButteryBatEntity extends Bat {
                 && level.isEmptyBlock(pos)
                 && level.getFluidState(pos).isEmpty()
                 && !level.canSeeSky(pos);
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.BUTTERY_BAT_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return ModSounds.BUTTERY_BAT_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.BUTTERY_BAT_DEATH;
     }
 }

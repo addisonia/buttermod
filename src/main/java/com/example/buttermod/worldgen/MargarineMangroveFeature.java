@@ -1,5 +1,8 @@
 package com.example.buttermod.worldgen;
 
+import net.minecraft.world.level.levelgen.Heightmap;
+import com.example.buttermod.registry.ModEntities;
+import com.example.buttermod.entity.GoopyGeckoEntity;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModTags;
 import com.mojang.serialization.Codec;
@@ -123,6 +126,20 @@ public class MargarineMangroveFeature extends Feature<NoneFeatureConfiguration> 
             placeCanopyCluster(level, random, tip, 2, leaves);
         }
 
+        
+        if (!(context.level() instanceof net.minecraft.server.level.ServerLevel) && context.random().nextFloat() < 0.55F) {
+            int gx = context.origin().getX() + context.random().nextInt(5) - 2;
+            int gz = context.origin().getZ() + context.random().nextInt(5) - 2;
+            int gy = context.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, gx, gz);
+            net.minecraft.core.BlockPos gpos = new net.minecraft.core.BlockPos(gx, gy, gz);
+            if (gy > 62 && context.level().isEmptyBlock(gpos) && context.level().getFluidState(gpos.below()).isEmpty()) {
+                GoopyGeckoEntity gecko = ModEntities.GOOPY_GECKO.create(context.level().getLevel());
+                if (gecko != null) {
+                    gecko.moveTo(gx + 0.5, gy, gz + 0.5, context.random().nextFloat() * 360.0F, 0.0F);
+                    context.level().addFreshEntity(gecko);
+                }
+            }
+        }
         return true;
     }
 

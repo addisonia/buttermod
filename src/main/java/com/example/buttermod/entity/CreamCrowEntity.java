@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -84,17 +85,17 @@ public class CreamCrowEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PARROT_AMBIENT;
+        return ModSounds.CREAM_CROW_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.PARROT_HURT;
+        return ModSounds.CREAM_CROW_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PARROT_DEATH;
+        return ModSounds.CREAM_CROW_DEATH;
     }
 
     @Override

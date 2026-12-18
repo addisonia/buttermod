@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -216,17 +217,17 @@ public class ButterHogEntity extends Animal implements PlayerRideable {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.HOGLIN_AMBIENT;
+        return ModSounds.BUTTER_HOG_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.HOGLIN_HURT;
+        return ModSounds.BUTTER_HOG_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.HOGLIN_DEATH;
+        return ModSounds.BUTTER_HOG_DEATH;
     }
 
     @Override

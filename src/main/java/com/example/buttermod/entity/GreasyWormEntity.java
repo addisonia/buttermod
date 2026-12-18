@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,17 +109,17 @@ public class GreasyWormEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SLIME_SQUISH;
+        return ModSounds.GREASY_WORM_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SLIME_HURT;
+        return ModSounds.GREASY_WORM_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SLIME_DEATH;
+        return ModSounds.GREASY_WORM_DEATH;
     }
 
     @Override

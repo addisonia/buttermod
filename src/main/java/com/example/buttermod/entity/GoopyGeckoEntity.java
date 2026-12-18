@@ -3,6 +3,7 @@ package com.example.buttermod.entity;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -182,31 +183,24 @@ public class GoopyGeckoEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.AXOLOTL_IDLE_AIR;
+        return ModSounds.GOOPY_GECKO_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.AXOLOTL_HURT;
+        return ModSounds.GOOPY_GECKO_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.AXOLOTL_DEATH;
-    }
-
-    @Override
-    public float getVoicePitch() {
-        return 1.38F + this.random.nextFloat() * 0.22F;
-    }
-
-    @Override
-    protected float getSoundVolume() {
-        return 0.55F;
+        return ModSounds.GOOPY_GECKO_DEATH;
     }
 
     public static boolean canGeckoSpawn(EntityType<GoopyGeckoEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (!level.isEmptyBlock(pos) || !level.getFluidState(pos).isEmpty()) {
+            return false;
+        }
         BlockState below = level.getBlockState(pos.below());
         boolean validSurface = below.is(ModTags.Blocks.BUTTER_PLANTABLE)
                 || below.is(ModBlocks.MOLDY_BUTTER)
@@ -218,6 +212,16 @@ public class GoopyGeckoEntity extends Animal {
                 || below.is(ModBlocks.MARGARINE_MANGROVE_LEAVES)
                 || below.is(ModBlocks.MARGARINE_MANGROVE_ROOTS);
         return validSurface && level.getRawBrightness(pos, 0) > 6;
+    }
+
+    @Override
+    public float getVoicePitch() {
+        return 1.38F + this.random.nextFloat() * 0.22F;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.55F;
     }
 
     /**

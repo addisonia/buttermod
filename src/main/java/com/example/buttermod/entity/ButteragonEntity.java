@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -149,7 +150,7 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
-            this.playSound(SoundEvents.RAVAGER_ATTACK, 1.15F, 0.55F);
+            this.playSound(ModSounds.BUTTERAGON_BITE, 1.15F, 0.55F);
             if (target instanceof LivingEntity living && !ButterArmorHelper.hasFullButterArmor(living)) {
                 living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
                 living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 70, 0));
@@ -195,17 +196,17 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ELDER_GUARDIAN_AMBIENT;
+        return ModSounds.BUTTERAGON_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.RAVAGER_HURT;
+        return ModSounds.BUTTERAGON_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.ELDER_GUARDIAN_DEATH;
+        return ModSounds.BUTTERAGON_DEATH;
     }
 
     @Override

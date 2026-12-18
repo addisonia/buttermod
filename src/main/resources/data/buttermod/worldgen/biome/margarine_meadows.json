@@ -2,7 +2,7 @@
   "has_precipitation": false,
   "temperature": 0.85,
   "downfall": 0.75,
-  "creature_spawn_probability": 0.4,
+  "creature_spawn_probability": 0.15,
   "effects": {
     "sky_color": 15003829,
     "fog_color": 15922632,
@@ -36,25 +36,25 @@
     "creature": [
       {
         "type": "buttermod:cream_cow",
-        "weight": 12,
-        "minCount": 3,
-        "maxCount": 5
+        "weight": 7,
+        "minCount": 1,
+        "maxCount": 3
       },
       {
         "type": "buttermod:butterbee",
-        "weight": 14,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
       },
       {
         "type": "buttermod:butter_slug",
-        "weight": 5,
+        "weight": 3,
         "minCount": 1,
         "maxCount": 2
       },
       {
         "type": "buttermod:butter_hog",
-        "weight": 7,
+        "weight": 4,
         "minCount": 1,
         "maxCount": 2
       }
@@ -94,7 +94,8 @@
       "buttermod:patch_buttercup"
     ],
     [
-      "buttermod:cold_cream_surface"
+      "buttermod:cold_cream_surface",
+      "buttermod:boiling_butter_cave"
     ]
   ]
 }

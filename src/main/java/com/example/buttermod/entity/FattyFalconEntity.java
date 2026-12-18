@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -84,17 +85,17 @@ public class FattyFalconEntity extends PathfinderMob {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PHANTOM_AMBIENT;
+        return ModSounds.FATTY_FALCON_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.PARROT_HURT;
+        return ModSounds.FATTY_FALCON_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PARROT_DEATH;
+        return ModSounds.FATTY_FALCON_DEATH;
     }
 
     @Override
@@ -195,7 +196,7 @@ public class FattyFalconEntity extends PathfinderMob {
 
                 if (dist <= 1.8) {
                     this.prey.hurt(this.falcon.damageSources().mobAttack(this.falcon), 8.0F);
-                    this.falcon.playSound(SoundEvents.PHANTOM_BITE, 1.0F, 1.25F);
+                    this.falcon.playSound(ModSounds.FATTY_FALCON_AMBIENT, 1.0F, 1.25F);
                     // Pull back up strongly after striking
                     this.falcon.setDeltaMovement(this.falcon.getDeltaMovement().x, 0.45,
                             this.falcon.getDeltaMovement().z);
@@ -244,7 +245,7 @@ public class FattyFalconEntity extends PathfinderMob {
                             .orElse(null);
                     this.diveTimer = 0;
                     if (this.prey != null) {
-                        this.falcon.playSound(SoundEvents.PHANTOM_AMBIENT, 1.1F, 1.55F);
+                        this.falcon.playSound(ModSounds.FATTY_FALCON_AMBIENT, 1.1F, 1.55F);
                     }
                 } else {
                     this.huntCooldown = 140;

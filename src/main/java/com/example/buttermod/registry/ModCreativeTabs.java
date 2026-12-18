@@ -141,6 +141,9 @@ public final class ModCreativeTabs {
 
                         output.accept(ModBlocks.CREAMY_CACTUS);
                         output.accept(ModBlocks.CRISPY_SHRUB);
+
+                        output.accept(ModBlocks.SOGGY_BUTTER);
+                        output.accept(ModItems.BOILING_BUTTER_BUCKET);
                     })
                     .build());
 

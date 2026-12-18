@@ -52,7 +52,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "buttermod:soggy_butter_sheet"
+    ],
     [],
     [
       "buttermod:ore_condensed_butter",
@@ -64,7 +66,8 @@
     [],
     [],
     [
-      "buttermod:cold_cream_surface"
+      "buttermod:cold_cream_surface",
+      "buttermod:boiling_butter_cave"
     ]
   ]
 }

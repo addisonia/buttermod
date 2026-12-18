@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -99,7 +100,7 @@ public class ButterBearEntity extends Animal {
         }
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit) {
-            this.playSound(SoundEvents.POLAR_BEAR_WARNING, 1.2F, 0.72F);
+            this.playSound(ModSounds.BUTTER_BEAR_WARNING, 1.2F, 0.72F);
         }
         return hit;
     }
@@ -119,22 +120,22 @@ public class ButterBearEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.getTarget() != null ? SoundEvents.POLAR_BEAR_WARNING : SoundEvents.POLAR_BEAR_AMBIENT;
+        return ModSounds.BUTTER_BEAR_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.POLAR_BEAR_HURT;
+        return ModSounds.BUTTER_BEAR_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.POLAR_BEAR_DEATH;
+        return ModSounds.BUTTER_BEAR_DEATH;
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.POLAR_BEAR_STEP, 0.25F, 0.8F);
+        this.playSound(ModSounds.BUTTER_BEAR_STEP, 0.25F, 0.8F);
     }
 
     @Override

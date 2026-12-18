@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -351,7 +352,7 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
             Vec3 vel = this.getDeltaMovement();
             this.setDeltaMovement(vel.x, jumpY, vel.z);
             this.hasImpulse = true;
-            this.playSound(SoundEvents.GOAT_LONG_JUMP, 1.2F, this.isGiantVelvet() ? 0.58F : 1.0F);
+            this.playSound(ModSounds.SLIMY_STAG_JUMP, 1.2F, this.isGiantVelvet() ? 0.58F : 1.0F);
             this.pendingJumpScale = 0.0F;
         }
     }
@@ -483,17 +484,17 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.GOAT_AMBIENT;
+        return ModSounds.SLIMY_STAG_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.GOAT_HURT;
+        return ModSounds.SLIMY_STAG_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.GOAT_DEATH;
+        return ModSounds.SLIMY_STAG_DEATH;
     }
 
     @Override

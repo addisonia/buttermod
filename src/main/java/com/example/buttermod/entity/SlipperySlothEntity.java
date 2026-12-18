@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -133,17 +134,17 @@ public class SlipperySlothEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PANDA_AMBIENT;
+        return ModSounds.SLIPPERY_SLOTH_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.PANDA_HURT;
+        return ModSounds.SLIPPERY_SLOTH_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PANDA_DEATH;
+        return ModSounds.SLIPPERY_SLOTH_DEATH;
     }
 
     @Override

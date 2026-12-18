@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -140,17 +141,17 @@ public class StinkySpoonbillEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.CHICKEN_AMBIENT;
+        return ModSounds.STINKY_SPOONBILL_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.CHICKEN_HURT;
+        return ModSounds.STINKY_SPOONBILL_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.CHICKEN_DEATH;
+        return ModSounds.STINKY_SPOONBILL_DEATH;
     }
 
     @Override
@@ -250,7 +251,7 @@ public class StinkySpoonbillEntity extends Animal {
             this.bird.getNavigation().stop();
             this.bird.setFlying(true);
             this.bird.setDeltaMovement(0.0, 0.35, 0.0);
-            this.bird.playSound(SoundEvents.PARROT_FLY, 0.9F, 0.72F);
+            this.bird.playSound(ModSounds.STINKY_SPOONBILL_FLY, 0.9F, 0.72F);
         }
 
         @Override

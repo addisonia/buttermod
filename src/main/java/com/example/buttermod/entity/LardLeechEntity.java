@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.BlockPos;
@@ -155,17 +156,17 @@ public class LardLeechEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SLIME_SQUISH_SMALL;
+        return ModSounds.LARD_LEECH_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SLIME_HURT_SMALL;
+        return ModSounds.LARD_LEECH_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SLIME_DEATH_SMALL;
+        return ModSounds.LARD_LEECH_DEATH;
     }
 
     public static boolean canLeechSpawn(EntityType<LardLeechEntity> type, ServerLevelAccessor level,

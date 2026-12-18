@@ -2,7 +2,7 @@
   "has_precipitation": false,
   "temperature": 1.6,
   "downfall": 0.0,
-  "creature_spawn_probability": 0.34,
+  "creature_spawn_probability": 0.36,
   "effects": {
     "sky_color": 16510655,
     "fog_color": 16773056,
@@ -75,7 +75,8 @@
       "buttermod:patch_crispy_shrub"
     ],
     [
-      "buttermod:cold_cream_surface"
+      "buttermod:cold_cream_surface",
+      "buttermod:boiling_butter_cave"
     ]
   ]
 }

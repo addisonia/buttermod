@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -133,17 +134,17 @@ public class GreaseGuardianEntity extends PathfinderMob {
     // Unique deep raptor shriek (no Ender Dragon sounds)
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.FOX_SCREECH;
+        return ModSounds.GREASE_GUARDIAN_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.PHANTOM_HURT;
+        return ModSounds.GREASE_GUARDIAN_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.PHANTOM_DEATH;
+        return ModSounds.GREASE_GUARDIAN_DEATH;
     }
 
     @Override
@@ -262,7 +263,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
 
                 if (this.guardian.getY() >= this.dropTargetY - 2.0 || this.carryTicks >= 100) {
                     this.guardian.ejectPassengers();
-                    this.guardian.playSound(SoundEvents.PHANTOM_FLAP, 1.8F, 0.52F);
+                    this.guardian.playSound(ModSounds.GREASE_GUARDIAN_AMBIENT, 1.8F, 0.52F);
                     this.target = null;
                     this.carryTicks = 0;
                     this.grabCooldown = 180 + this.guardian.getRandom().nextInt(120);
@@ -308,7 +309,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
                                 Math.max(groundY, (int) this.guardian.getY()) + 34.0,
                                 this.guardian.level().getMaxBuildHeight() - 14.0);
                         this.carryTicks = 0;
-                        this.guardian.playSound(SoundEvents.PHANTOM_BITE, 1.6F, 0.58F);
+                        this.guardian.playSound(ModSounds.GREASE_GUARDIAN_SWOOP, 1.6F, 0.58F);
                         this.guardian.setSwooping(false);
                     } else {
                         this.target = null;
@@ -366,7 +367,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
                 if (this.target != null) {
                     this.swoopTicks = 0;
                     // Distinct piercing raptor dive shriek (replaces Ender Dragon growl)
-                    this.guardian.playSound(SoundEvents.FOX_SCREECH, 1.8F, 0.42F);
+                    this.guardian.playSound(ModSounds.GREASE_GUARDIAN_SWOOP, 1.8F, 0.42F);
                 } else {
                     this.grabCooldown = 55;
                 }

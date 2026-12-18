@@ -352,6 +352,10 @@ public final class ModItems {
         public static final Item GOOPY_GECKO_SPAWN_EGG = register("goopy_gecko_spawn_egg",
                         new SpawnEggItem(ModEntities.GOOPY_GECKO, 0xD9E838, 0xF5B82E, new Item.Properties()));
 
+        public static final Item BOILING_BUTTER_BUCKET = register("boiling_butter_bucket",
+                        new BucketItem(ModFluids.BOILING_BUTTER,
+                                        new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);
         }

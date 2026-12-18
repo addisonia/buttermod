@@ -1,5 +1,6 @@
 package com.example.buttermod;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.block.ButterPortalHelper;
 import com.example.buttermod.registry.ModArmorMaterials;
 import com.example.buttermod.registry.ModBlockEntities;
@@ -40,6 +41,7 @@ public class ButterMod implements ModInitializer {
         ModBlockEntities.register();
         ModEffects.register();
         ModArmorMaterials.register();
+        ModSounds.register();
         ModEntities.register();
         ModItems.register();
         ModCauldronInteractions.register();

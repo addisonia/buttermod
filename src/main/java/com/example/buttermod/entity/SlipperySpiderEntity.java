@@ -1,5 +1,8 @@
 package com.example.buttermod.entity;
 
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.util.ButterArmorHelper;
@@ -61,5 +64,20 @@ public class SlipperySpiderEntity extends Spider {
                 || below.is(ModBlocks.SOFT_BUTTER)
                 || below.is(ModBlocks.CRACKED_BUTTER);
         return caveFloor && level.isEmptyBlock(pos) && level.getFluidState(pos).isEmpty();
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.SLIPPERY_SPIDER_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return ModSounds.SLIPPERY_SPIDER_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.SLIPPERY_SPIDER_DEATH;
     }
 }

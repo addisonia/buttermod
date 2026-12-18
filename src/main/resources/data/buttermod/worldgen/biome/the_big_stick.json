@@ -72,7 +72,8 @@
     [],
     [],
     [
-      "buttermod:cold_cream_surface"
+      "buttermod:cold_cream_surface",
+      "buttermod:boiling_butter_cave"
     ]
   ],
   "creature_spawn_probability": 0.28

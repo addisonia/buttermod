@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -96,7 +97,7 @@ public class ButterBouncerEntity extends Animal {
         this.leapTick = 0;
         this.setNoGravity(true);
         this.setLeaping(true);
-        this.playSound(SoundEvents.FROG_LONG_JUMP, 1.15F, 1.05F + this.random.nextFloat() * 0.2F);
+        this.playSound(ModSounds.BUTTER_BOUNCER_JUMP, 1.15F, 1.05F + this.random.nextFloat() * 0.2F);
 
         double dx = this.leapEnd.x - this.leapStart.x;
         double dz = this.leapEnd.z - this.leapStart.z;
@@ -173,17 +174,17 @@ public class ButterBouncerEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.FROG_AMBIENT;
+        return ModSounds.BUTTER_BOUNCER_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.FROG_HURT;
+        return ModSounds.BUTTER_BOUNCER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.FROG_DEATH;
+        return ModSounds.BUTTER_BOUNCER_DEATH;
     }
 
     @Override

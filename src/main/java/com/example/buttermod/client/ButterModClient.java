@@ -158,6 +158,14 @@ public class ButterModClient implements ClientModInitializer {
                                 ModFluids.FLOWING_EXPIRED_BUTTER,
                                 SimpleFluidRenderHandler.coloredWater(0x8FA33B));
 
+                FluidRenderHandlerRegistry.INSTANCE.register(
+                                ModFluids.BOILING_BUTTER,
+                                ModFluids.FLOWING_BOILING_BUTTER,
+                                new SimpleFluidRenderHandler(
+                                                ResourceLocation.withDefaultNamespace("block/lava_still"),
+                                                ResourceLocation.withDefaultNamespace("block/lava_flow"),
+                                                0xFFD23A));
+
                 BlockRenderLayerMap.INSTANCE.putFluids(
                                 RenderType.translucent(),
                                 ModFluids.EXPIRED_BUTTER,

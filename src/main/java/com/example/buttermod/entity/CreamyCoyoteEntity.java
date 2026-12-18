@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
@@ -115,7 +116,7 @@ public class CreamyCoyoteEntity extends Animal {
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit && target instanceof Player player) {
             // Bite once in retaliation, then immediately run away!
-            this.playSound(SoundEvents.FOX_BITE, 0.9F, 0.85F);
+            this.playSound(ModSounds.CREAMY_COYOTE_BITE, 0.9F, 0.85F);
             this.setTarget(null);
             this.setLastHurtByMob(null);
             this.fleeFromPlayer = player.getUUID();
@@ -140,17 +141,17 @@ public class CreamyCoyoteEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return this.random.nextInt(4) == 0 ? SoundEvents.FOX_SCREECH : SoundEvents.FOX_AMBIENT;
+        return this.random.nextInt(4) == 0 ? ModSounds.CREAMY_COYOTE_HOWL : ModSounds.CREAMY_COYOTE_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.FOX_HURT;
+        return ModSounds.CREAMY_COYOTE_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.FOX_DEATH;
+        return ModSounds.CREAMY_COYOTE_DEATH;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.example.buttermod.worldgen;
 
+import net.minecraft.world.level.levelgen.Heightmap;
+import com.example.buttermod.entity.SlipperyScorpionEntity;
 import com.example.buttermod.entity.SaltySnakeEntity;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
@@ -81,6 +83,28 @@ public class SaltySpineFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        
+        if (context.level().getDifficulty() != Difficulty.PEACEFUL && context.random().nextFloat() < 0.45F) {
+            int mx = context.origin().getX() + (context.random().nextBoolean() ? 3 : -3);
+            int mz = context.origin().getZ() + (context.random().nextBoolean() ? 3 : -3);
+            int my = context.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, mx, mz);
+            net.minecraft.core.BlockPos mpos = new net.minecraft.core.BlockPos(mx, my, mz);
+            if (my > 62 && context.level().isEmptyBlock(mpos) && context.level().getFluidState(mpos.below()).isEmpty()) {
+                if (context.random().nextBoolean()) {
+                    SlipperyScorpionEntity scorp = ModEntities.SLIPPERY_SCORPION.create(context.level().getLevel());
+                    if (scorp != null) {
+                        scorp.moveTo(mx + 0.5, my, mz + 0.5, context.random().nextFloat() * 360.0F, 0.0F);
+                        context.level().addFreshEntity(scorp);
+                    }
+                } else {
+                    SaltySnakeEntity snake = ModEntities.SALTY_SNAKE.create(context.level().getLevel());
+                    if (snake != null) {
+                        snake.moveTo(mx + 0.5, my, mz + 0.5, context.random().nextFloat() * 360.0F, 0.0F);
+                        context.level().addFreshEntity(snake);
+                    }
+                }
+            }
+        }
         return true;
     }
 

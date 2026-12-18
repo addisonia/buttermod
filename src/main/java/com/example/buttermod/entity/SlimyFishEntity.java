@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -108,22 +109,22 @@ public class SlimyFishEntity extends AbstractSchoolingFish {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.SALMON_AMBIENT;
+        return ModSounds.SLIMY_FISH_AMBIENT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.SALMON_DEATH;
+        return ModSounds.SLIMY_FISH_DEATH;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.SALMON_HURT;
+        return ModSounds.SLIMY_FISH_HURT;
     }
 
     @Override
     protected SoundEvent getFlopSound() {
-        return SoundEvents.SALMON_FLOP;
+        return ModSounds.SLIMY_FISH_FLOP;
     }
 
     public static boolean canSlimyFishSpawn(EntityType<SlimyFishEntity> type, ServerLevelAccessor level,

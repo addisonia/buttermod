@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.util.ButterArmorHelper;
 import net.minecraft.core.BlockPos;
@@ -352,17 +353,17 @@ public class MrButtermanEntity extends Monster {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.BLAZE_AMBIENT;
+        return ModSounds.MR_BUTTERMAN_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.HONEY_BLOCK_BREAK;
+        return ModSounds.MR_BUTTERMAN_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WITHER_DEATH;
+        return ModSounds.MR_BUTTERMAN_DEATH;
     }
 
     @Override
@@ -489,12 +490,12 @@ public class MrButtermanEntity extends Monster {
                     for (float angle : new float[] { -22.0F, -11.0F, 0.0F, 11.0F, 22.0F }) {
                         this.boss.fireButterMissile(target, angle, 1.05);
                     }
-                    this.boss.playSound(SoundEvents.BLAZE_SHOOT, 1.5F, 0.72F);
+                    this.boss.playSound(ModSounds.MR_BUTTERMAN_SHOOT, 1.5F, 0.72F);
                     this.shotsUntilBarrage = 4;
                     this.fireCooldown = 48;
                 } else {
                     this.boss.fireButterMissile(target, 0.0F, 1.15);
-                    this.boss.playSound(SoundEvents.BLAZE_SHOOT, 1.1F, 1.05F);
+                    this.boss.playSound(ModSounds.MR_BUTTERMAN_SHOOT, 1.1F, 1.05F);
                     this.shotsUntilBarrage--;
                     this.fireCooldown = 26;
                 }

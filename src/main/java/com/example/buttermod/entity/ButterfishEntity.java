@@ -1,5 +1,6 @@
 package com.example.buttermod.entity;
 
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -117,22 +118,22 @@ public class ButterfishEntity extends AbstractSchoolingFish {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.COD_AMBIENT;
+        return ModSounds.BUTTERFISH_AMBIENT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.COD_DEATH;
+        return ModSounds.BUTTERFISH_DEATH;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.COD_HURT;
+        return ModSounds.BUTTERFISH_HURT;
     }
 
     @Override
     protected SoundEvent getFlopSound() {
-        return SoundEvents.COD_FLOP;
+        return ModSounds.BUTTERFISH_FLOP;
     }
 
     public static boolean canButterfishSpawn(EntityType<ButterfishEntity> type, ServerLevelAccessor level,
