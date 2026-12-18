@@ -1,0 +1,348 @@
+{
+  "parent": "buttermod:big_dairy",
+  "display": {
+    "icon": {
+      "id": "buttermod:butter_boots"
+    },
+    "title": {
+      "translate": "advancement.buttermod.goopy_globetrotter.title"
+    },
+    "description": {
+      "translate": "advancement.buttermod.goopy_globetrotter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 500
+  },
+  "criteria": {
+    "buttermod:dark_butter_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:dark_butter_sea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:deep_butter_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:deep_butter_sea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:butter_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:butter_sea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:shallow_butter_sea": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:shallow_butter_sea"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:cold_cream": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:cold_cream"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:butter_bay": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:butter_bay"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:slop_swamp": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:slop_swamp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:floaters": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:floaters"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:butter_flats": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:butter_flats"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:the_big_stick": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:the_big_stick"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:hot_creams": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:hot_creams"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:salty_spines": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:salty_spines"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:margarine_meadows": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:margarine_meadows"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:forested_fields": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:forested_fields"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:creamy_cliffs": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:creamy_cliffs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:butter_mountain": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:butter_mountain"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "buttermod:butter_caves": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "buttermod:butter_caves"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "buttermod:dark_butter_sea"
+    ],
+    [
+      "buttermod:deep_butter_sea"
+    ],
+    [
+      "buttermod:butter_sea"
+    ],
+    [
+      "buttermod:shallow_butter_sea"
+    ],
+    [
+      "buttermod:cold_cream"
+    ],
+    [
+      "buttermod:butter_bay"
+    ],
+    [
+      "buttermod:slop_swamp"
+    ],
+    [
+      "buttermod:floaters"
+    ],
+    [
+      "buttermod:butter_flats"
+    ],
+    [
+      "buttermod:the_big_stick"
+    ],
+    [
+      "buttermod:hot_creams"
+    ],
+    [
+      "buttermod:salty_spines"
+    ],
+    [
+      "buttermod:margarine_meadows"
+    ],
+    [
+      "buttermod:forested_fields"
+    ],
+    [
+      "buttermod:creamy_cliffs"
+    ],
+    [
+      "buttermod:butter_mountain"
+    ],
+    [
+      "buttermod:butter_caves"
+    ]
+  ]
+}

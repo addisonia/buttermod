@@ -1,6 +1,7 @@
 package com.example.buttermod.client;
 
 import com.example.buttermod.client.model.ButterBearModel;
+import com.example.buttermod.client.model.ButterBeaverModel;
 import com.example.buttermod.client.model.ButterBouncerModel;
 import com.example.buttermod.client.model.ButterBoyModel;
 import com.example.buttermod.client.model.ButterBugModel;
@@ -14,6 +15,7 @@ import com.example.buttermod.client.model.CreamCrowModel;
 import com.example.buttermod.client.model.CreamyCoyoteModel;
 import com.example.buttermod.client.model.CrustyKingModel;
 import com.example.buttermod.client.model.FattyFalconModel;
+import com.example.buttermod.client.model.GoopyGeckoModel;
 import com.example.buttermod.client.model.GreaseGuardianModel;
 import com.example.buttermod.client.model.GreasyWormModel;
 import com.example.buttermod.client.model.MegaSlimerModel;
@@ -37,6 +39,7 @@ import com.example.buttermod.client.model.SaltySnakeModel;
 import com.example.buttermod.client.model.SlimyStagModel;
 import com.example.buttermod.client.model.SlipperyScorpionModel;
 import com.example.buttermod.client.model.SlipperySlothModel;
+import com.example.buttermod.client.model.StinkySpoonbillModel;
 import com.example.buttermod.registry.ModItems;
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -137,6 +140,38 @@ public class ButterModClient implements ClientModInitializer {
                 EntityRendererRegistry.register(ModEntities.SLIPPERY_SPIDER, SlipperySpiderRenderer::new);
                 EntityRendererRegistry.register(ModEntities.SLIPPERY_SCORPION, SlipperyScorpionRenderer::new);
                 EntityRendererRegistry.register(ModEntities.SLIMY_FISH, SlimyFishRenderer::new);
+
+                EntityModelLayerRegistry.registerModelLayer(StinkySpoonbillModel.LAYER_LOCATION,
+                                StinkySpoonbillModel::createBodyLayer);
+                EntityModelLayerRegistry.registerModelLayer(ButterBeaverModel.LAYER_LOCATION,
+                                ButterBeaverModel::createBodyLayer);
+
+                EntityRendererRegistry.register(ModEntities.STINKY_SPOONBILL, StinkySpoonbillRenderer::new);
+                EntityRendererRegistry.register(ModEntities.BUTTER_BEAVER, ButterBeaverRenderer::new);
+
+                EntityModelLayerRegistry.registerModelLayer(GoopyGeckoModel.LAYER_LOCATION,
+                                GoopyGeckoModel::createBodyLayer);
+                EntityRendererRegistry.register(ModEntities.GOOPY_GECKO, GoopyGeckoRenderer::new);
+
+                FluidRenderHandlerRegistry.INSTANCE.register(
+                                ModFluids.EXPIRED_BUTTER,
+                                ModFluids.FLOWING_EXPIRED_BUTTER,
+                                SimpleFluidRenderHandler.coloredWater(0x8FA33B));
+
+                BlockRenderLayerMap.INSTANCE.putFluids(
+                                RenderType.translucent(),
+                                ModFluids.EXPIRED_BUTTER,
+                                ModFluids.FLOWING_EXPIRED_BUTTER);
+
+                BlockRenderLayerMap.INSTANCE.putBlocks(
+                                RenderType.cutout(),
+                                ModBlocks.SLIMY_SHRUB,
+                                ModBlocks.MARGARINE_MANGROVE_SAPLING);
+
+                BlockRenderLayerMap.INSTANCE.putBlocks(
+                                RenderType.cutoutMipped(),
+                                ModBlocks.MARGARINE_MANGROVE_LEAVES,
+                                ModBlocks.MARGARINE_MANGROVE_ROOTS);
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
                                 ModFluids.HEAVY_CREAM,

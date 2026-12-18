@@ -64,21 +64,22 @@ public class CreamyCoyoteModel extends HierarchicalModel<CreamyCoyoteEntity> {
                         .addBox(-1.5F, -1.5F, 0.0F, 3.0F, 3.0F, 9.0F),
                 PartPose.offsetAndRotation(0.0F, -1.0F, 6.5F, -0.45F, 0.0F, 0.0F));
 
+        // Recessed slightly inward from torso walls (x = +/-1.85, y = 16 -> 24) to eliminate Z-fighting
         root.addOrReplaceChild("front_left",
-                CubeListBuilder.create().texOffs(0, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 10.0F, 2.0F),
-                PartPose.offset(2.0F, 14.0F, -4.5F));
+                CubeListBuilder.create().texOffs(0, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F),
+                PartPose.offset(1.85F, 16.0F, -4.5F));
 
         root.addOrReplaceChild("front_right",
-                CubeListBuilder.create().texOffs(10, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 10.0F, 2.0F),
-                PartPose.offset(-2.0F, 14.0F, -4.5F));
+                CubeListBuilder.create().texOffs(10, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F),
+                PartPose.offset(-1.85F, 16.0F, -4.5F));
 
         root.addOrReplaceChild("back_left",
-                CubeListBuilder.create().texOffs(20, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 10.0F, 2.0F),
-                PartPose.offset(2.0F, 14.0F, 5.0F));
+                CubeListBuilder.create().texOffs(20, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F),
+                PartPose.offset(1.85F, 16.0F, 4.8F));
 
         root.addOrReplaceChild("back_right",
-                CubeListBuilder.create().texOffs(30, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 10.0F, 2.0F),
-                PartPose.offset(-2.0F, 14.0F, 5.0F));
+                CubeListBuilder.create().texOffs(30, 34).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F),
+                PartPose.offset(-1.85F, 16.0F, 4.8F));
 
         return LayerDefinition.create(mesh, 64, 64);
     }
@@ -94,7 +95,7 @@ public class CreamyCoyoteModel extends HierarchicalModel<CreamyCoyoteEntity> {
         this.head.yRot = Mth.clamp(netHeadYaw, -40.0F, 40.0F) * ((float) Math.PI / 180.0F);
         this.head.xRot = Mth.clamp(headPitch, -25.0F, 25.0F) * ((float) Math.PI / 180.0F);
 
-        float walk = Mth.cos(limbSwing * 0.75F) * 1.2F * limbSwingAmount;
+        float walk = Mth.cos(limbSwing * 0.75F) * 1.15F * limbSwingAmount;
         this.frontLeft.xRot = walk;
         this.backRight.xRot = walk;
         this.frontRight.xRot = -walk;

@@ -5,7 +5,8 @@
   "mixins": [
     "LivingEntityButteredMixin",
     "BoatMeltedButterMixin",
-    "LivingEntityEatMixin"
+    "LivingEntityEatMixin",
+    "MobCategoryMixin"
   ],
   "client": [
     "HeartDiseaseHudMixin"

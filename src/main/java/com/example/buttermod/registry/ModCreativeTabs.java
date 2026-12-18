@@ -124,6 +124,20 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SLIPPERY_SPIDER_SPAWN_EGG);
                         output.accept(ModItems.SLIPPERY_SCORPION_SPAWN_EGG);
                         output.accept(ModItems.SLIMY_FISH_SPAWN_EGG);
+
+                        output.accept(ModBlocks.MOLDY_BUTTER);
+                        output.accept(ModBlocks.SLIMY_SHRUB);
+                        output.accept(ModBlocks.MARGARINE_MANGROVE_LOG);
+                        output.accept(ModBlocks.MARGARINE_MANGROVE_PLANKS);
+                        output.accept(ModBlocks.MARGARINE_MANGROVE_ROOTS);
+                        output.accept(ModBlocks.MARGARINE_MANGROVE_LEAVES);
+                        output.accept(ModBlocks.MARGARINE_MANGROVE_SAPLING);
+                        output.accept(ModItems.EXPIRED_BUTTER_BUCKET);
+                        output.accept(ModItems.GIANT_VELVET_STAG_SPAWN_EGG);
+                        output.accept(ModItems.STINKY_SPOONBILL_SPAWN_EGG);
+                        output.accept(ModItems.BUTTER_BEAVER_SPAWN_EGG);
+
+                        output.accept(ModItems.GOOPY_GECKO_SPAWN_EGG);
                     })
                     .build());
 

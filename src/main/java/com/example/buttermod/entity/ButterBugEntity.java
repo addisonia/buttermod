@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -30,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import com.example.buttermod.util.ButterArmorHelper;
 
 public class ButterBugEntity extends Monster {
     public ButterBugEntity(EntityType<? extends Monster> entityType, Level level) {
@@ -101,18 +99,16 @@ public class ButterBugEntity extends Monster {
 
     public static boolean canButterBugSpawn(EntityType<ButterBugEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL || pos.getY() >= 60) {
+        if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) {
             return false;
         }
         BlockState below = level.getBlockState(pos.below());
-        boolean butterFloor = below.is(ModBlocks.BUTTERSTONE)
-                || below.is(ModBlocks.HARDENED_BUTTER)
-                || below.is(ModBlocks.SOFT_BUTTER)
-                || below.is(ModBlocks.CRACKED_BUTTER)
-                || below.is(ModBlocks.BUTTERCRUNCH)
-                || below.is(ModBlocks.BUTTER_BLOCK);
-        return butterFloor
-                && level.getBlockState(pos).isAir()
+        if (below.is(ModBlocks.MOLDY_BUTTER) || below.is(ModBlocks.MARGARINE_TURF)) {
+            return level.isEmptyBlock(pos) && level.getFluidState(pos).isEmpty();
+        }
+        return pos.getY() < 58
+                && below.isSolidRender(level, pos.below())
+                && level.isEmptyBlock(pos)
                 && level.getFluidState(pos).isEmpty();
     }
 }

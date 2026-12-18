@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "buttermod:block/margarine_mangrove_log_top",
+    "side": "buttermod:block/margarine_mangrove_log"
+  }
+}

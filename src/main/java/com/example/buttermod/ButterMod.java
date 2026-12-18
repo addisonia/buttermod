@@ -13,6 +13,7 @@ import com.example.buttermod.registry.ModFluids;
 import com.example.buttermod.registry.ModItems;
 import com.example.buttermod.registry.ModStructures;
 import com.example.buttermod.util.ButterHealthEvents;
+import com.example.buttermod.registry.ButterCommands;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
@@ -48,6 +49,7 @@ public class ButterMod implements ModInitializer {
         ModAdvancements.registerEvents();
         ButterInteractions.register();
         ButterHealthEvents.register();
+        ButterCommands.register();
 
         LOGGER.info("Loaded Butter Mod!");
     }

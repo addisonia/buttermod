@@ -17,7 +17,14 @@
     }
   },
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -29,12 +36,6 @@
       {
         "type": "buttermod:butter_hog",
         "weight": 6,
-        "minCount": 1,
-        "maxCount": 2
-      },
-      {
-        "type": "buttermod:fatty_falcon",
-        "weight": 5,
         "minCount": 1,
         "maxCount": 2
       }
@@ -66,6 +67,13 @@
       "buttermod:ore_ultra_condensed_butter",
       "buttermod:ore_carbonized_butter",
       "buttermod:ore_butter"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:cold_cream_surface"
     ]
-  ]
+  ],
+  "creature_spawn_probability": 0.28
 }

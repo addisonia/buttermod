@@ -23,7 +23,7 @@ public class GiantVerticalButterStickFeature extends Feature<NoneFeatureConfigur
         int chunkX = context.origin().getX() >> 4;
         int chunkZ = context.origin().getZ() >> 4;
 
-        // Deterministic grid cell (1 monument per 6x6 chunk cell -> strictly ONE giant stick per biome)
+        // 1 monumental straight-vertical butter stick per 6x6 chunk region
         if (Math.floorMod(chunkX, 6) != 2 || Math.floorMod(chunkZ, 6) != 2) {
             return false;
         }
@@ -31,17 +31,16 @@ public class GiantVerticalButterStickFeature extends Feature<NoneFeatureConfigur
         int cx = (chunkX << 4) + 8;
         int cz = (chunkZ << 4) + 8;
         BlockPos ground = findGround(level, new BlockPos(cx, context.origin().getY() + 6, cz));
-        if (ground == null || ground.getY() < 64 || ground.getY() > level.getMaxBuildHeight() - 75) {
+        if (ground == null || ground.getY() < 64 || ground.getY() > level.getMaxBuildHeight() - 82) {
             return false;
         }
 
-        // Giant straight-vertical stick: 11x11 square cross-section (dx, dz in -5..5), 54 blocks tall!
-        int halfW = 5;
-        int height = 54 + random.nextInt(14);
+        // Thick 15x15 pure-butter monolith (dx, dz in -7..7 -> stays safely inside single chunk)
+        int halfW = 7;
+        int height = 60 + random.nextInt(14);
         BlockState butter = ModBlocks.BUTTER_BLOCK.defaultBlockState();
         BlockState hardButter = ModBlocks.HARDENED_BUTTER.defaultBlockState();
         BlockState softButter = ModBlocks.SOFT_BUTTER.defaultBlockState();
-        BlockState wrapper = ModBlocks.WHIPPED_CREAM_BLOCK.defaultBlockState();
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
@@ -50,29 +49,24 @@ public class GiantVerticalButterStickFeature extends Feature<NoneFeatureConfigur
             if (wy <= level.getMinBuildHeight() + 2 || wy >= level.getMaxBuildHeight() - 1) {
                 continue;
             }
-            // Crisp white paper-wrapper band around the lower-middle section of the stick
-            boolean wrapperBand = (y >= 10 && y <= 24);
-            boolean wrapperStripe = (y == 12 || y == 22);
 
             for (int dx = -halfW; dx <= halfW; dx++) {
                 for (int dz = -halfW; dz <= halfW; dz++) {
                     boolean outerShell = Math.abs(dx) == halfW || Math.abs(dz) == halfW;
                     boolean corner = Math.abs(dx) == halfW && Math.abs(dz) == halfW;
-                    // Subtle beveled stick edges on the top & corners
-                    if (y == height && outerShell) {
+                    // Subtle beveled crown at top edge and shaved corner seams
+                    if ((y == height && outerShell) || (corner && y >= height - 1)) {
                         continue;
                     }
                     pos.set(cx + dx, wy, cz + dz);
 
                     BlockState state;
-                    if (wrapperBand && outerShell) {
-                        state = wrapperStripe ? hardButter : wrapper;
-                    } else if (y == height || (y == height - 1 && !outerShell)) {
+                    if (y == height || (y == height - 1 && !outerShell)) {
                         state = softButter;
-                    } else if (corner || y < 0) {
+                    } else if (corner || y <= 1) {
                         state = hardButter;
                     } else {
-                        state = random.nextFloat() < 0.85F ? butter : softButter;
+                        state = random.nextFloat() < 0.84F ? butter : softButter;
                     }
                     level.setBlock(pos, state, 2);
                 }

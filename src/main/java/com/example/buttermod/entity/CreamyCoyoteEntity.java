@@ -10,12 +10,15 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
@@ -34,7 +37,13 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 public class CreamyCoyoteEntity extends Animal {
+    @Nullable
+    private UUID fleeFromPlayer;
+    private int fleeTicks = 0;
+
     public CreamyCoyoteEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
     }
@@ -50,26 +59,68 @@ public class CreamyCoyoteEntity extends Animal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new LeapAtTargetGoal(this, 0.4F));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
-        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
-        this.goalSelector.addGoal(4, new TemptGoal(this, 1.15, this::isFood, false));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.9));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10.0F));
-        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        // After biting an aggravating player once, bolt away from them!
+        this.goalSelector.addGoal(1, new AvoidEntityGoal<>(
+                this,
+                Player.class,
+                18.0F,
+                1.35,
+                1.65,
+                entity -> this.fleeTicks > 0 && entity.getUUID().equals(this.fleeFromPlayer)));
+        this.goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.4F));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.25, true));
+        this.goalSelector.addGoal(4, new BreedGoal(this, 1.0));
+        this.goalSelector.addGoal(5, new TemptGoal(this, 1.15, this::isFood, false));
+        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.9));
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10.0F));
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
-        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        // Actively hunts nearby Salty Snakes!
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return CreamyCoyoteEntity.this.fleeTicks <= 0 && super.canUse();
+            }
+        });
+        // Actively hunts nearby Salty Snakes (and ignores players unless aggravated)
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SaltySnakeEntity.class, true));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide && this.fleeTicks > 0) {
+            this.fleeTicks--;
+            if (this.fleeTicks == 0) {
+                this.fleeFromPlayer = null;
+            }
+        }
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effectInstance) {
+        // Immune to Poison and Wither from Salty Snakes & Slippery Scorpions
+        if (effectInstance.is(MobEffects.POISON) || effectInstance.is(MobEffects.WITHER)) {
+            return false;
+        }
+        return super.canBeAffected(effectInstance);
     }
 
     @Override
     public boolean doHurtTarget(Entity target) {
         float dmg = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
         if (target instanceof SaltySnakeEntity) {
-            dmg *= 1.5F;
+            // Guaranteed 2-shot kill on 16 HP Salty Snakes (9.0 x 2 = 18.0)
+            dmg = 9.0F;
         }
-        return target.hurt(this.damageSources().mobAttack(this), dmg);
+        boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
+        if (hit && target instanceof Player player) {
+            // Bite once in retaliation, then immediately run away!
+            this.setTarget(null);
+            this.setLastHurtByMob(null);
+            this.fleeFromPlayer = player.getUUID();
+            this.fleeTicks = 240; // Run away for 12 seconds
+        }
+        return hit;
     }
 
     @Override
@@ -115,6 +166,7 @@ public class CreamyCoyoteEntity extends Animal {
                 || below.is(ModBlocks.HARDENED_BUTTER)
                 || below.is(ModBlocks.SOFT_BUTTER)
                 || below.is(ModBlocks.CRACKED_BUTTER)
+                || below.is(ModBlocks.MOLDY_BUTTER)
                 || below.is(ModTags.Blocks.BUTTER_PLANTABLE);
         return validGround && level.getRawBrightness(pos, 0) > 7;
     }

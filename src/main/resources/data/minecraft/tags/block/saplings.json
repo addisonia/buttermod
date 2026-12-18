@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "buttermod:butter_sapling"
+    "buttermod:butter_sapling",
+    "buttermod:margarine_mangrove_sapling"
   ]
 }

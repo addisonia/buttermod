@@ -4,6 +4,7 @@ import com.example.buttermod.ButterMod;
 import com.example.buttermod.item.ButterBoatItem;
 import com.example.buttermod.item.ButterStickItem;
 import com.example.buttermod.item.ButterknifeItem;
+import com.example.buttermod.item.GiantVelvetStagSpawnEggItem;
 import com.example.buttermod.item.ModToolTiers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -334,6 +335,22 @@ public final class ModItems {
 
         public static final Item SLIMY_FISH_SPAWN_EGG = register("slimy_fish_spawn_egg",
                         new SpawnEggItem(ModEntities.SLIMY_FISH, 0xE8A82E, 0x73D998, new Item.Properties()));
+
+        public static final Item EXPIRED_BUTTER_BUCKET = register("expired_butter_bucket",
+                        new BucketItem(ModFluids.EXPIRED_BUTTER,
+                                        new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+
+        public static final Item GIANT_VELVET_STAG_SPAWN_EGG = register("giant_velvet_stag_spawn_egg",
+                        new GiantVelvetStagSpawnEggItem(0xFFF2C2, 0xA61228, new Item.Properties()));
+
+        public static final Item STINKY_SPOONBILL_SPAWN_EGG = register("stinky_spoonbill_spawn_egg",
+                        new SpawnEggItem(ModEntities.STINKY_SPOONBILL, 0xD4B8C4, 0x7A9E42, new Item.Properties()));
+
+        public static final Item BUTTER_BEAVER_SPAWN_EGG = register("butter_beaver_spawn_egg",
+                        new SpawnEggItem(ModEntities.BUTTER_BEAVER, 0x9E6B2E, 0xF5D25B, new Item.Properties()));
+
+        public static final Item GOOPY_GECKO_SPAWN_EGG = register("goopy_gecko_spawn_egg",
+                        new SpawnEggItem(ModEntities.GOOPY_GECKO, 0xD9E838, 0xF5B82E, new Item.Properties()));
 
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);

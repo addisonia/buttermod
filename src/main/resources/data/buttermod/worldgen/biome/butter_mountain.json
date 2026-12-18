@@ -23,7 +23,20 @@
     }
   },
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "buttermod:grease_guardian",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -31,18 +44,6 @@
         "weight": 16,
         "minCount": 2,
         "maxCount": 5
-      },
-      {
-        "type": "buttermod:fatty_falcon",
-        "weight": 6,
-        "minCount": 1,
-        "maxCount": 2
-      },
-      {
-        "type": "buttermod:grease_guardian",
-        "weight": 5,
-        "minCount": 1,
-        "maxCount": 1
       }
     ],
     "misc": [],
@@ -74,6 +75,11 @@
     [],
     [
       "buttermod:high_elevation_milk"
+    ],
+    [],
+    [
+      "buttermod:cold_cream_surface"
     ]
-  ]
+  ],
+  "creature_spawn_probability": 0.26
 }

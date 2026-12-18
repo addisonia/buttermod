@@ -8,6 +8,8 @@
     "buttermod:hot_cream",
     "buttermod:flowing_hot_cream",
     "buttermod:heavy_cream",
-    "buttermod:flowing_heavy_cream"
+    "buttermod:flowing_heavy_cream",
+    "buttermod:expired_butter",
+    "buttermod:flowing_expired_butter"
   ]
 }

@@ -1,0 +1,120 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.72,
+  "downfall": 0.92,
+  "effects": {
+    "sky_color": 10796166,
+    "fog_color": 11585414,
+    "water_color": 9413435,
+    "water_fog_color": 6715435,
+    "grass_color": 9612358,
+    "foliage_color": 8496702,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:stinky_spoonbill",
+        "weight": 28,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "buttermod:butter_slug",
+        "weight": 16,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:butter_beaver",
+        "weight": 14,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "buttermod:creamy_coyote",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "buttermod:butter_bear",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:frog",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "buttermod:goopy_gecko",
+        "weight": 22,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "buttermod:butter_bug",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 3
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "buttermod:butter_cave",
+      "buttermod:butter_cave_deep"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [
+      "buttermod:expired_butter_pond"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ],
+    [],
+    [],
+    [
+      "buttermod:margarine_mangrove",
+      "buttermod:patch_buttergrass",
+      "buttermod:patch_slimy_shrub"
+    ],
+    [
+      "buttermod:cold_cream_surface"
+    ]
+  ],
+  "creature_spawn_probability": 0.44
+}

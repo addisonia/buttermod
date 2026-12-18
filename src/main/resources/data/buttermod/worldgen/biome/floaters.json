@@ -23,15 +23,16 @@
     }
   },
   "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [
+    "ambient": [
       {
         "type": "buttermod:fatty_falcon",
-        "weight": 10,
+        "weight": 4,
         "minCount": 1,
-        "maxCount": 2
-      },
+        "maxCount": 1
+      }
+    ],
+    "axolotls": [],
+    "creature": [
       {
         "type": "buttermod:butterbee",
         "weight": 10,
@@ -40,7 +41,7 @@
       },
       {
         "type": "buttermod:butter_bouncer",
-        "weight": 18,
+        "weight": 26,
         "minCount": 2,
         "maxCount": 4
       },
@@ -78,6 +79,13 @@
       "buttermod:ore_ultra_condensed_butter",
       "buttermod:ore_carbonized_butter",
       "buttermod:ore_butter"
+    ],
+    [],
+    [],
+    [],
+    [
+      "buttermod:cold_cream_surface"
     ]
-  ]
+  ],
+  "creature_spawn_probability": 0.42
 }

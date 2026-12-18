@@ -107,12 +107,33 @@ public class FattyFalconEntity extends PathfinderMob {
         return 0.75F;
     }
 
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(
+            ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty,
+            MobSpawnType spawnType,
+            @org.jetbrains.annotations.Nullable net.minecraft.world.entity.SpawnGroupData spawnData) {
+        double liftY = Math.min(this.getY() + 18.0 + level.getRandom().nextDouble() * 10.0,
+                level.getMaxBuildHeight() - 16.0);
+        this.setPos(this.getX(), liftY, this.getZ());
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return distanceToClosestPlayer > 144.0 * 144.0;
+    }
+
     public static boolean canFalconSpawn(EntityType<FattyFalconEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        return random.nextInt(4) == 0
-                && pos.getY() >= 64
-                && level.isEmptyBlock(pos)
-                && level.canSeeSky(pos);
+        if (random.nextInt(5) != 0 || pos.getY() < 68 || !level.isEmptyBlock(pos) || !level.canSeeSky(pos)) {
+            return false;
+        }
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            return serverLevel.getEntitiesOfClass(
+                    FattyFalconEntity.class, new AABB(pos).inflate(96.0)).isEmpty();
+        }
+        return true;
     }
 
     /**

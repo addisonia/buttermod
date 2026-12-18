@@ -23,7 +23,20 @@
     }
   },
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "buttermod:grease_guardian",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -33,39 +46,26 @@
         "maxCount": 2
       },
       {
-        "type": "buttermod:fatty_falcon",
-        "weight": 5,
+        "type": "buttermod:creamy_coyote",
+        "weight": 12,
         "minCount": 1,
         "maxCount": 2
       },
       {
-        "type": "buttermod:creamy_coyote",
-        "weight": 9,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "buttermod:grease_guardian",
-        "weight": 4,
-        "minCount": 1,
-        "maxCount": 1
-      }
-    ],
-    "misc": [],
-    "monster": [
-      {
         "type": "buttermod:salty_snake",
-        "weight": 20,
+        "weight": 18,
         "minCount": 1,
         "maxCount": 3
       },
       {
         "type": "buttermod:slippery_scorpion",
-        "weight": 18,
+        "weight": 16,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 3
       }
     ],
+    "misc": [],
+    "monster": [],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []
@@ -95,6 +95,11 @@
     [],
     [
       "buttermod:high_elevation_milk"
+    ],
+    [],
+    [
+      "buttermod:cold_cream_surface"
     ]
-  ]
+  ],
+  "creature_spawn_probability": 0.34
 }

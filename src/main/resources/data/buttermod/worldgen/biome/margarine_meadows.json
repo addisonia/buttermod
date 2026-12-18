@@ -2,7 +2,7 @@
   "has_precipitation": false,
   "temperature": 0.85,
   "downfall": 0.75,
-  "creature_spawn_probability": 0.16,
+  "creature_spawn_probability": 0.4,
   "effects": {
     "sky_color": 15003829,
     "fog_color": 15922632,
@@ -24,7 +24,14 @@
     }
   },
   "spawners": {
-    "ambient": [],
+    "ambient": [
+      {
+        "type": "buttermod:fatty_falcon",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
     "axolotls": [],
     "creature": [
       {
@@ -42,12 +49,6 @@
       {
         "type": "buttermod:butter_slug",
         "weight": 5,
-        "minCount": 1,
-        "maxCount": 2
-      },
-      {
-        "type": "buttermod:fatty_falcon",
-        "weight": 6,
         "minCount": 1,
         "maxCount": 2
       },
@@ -91,6 +92,9 @@
     [
       "buttermod:patch_buttergrass",
       "buttermod:patch_buttercup"
+    ],
+    [
+      "buttermod:cold_cream_surface"
     ]
   ]
 }

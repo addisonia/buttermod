@@ -7,12 +7,14 @@ import com.example.buttermod.worldgen.ButterscotchArchFeature;
 import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
 import com.example.buttermod.worldgen.ColdCreamSurfaceFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
+import com.example.buttermod.worldgen.ExpiredButterPondFeature;
 import com.example.buttermod.worldgen.FloatingButterIslandFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
 import com.example.buttermod.worldgen.GiantVerticalButterStickFeature;
 import com.example.buttermod.worldgen.HighElevationMilkFeature;
 import com.example.buttermod.worldgen.HotSpringFeature;
 import com.example.buttermod.worldgen.IceCreamBlobFeature;
+import com.example.buttermod.worldgen.MargarineMangroveFeature;
 import com.example.buttermod.worldgen.SaltySpineFeature;
 import com.example.buttermod.worldgen.SoftButterIslandFeature;
 
@@ -91,6 +93,16 @@ public final class ModFeatures {
                         BuiltInRegistries.FEATURE,
                         ButterMod.id("soft_butter_island"),
                         new SoftButterIslandFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> EXPIRED_BUTTER_POND = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("expired_butter_pond"),
+                        new ExpiredButterPondFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> MARGARINE_MANGROVE = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("margarine_mangrove"),
+                        new MargarineMangroveFeature(NoneFeatureConfiguration.CODEC));
 
         public static void register() {
         }

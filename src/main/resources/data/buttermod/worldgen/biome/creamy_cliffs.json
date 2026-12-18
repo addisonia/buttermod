@@ -23,16 +23,16 @@
     }
   },
   "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [
+    "ambient": [
       {
         "type": "buttermod:fatty_falcon",
-        "weight": 7,
+        "weight": 4,
         "minCount": 1,
-        "maxCount": 2
+        "maxCount": 1
       }
     ],
+    "axolotls": [],
+    "creature": [],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],
@@ -64,6 +64,11 @@
     [],
     [
       "buttermod:high_elevation_milk"
+    ],
+    [],
+    [
+      "buttermod:cold_cream_surface"
     ]
-  ]
+  ],
+  "creature_spawn_probability": 0.28
 }

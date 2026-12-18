@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "buttermod:butter_log",
-    "buttermod:butter_planks"
+    "buttermod:butter_planks",
+    "buttermod:margarine_mangrove_log",
+    "buttermod:margarine_mangrove_planks",
+    "buttermod:margarine_mangrove_roots"
   ]
 }

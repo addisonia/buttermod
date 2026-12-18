@@ -1,6 +1,8 @@
 package com.example.buttermod.worldgen;
 
+import com.example.buttermod.entity.ButterBouncerEntity;
 import com.example.buttermod.registry.ModBlocks;
+import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFluids;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -28,7 +30,8 @@ public class FloatingButterIslandFeature extends Feature<NoneFeatureConfiguratio
         int cz = ((context.origin().getZ() >> 4) << 4) + 8;
         int groundY = Math.max(68, context.origin().getY());
 
-        // Spawn 1 large primary floating butter chunk + optional smaller companion satellite chunk
+        // Spawn 1 large primary floating butter chunk + optional smaller companion
+        // satellite chunk
         int primaryY = Mth.clamp(groundY + 26 + random.nextInt(44), 96, level.getMaxBuildHeight() - 26);
         int primaryR = 5 + random.nextInt(4); // 5-8 radius
         int primaryDepth = 8 + random.nextInt(10);
@@ -45,7 +48,7 @@ public class FloatingButterIslandFeature extends Feature<NoneFeatureConfiguratio
     }
 
     private void buildFloatingChunk(WorldGenLevel level, RandomSource random,
-                                    int cx, int topY, int cz, int radius, int bottomDepth, boolean addWaterfall) {
+            int cx, int topY, int cz, int radius, int bottomDepth, boolean addWaterfall) {
         double wobblePhase = random.nextDouble() * Math.PI * 2.0;
 
         BlockState turf = ModBlocks.MARGARINE_TURF.defaultBlockState();
@@ -100,28 +103,25 @@ public class FloatingButterIslandFeature extends Feature<NoneFeatureConfiguratio
             }
         }
 
-        // Cascading Melted Butter waterfall pouring straight off the floating edge
-        if (addWaterfall && random.nextFloat() < 0.85F) {
-            Direction fallDir = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-            for (int dx = -1; dx <= 1; dx++) {
-                for (int dz = -1; dz <= 1; dz++) {
-                    if (Math.abs(dx) + Math.abs(dz) <= 1) {
-                        pos.set(cx + dx, topY, cz + dz);
-                        level.setBlock(pos, melted, 2);
-                        pos.set(cx + dx, topY + 1, cz + dz);
-                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                    }
+        // Seed 1-2 Butter Bouncers directly on top of primary floating islands
+        if (addWaterfall && random.nextFloat() < 0.78F) {
+            int count = 1 + (random.nextFloat() < 0.45F ? 1 : 0);
+            for (int i = 0; i < count; i++) {
+                int bx = cx + random.nextInt(5) - 2;
+                int bz = cz + random.nextInt(5) - 2;
+                BlockPos perch = new BlockPos(bx, topY + 2, bz);
+                while (perch.getY() > topY - 1 && level.getBlockState(perch.below()).isAir()) {
+                    perch = perch.below();
                 }
-            }
-            for (int step = 1; step <= radius + 1; step++) {
-                int wx = cx + fallDir.getStepX() * step;
-                int wz = cz + fallDir.getStepZ() * step;
-                pos.set(wx, topY, wz);
-                level.setBlock(pos, melted, 2);
-                pos.set(wx, topY + 1, wz);
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-                if (step >= radius) {
-                    level.scheduleTick(new BlockPos(wx, topY, wz), ModFluids.MELTED_BUTTER, 1);
+                if (level.getBlockState(perch).isAir()
+                        && level.getBlockState(perch.below()).isSolidRender(level, perch.below())) {
+                    ButterBouncerEntity bouncer = ModEntities.BUTTER_BOUNCER.create(level.getLevel());
+                    if (bouncer != null) {
+                        bouncer.moveTo(perch.getX() + 0.5, perch.getY(), perch.getZ() + 0.5,
+                                random.nextFloat() * 360.0F, 0.0F);
+                        bouncer.setPersistenceRequired();
+                        level.addFreshEntity(bouncer);
+                    }
                 }
             }
         }

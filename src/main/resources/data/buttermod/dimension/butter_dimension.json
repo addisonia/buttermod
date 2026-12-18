@@ -41,7 +41,7 @@
           "parameters": {
             "continentalness": [
               -0.45,
-              -0.24
+              -0.26
             ],
             "temperature": [
               -1.0,
@@ -70,8 +70,8 @@
           "biome": "buttermod:butter_sea",
           "parameters": {
             "continentalness": [
-              -0.24,
-              -0.13
+              -0.26,
+              -0.17
             ],
             "temperature": [
               -1.0,
@@ -100,46 +100,16 @@
           "biome": "buttermod:butter_sea",
           "parameters": {
             "continentalness": [
-              -0.13,
+              -0.17,
               -0.06
             ],
             "temperature": [
               -1.0,
-              -0.35
+              -0.65
             ],
             "humidity": [
               -1.0,
               1.0
-            ],
-            "erosion": [
-              -1.0,
-              1.0
-            ],
-            "weirdness": [
-              -1.0,
-              1.0
-            ],
-            "depth": [
-              0.0,
-              0.35
-            ],
-            "offset": 0.0
-          }
-        },
-        {
-          "biome": "buttermod:butter_sea",
-          "parameters": {
-            "continentalness": [
-              -0.13,
-              -0.06
-            ],
-            "temperature": [
-              -0.35,
-              0.25
-            ],
-            "humidity": [
-              -1.0,
-              0.25
             ],
             "erosion": [
               -1.0,
@@ -160,15 +130,15 @@
           "biome": "buttermod:shallow_butter_sea",
           "parameters": {
             "continentalness": [
-              -0.13,
+              -0.17,
               -0.06
             ],
             "temperature": [
-              -0.35,
-              0.25
+              -0.65,
+              0.65
             ],
             "humidity": [
-              0.25,
+              -1.0,
               1.0
             ],
             "erosion": [
@@ -190,11 +160,11 @@
           "biome": "buttermod:butter_sea",
           "parameters": {
             "continentalness": [
-              -0.13,
+              -0.17,
               -0.06
             ],
             "temperature": [
-              0.25,
+              0.65,
               1.0
             ],
             "humidity": [
@@ -225,7 +195,7 @@
             ],
             "temperature": [
               -1.0,
-              -0.32
+              -0.34
             ],
             "humidity": [
               -1.0,
@@ -254,12 +224,42 @@
               0.14
             ],
             "temperature": [
-              -0.32,
-              0.18
+              -0.34,
+              0.16
             ],
             "humidity": [
               -1.0,
-              0.24
+              -0.04
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:slop_swamp",
+          "parameters": {
+            "continentalness": [
+              -0.06,
+              0.14
+            ],
+            "temperature": [
+              -0.34,
+              0.16
+            ],
+            "humidity": [
+              -0.04,
+              0.42
             ],
             "erosion": [
               -1.0,
@@ -284,11 +284,11 @@
               0.14
             ],
             "temperature": [
-              -0.32,
-              0.18
+              -0.34,
+              0.16
             ],
             "humidity": [
-              0.24,
+              0.42,
               1.0
             ],
             "erosion": [
@@ -314,7 +314,7 @@
               0.14
             ],
             "temperature": [
-              0.18,
+              0.16,
               0.56
             ],
             "humidity": [
@@ -374,7 +374,7 @@
               0.14
             ],
             "temperature": [
-              0.18,
+              0.16,
               1.0
             ],
             "humidity": [
@@ -499,7 +499,7 @@
             ],
             "humidity": [
               -1.0,
-              0.05
+              -0.08
             ],
             "erosion": [
               -1.0,
@@ -528,7 +528,37 @@
               0.18
             ],
             "humidity": [
-              0.05,
+              -0.08,
+              0.42
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              1.0
+            ],
+            "depth": [
+              0.0,
+              0.22
+            ],
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "buttermod:slop_swamp",
+          "parameters": {
+            "continentalness": [
+              0.14,
+              0.34
+            ],
+            "temperature": [
+              -0.18,
+              0.18
+            ],
+            "humidity": [
+              0.42,
               1.0
             ],
             "erosion": [
@@ -790,7 +820,7 @@
           "biome": "buttermod:butter_caves",
           "parameters": {
             "continentalness": [
-              -0.24,
+              -0.26,
               -0.06
             ],
             "temperature": [
@@ -821,7 +851,7 @@
           "parameters": {
             "continentalness": [
               -0.45,
-              -0.24
+              -0.26
             ],
             "temperature": [
               -1.0,

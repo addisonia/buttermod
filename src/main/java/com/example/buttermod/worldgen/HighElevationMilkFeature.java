@@ -37,15 +37,25 @@ public class HighElevationMilkFeature extends Feature<NoneFeatureConfiguration> 
         BlockState rimBlock = ModBlocks.CREAMY_STONE.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
 
-        // 1. Carve a cozy mini milk pond basin (radius 2-3, depth 1-2) with solid rim containment
+        // 1. Carve a cozy mini milk pond basin (radius 2-3, depth 1-2) with solid rim
+        // containment
         int radius = 2 + random.nextInt(2);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
-        // Verify surrounding rim isn't floating over empty cliff air
-        for (int dx = -radius; dx <= radius; dx += radius) {
-            for (int dz = -radius; dz <= radius; dz += radius) {
+        // Verify the entire pond perimeter at water level and below is solid (never
+        // floats on cliff rims)
+        for (int dx = -(radius + 1); dx <= radius + 1; dx++) {
+            for (int dz = -(radius + 1); dz <= radius + 1; dz++) {
+                int distSq = dx * dx + dz * dz;
+                if (distSq > (radius + 1) * (radius + 1)) {
+                    continue;
+                }
+                pos.set(ground.getX() + dx, ground.getY(), ground.getZ() + dz);
+                if (distSq > radius * radius && !level.getBlockState(pos).isSolidRender(level, pos)) {
+                    return false;
+                }
                 pos.set(ground.getX() + dx, ground.getY() - 2, ground.getZ() + dz);
-                if (level.getBlockState(pos).isAir()) {
+                if (!level.getBlockState(pos).isSolidRender(level, pos)) {
                     return false;
                 }
             }

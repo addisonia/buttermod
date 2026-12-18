@@ -69,7 +69,8 @@ public class ButterSlugEntity extends Animal {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (this.level().isClientSide && this.tickCount % 16 == 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.0005) {
+        if (this.level().isClientSide && this.tickCount % 16 == 0
+                && this.getDeltaMovement().horizontalDistanceSqr() > 0.0005) {
             this.level().addParticle(
                     ParticleTypes.FALLING_HONEY,
                     this.getX(), this.getY() + 0.08, this.getZ(),
@@ -98,12 +99,14 @@ public class ButterSlugEntity extends Animal {
     }
 
     public static boolean canSlugSpawn(EntityType<ButterSlugEntity> type, ServerLevelAccessor level,
-                                       MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
         boolean butterGround = below.is(ModTags.Blocks.BUTTER_PLANTABLE)
+                || below.is(ModBlocks.MOLDY_BUTTER)
+                || below.is(ModBlocks.MARGARINE_SOIL)
                 || below.is(ModBlocks.CRACKED_BUTTER)
                 || below.is(ModBlocks.BUTTER_BLOCK)
                 || below.is(ModBlocks.BUTTERCRUNCH);
-        return butterGround && level.getRawBrightness(pos, 0) > 7;
+        return butterGround && level.getRawBrightness(pos, 0) > 6;
     }
 }

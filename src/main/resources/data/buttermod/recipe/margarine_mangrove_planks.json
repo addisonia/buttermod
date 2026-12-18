@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "buttermod:margarine_mangrove_log"
+    }
+  ],
+  "result": {
+    "id": "buttermod:margarine_mangrove_planks",
+    "count": 4
+  }
+}

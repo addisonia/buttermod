@@ -8,8 +8,10 @@ import com.example.buttermod.block.ButterSplashBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
 import com.example.buttermod.block.CushionedButterBlock;
+import com.example.buttermod.block.ExpiredButterLiquidBlock;
 import com.example.buttermod.block.MeltedButterLiquidBlock;
 import com.example.buttermod.block.MilkCauldronBlock;
+import com.example.buttermod.block.SlimyShrubBlock;
 import com.example.buttermod.block.WhippedCreamLayerBlock;
 
 import net.minecraft.core.Registry;
@@ -22,7 +24,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.MangroveRootsBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -30,6 +34,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import com.example.buttermod.block.HotCreamLiquidBlock;
+import com.example.buttermod.block.MargarineMangroveSaplingBlock;
 
 public final class ModBlocks {
         // 40% fall damage mitigation
@@ -327,6 +332,81 @@ public final class ModBlocks {
         private static <T extends Block> T registerWithoutItem(String name, T block) {
                 return Registry.register(BuiltInRegistries.BLOCK, ButterMod.id(name), block);
         }
+
+        public static final Block MOLDY_BUTTER = registerWithItem("moldy_butter",
+                        new CushionedButterBlock(0.60F, BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_GREEN)
+                                        .strength(0.65F, 1.0F)
+                                        .sound(SoundType.MUD)));
+
+        public static final Block SLIMY_SHRUB = registerWithItem("slimy_shrub",
+                        new SlimyShrubBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.PLANT)
+                                        .replaceable()
+                                        .noCollission()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .offsetType(BlockBehaviour.OffsetType.XZ)
+                                        .ignitedByLava()
+                                        .pushReaction(PushReaction.DESTROY)));
+
+        public static final Block MARGARINE_MANGROVE_LOG = registerWithItem("margarine_mangrove_log",
+                        new RotatedPillarBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_BROWN)
+                                        .strength(2.0F)
+                                        .ignitedByLava()
+                                        .sound(SoundType.WOOD)));
+
+        public static final Block MARGARINE_MANGROVE_PLANKS = registerWithItem("margarine_mangrove_planks",
+                        new Block(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                                        .strength(2.0F, 3.0F)
+                                        .ignitedByLava()
+                                        .sound(SoundType.WOOD)));
+
+        public static final Block MARGARINE_MANGROVE_ROOTS = registerWithItem("margarine_mangrove_roots",
+                        new MangroveRootsBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.WOOD)
+                                        .strength(0.7F)
+                                        .sound(SoundType.MANGROVE_ROOTS)
+                                        .noOcclusion()
+                                        .ignitedByLava()));
+
+        public static final Block MARGARINE_MANGROVE_LEAVES = registerWithItem("margarine_mangrove_leaves",
+                        new LeavesBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_GREEN)
+                                        .strength(0.2F)
+                                        .randomTicks()
+                                        .sound(SoundType.GRASS)
+                                        .noOcclusion()
+                                        .isValidSpawn((state, level, pos, type) -> type == EntityType.OCELOT
+                                                        || type == EntityType.PARROT)
+                                        .isSuffocating((state, level, pos) -> false)
+                                        .isViewBlocking((state, level, pos) -> false)
+                                        .ignitedByLava()
+                                        .pushReaction(PushReaction.DESTROY)
+                                        .isRedstoneConductor((state, level, pos) -> false)));
+
+        public static final Block MARGARINE_MANGROVE_SAPLING = registerWithItem("margarine_mangrove_sapling",
+                        new MargarineMangroveSaplingBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.PLANT)
+                                        .noCollission()
+                                        .randomTicks()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .pushReaction(PushReaction.DESTROY)));
+
+        public static final LiquidBlock EXPIRED_BUTTER = registerWithoutItem("expired_butter",
+                        new ExpiredButterLiquidBlock(ModFluids.EXPIRED_BUTTER,
+                                        BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
+                                                        .mapColor(MapColor.COLOR_GREEN)
+                                                        .replaceable()
+                                                        .noCollission()
+                                                        .strength(100.0F)
+                                                        .pushReaction(PushReaction.DESTROY)
+                                                        .noLootTable()
+                                                        .liquid()
+                                                        .sound(SoundType.EMPTY)));
 
         public static void register() {
         }

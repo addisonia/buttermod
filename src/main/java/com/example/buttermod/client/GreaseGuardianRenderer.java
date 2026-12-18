@@ -22,7 +22,6 @@ public class GreaseGuardianRenderer extends MobRenderer<GreaseGuardianEntity, Gr
 
     @Override
     protected void scale(GreaseGuardianEntity entity, PoseStack poseStack, float partialTick) {
-        // Exact 3x size of the Fatty Falcon (1.15 * 3 = 3.45)
-        poseStack.scale(3.45F, 3.45F, 3.45F);
+        poseStack.scale(3.85F, 3.85F, 3.85F);
     }
 }

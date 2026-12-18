@@ -40,8 +40,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 
 public class SlipperySlothEntity extends Animal {
-    private static final EntityDataAccessor<Boolean> DATA_CLIMBING =
-            SynchedEntityData.defineId(SlipperySlothEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_CLIMBING = SynchedEntityData
+            .defineId(SlipperySlothEntity.class, EntityDataSerializers.BOOLEAN);
 
     public SlipperySlothEntity(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
@@ -152,12 +152,14 @@ public class SlipperySlothEntity extends Animal {
     }
 
     public static boolean canSlothSpawn(EntityType<SlipperySlothEntity> type, ServerLevelAccessor level,
-                                        MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
         return (below.is(ModTags.Blocks.BUTTER_PLANTABLE)
+                || below.is(ModBlocks.HARDENED_BUTTER)
+                || below.is(ModBlocks.SOFT_BUTTER)
                 || below.is(ModBlocks.BUTTER_LOG)
                 || below.is(ModBlocks.BUTTER_LEAVES))
-                && level.getRawBrightness(pos, 0) > 7;
+                && level.getRawBrightness(pos, 0) > 6;
     }
 
     private static class ClimbButterTreeGoal extends Goal {

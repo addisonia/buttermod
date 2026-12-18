@@ -245,10 +245,14 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // Mount to either tame (horse-style) or ride once saddled
-        if (!this.isBaby() && this.getPassengers().isEmpty() && (!this.isTamed() || this.isSaddled())) {
+        // Mount to tame (1 rider) or ride once saddled (up to 2 players on Giant Velvet
+        // Antler!)
+        int maxRiders = (this.isTamed() && this.isSaddled() && this.isGiantVelvet()) ? 2 : 1;
+        if (!this.isBaby() && this.getPassengers().size() < maxRiders && (!this.isTamed() || this.isSaddled())) {
             if (!this.level().isClientSide) {
-                this.buckTimer = 0;
+                if (!this.isTamed()) {
+                    this.buckTimer = 0;
+                }
                 player.setYRot(this.getYRot());
                 player.setXRot(this.getXRot());
                 player.startRiding(this);
@@ -302,24 +306,6 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
     }
 
     @Override
-    protected void tickRidden(Player player, Vec3 travelVector) {
-        super.tickRidden(player, travelVector);
-        this.setRot(player.getYRot(), player.getXRot() * 0.5F);
-        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
-
-        if (this.pendingJumpScale > 0.0F && this.onGround()) {
-            // Normal stag jumps ~2.5 blocks; Giant Velvet Antler jumps 7 full blocks high!
-            double baseJump = this.isGiantVelvet() ? 1.13 : 0.62;
-            double jumpY = baseJump * (0.45 + 0.55 * this.pendingJumpScale);
-            Vec3 vel = this.getDeltaMovement();
-            this.setDeltaMovement(vel.x, jumpY, vel.z);
-            this.hasImpulse = true;
-            this.playSound(SoundEvents.GOAT_LONG_JUMP, 1.1F, this.isGiantVelvet() ? 0.65F : 1.0F);
-            this.pendingJumpScale = 0.0F;
-        }
-    }
-
-    @Override
     protected Vec3 getRiddenInput(Player player, Vec3 travelVector) {
         float strafe = player.xxa * 0.55F;
         float forward = player.zza;
@@ -327,21 +313,6 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
             forward *= 0.35F;
         }
         return new Vec3(strafe, 0.0, forward);
-    }
-
-    @Override
-    protected float getRiddenSpeed(Player player) {
-        float speed = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
-        // Giant Velvet Antler stag is 2x as fast as normal stags
-        if (this.isGiantVelvet()) {
-            speed *= 2.0F;
-        }
-        // Travels faster on Cold Cream biome blocks (frozen butter, whipped cream, ice
-        // cream, butterscotch, creamy stone)
-        if (isOnColdCreamSurface()) {
-            speed *= 1.42F;
-        }
-        return speed;
     }
 
     private boolean isOnColdCreamSurface() {
@@ -361,14 +332,65 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
     }
 
     @Override
+    protected boolean canAddPassenger(Entity passenger) {
+        int maxRiders = (this.isTamed() && this.isSaddled() && this.isGiantVelvet()) ? 2 : 1;
+        return this.getPassengers().size() < maxRiders;
+    }
+
+    @Override
+    protected void tickRidden(Player player, Vec3 travelVector) {
+        super.tickRidden(player, travelVector);
+        this.setRot(player.getYRot(), player.getXRot() * 0.5F);
+        this.yRotO = this.yBodyRot = this.yHeadRot = this.getYRot();
+
+        if (this.pendingJumpScale > 0.0F && this.onGround()) {
+            // Normal stag jumps ~2.5 blocks; Giant Velvet Antler leaps up to 15 blocks
+            // high!
+            double baseJump = this.isGiantVelvet() ? 1.76 : 0.62;
+            double jumpY = baseJump * (0.45 + 0.55 * this.pendingJumpScale);
+            Vec3 vel = this.getDeltaMovement();
+            this.setDeltaMovement(vel.x, jumpY, vel.z);
+            this.hasImpulse = true;
+            this.playSound(SoundEvents.GOAT_LONG_JUMP, 1.2F, this.isGiantVelvet() ? 0.58F : 1.0F);
+            this.pendingJumpScale = 0.0F;
+        }
+    }
+
+    @Override
+    protected float getRiddenSpeed(Player player) {
+        float speed = (float) this.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        // Giant Velvet Antler stag is even faster (~2.45x base speed)
+        if (this.isGiantVelvet()) {
+            speed *= 2.45F;
+        }
+        // Travels faster on Cold Cream biome blocks
+        if (isOnColdCreamSurface()) {
+            speed *= 1.42F;
+        }
+        return speed;
+    }
+
+    @Override
     protected void positionRider(Entity passenger, MoveFunction callback) {
-        double seatY = this.getY() + (this.isGiantVelvet() ? 2.45 : 1.28);
-        callback.accept(passenger, this.getX(), seatY, this.getZ());
+        int index = this.getPassengers().indexOf(passenger);
+        if (index < 0) {
+            return;
+        }
+        if (this.isGiantVelvet()) {
+            float forwardOffset = (index == 0) ? 0.58F : -0.68F;
+            float rad = this.yBodyRot * ((float) Math.PI / 180.0F);
+            double dx = -Mth.sin(rad) * forwardOffset;
+            double dz = Mth.cos(rad) * forwardOffset;
+            callback.accept(passenger, this.getX() + dx, this.getY() + 2.45, this.getZ() + dz);
+        } else {
+            callback.accept(passenger, this.getX(), this.getY() + 1.28, this.getZ());
+        }
     }
 
     @Override
     public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
-        float safeDrop = this.isGiantVelvet() ? 9.5F : 4.5F;
+        // Safely absorbs full 15-block landings on the Giant Velvet Antler Stag
+        float safeDrop = this.isGiantVelvet() ? 18.0F : 4.5F;
         if (fallDistance <= safeDrop) {
             return false;
         }

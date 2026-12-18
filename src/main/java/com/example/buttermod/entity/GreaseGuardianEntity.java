@@ -132,16 +132,33 @@ public class GreaseGuardianEntity extends PathfinderMob {
         return 1.6F;
     }
 
+    @Nullable
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(
+            ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty,
+            MobSpawnType spawnType, @Nullable net.minecraft.world.entity.SpawnGroupData spawnData) {
+        double liftY = Math.min(this.getY() + 20.0 + level.getRandom().nextDouble() * 10.0,
+                level.getMaxBuildHeight() - 18.0);
+        this.setPos(this.getX(), liftY, this.getZ());
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.getPassengers().isEmpty() && distanceToClosestPlayer > 192.0 * 192.0;
+    }
+
     public static boolean canGuardianSpawn(EntityType<GreaseGuardianEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (!(level instanceof ServerLevel serverLevel)) {
+        if (pos.getY() < 74 || !level.isEmptyBlock(pos) || !level.canSeeSky(pos)) {
             return false;
         }
-        if (random.nextInt(6) != 0 || pos.getY() < 76 || !serverLevel.isEmptyBlock(pos)
-                || !serverLevel.canSeeSky(pos)) {
-            return false;
+        if (level instanceof ServerLevel serverLevel) {
+            return random.nextInt(3) == 0
+                    && serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(84.0))
+                            .isEmpty();
         }
-        return serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(96.0)).isEmpty();
+        return random.nextInt(4) == 0;
     }
 
     private static boolean isValidTarget(GreaseGuardianEntity guardian, LivingEntity entity) {
@@ -246,7 +263,9 @@ public class GreaseGuardianEntity extends PathfinderMob {
                 }
 
                 if (dist <= 2.8) {
-                    if (this.target.isPassenger()) { this.target.stopRiding(); }
+                    if (this.target.isPassenger()) {
+                        this.target.stopRiding();
+                    }
                     if (this.target.startRiding(this.guardian, true)) {
                         int groundY = this.guardian.level().getHeight(
                                 Heightmap.Types.MOTION_BLOCKING,
@@ -279,8 +298,8 @@ public class GreaseGuardianEntity extends PathfinderMob {
             int groundY = this.guardian.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(tx),
                     Mth.floor(tz));
             double ty = Mth.clamp(
-                    Math.max(groundY, 110) + 26.0 + Math.sin(this.orbitAngle * 2.0) * 4.0,
-                    125.0, this.guardian.level().getMaxBuildHeight() - 18.0);
+                    Math.max(groundY, 72) + 15.0 + Math.sin(this.orbitAngle * 2.0) * 3.0,
+                    86.0, this.guardian.level().getMaxBuildHeight() - 24.0);
 
             Vec3 desired = new Vec3(tx - this.guardian.getX(), ty - this.guardian.getY(), tz - this.guardian.getZ());
             if (desired.lengthSqr() > 0.5) {

@@ -37,8 +37,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 
 public class ButterBouncerEntity extends Animal {
-    private static final EntityDataAccessor<Boolean> DATA_LEAPING =
-            SynchedEntityData.defineId(ButterBouncerEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_LEAPING = SynchedEntityData
+            .defineId(ButterBouncerEntity.class, EntityDataSerializers.BOOLEAN);
 
     @Nullable
     private Vec3 leapStart;
@@ -110,7 +110,8 @@ public class ButterBouncerEntity extends Animal {
             return;
         }
 
-        // Smooth guided parabolic arc between floating islands so it never misses or falls
+        // Smooth guided parabolic arc between floating islands so it never misses or
+        // falls
         if (this.leapStart != null && this.leapEnd != null) {
             this.leapTick++;
             double t = Mth.clamp((double) this.leapTick / (double) this.leapDuration, 0.0, 1.0);
@@ -197,9 +198,8 @@ public class ButterBouncerEntity extends Animal {
     }
 
     public static boolean canBouncerSpawn(EntityType<ButterBouncerEntity> type, ServerLevelAccessor level,
-                                          MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        // Lives exclusively up on the floating butter islands (Y >= 86)
-        if (pos.getY() < 86) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+        if (pos.getY() < 80) {
             return false;
         }
         BlockState below = level.getBlockState(pos.below());
@@ -246,7 +246,8 @@ public class ButterBouncerEntity extends Animal {
             RandomSource rng = this.bouncer.getRandom();
             BlockPos origin = this.bouncer.blockPosition();
 
-            // First try jumping to a neighboring floating island (8-20 blocks away, high in the air)
+            // First try jumping to a neighboring floating island (8-20 blocks away, high in
+            // the air)
             for (int attempt = 0; attempt < 26; attempt++) {
                 double angle = rng.nextDouble() * Math.PI * 2.0;
                 double dist = 7.0 + rng.nextDouble() * 14.0;
