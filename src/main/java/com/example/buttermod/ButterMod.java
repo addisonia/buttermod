@@ -23,6 +23,8 @@ import org.slf4j.LoggerFactory;
 import com.example.buttermod.util.ButterInteractions;
 import com.example.buttermod.util.ModAdvancements;
 
+import com.example.buttermod.util.ButterWeatherEvents;
+
 public class ButterMod implements ModInitializer {
     public static final String MOD_ID = "buttermod";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -50,6 +52,7 @@ public class ButterMod implements ModInitializer {
         ButterInteractions.register();
         ButterHealthEvents.register();
         ButterCommands.register();
+        ButterWeatherEvents.register();
 
         LOGGER.info("Loaded Butter Mod!");
     }

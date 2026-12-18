@@ -2,7 +2,7 @@
   "parent": "buttermod:big_dairy",
   "display": {
     "icon": {
-      "id": "buttermod:mr_butterman_spawn_egg"
+      "id": "buttermod:butter_beacon"
     },
     "title": "Who's This Guy??",
     "description": "Discover Mr. Butterman hovering atop his Butter Temple.",

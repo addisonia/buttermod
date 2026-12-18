@@ -180,5 +180,8 @@
   "advancement.buttermod.goopy_globetrotter.title": "Goopy Globetrotter",
   "advancement.buttermod.goopy_globetrotter.description": "Explore every biome in the Butter Dimension",
   "entity.buttermod.goopy_gecko": "Goopy Gecko",
-  "item.buttermod.goopy_gecko_spawn_egg": "Goopy Gecko Spawn Egg"
+  "item.buttermod.goopy_gecko_spawn_egg": "Goopy Gecko Spawn Egg",
+  "block.buttermod.creamy_cactus": "Creamy Cactus",
+  "block.buttermod.crispy_shrub": "Crispy Shrub",
+  "biome.buttermod.salted_butter_flats": "Salted Butter Flats"
 }

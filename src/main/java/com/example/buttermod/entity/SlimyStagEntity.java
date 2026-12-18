@@ -504,11 +504,13 @@ public class SlimyStagEntity extends Animal implements PlayerRideableJumping {
     public static boolean canStagSpawn(EntityType<SlimyStagEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
-        boolean coldGround = below.is(ModBlocks.FROZEN_BUTTER)
+        boolean coldOrCliffGround = below.is(ModBlocks.FROZEN_BUTTER)
                 || below.is(ModBlocks.WHIPPED_CREAM_BLOCK)
                 || below.is(ModBlocks.WHIPPED_CREAM_LAYER)
                 || below.is(ModBlocks.ICE_CREAM_BLOCK)
+                || below.is(ModBlocks.CREAMY_STONE)
+                || below.is(ModBlocks.BUTTERSTONE)
                 || below.is(ModBlocks.HARDENED_BUTTER);
-        return coldGround && (spawnType == MobSpawnType.SPAWNER || level.getRawBrightness(pos, 0) > 8);
+        return coldOrCliffGround && (spawnType == MobSpawnType.SPAWNER || level.getRawBrightness(pos, 0) > 8);
     }
 }

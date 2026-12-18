@@ -22,13 +22,14 @@ public class ButterTempleStructure extends Structure {
         int baseX = context.chunkPos().getMiddleBlockX();
         int baseZ = context.chunkPos().getMiddleBlockZ();
 
-        // Pick the highest point in a small cross around the chunk center to crown the peak
+        // Pick the highest point in a small cross around the chunk center to crown the
+        // peak
         int bestX = baseX;
         int bestZ = baseZ;
         int bestY = context.chunkGenerator().getFirstOccupiedHeight(
                 baseX, baseZ, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
 
-        int[][] samples = {{6, 0}, {-6, 0}, {0, 6}, {0, -6}};
+        int[][] samples = { { 6, 0 }, { -6, 0 }, { 0, 6 }, { 0, -6 } };
         for (int[] s : samples) {
             int sx = baseX + s[0];
             int sz = baseZ + s[1];
@@ -39,6 +40,11 @@ public class ButterTempleStructure extends Structure {
                 bestX = sx;
                 bestZ = sz;
             }
+        }
+
+        // Only crown genuinely lofty peaks so not every Butter Mountain hosts a temple
+        if (bestY < 108) {
+            return Optional.empty();
         }
 
         int clampedY = Mth.clamp(bestY, 84, context.heightAccessor().getMaxBuildHeight() - 26);

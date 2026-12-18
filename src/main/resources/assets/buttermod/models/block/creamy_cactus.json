@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cactus",
+  "textures": {
+    "particle": "buttermod:block/creamy_cactus_side",
+    "bottom": "buttermod:block/creamy_cactus_bottom",
+    "top": "buttermod:block/creamy_cactus_top",
+    "side": "buttermod:block/creamy_cactus_side"
+  }
+}

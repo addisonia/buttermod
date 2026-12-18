@@ -31,9 +31,9 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
     private static final ResourceKey<Biome> SHALLOW_BUTTER_SEA = ResourceKey.create(Registries.BIOME,
             ButterMod.id("shallow_butter_sea"));
 
-    private static final int SEA_Y = 62;
-    private static final double CORRIDOR_WIDTH = 220.0;
-    private static final double BASIN_LENGTH = 384.0;
+    // Butter Dimension sea_level = 64 -> top ocean fluid block is Y = 63
+    private static final int SEA_Y = 63;
+    private static final double CORRIDOR_WIDTH = 195.0;
 
     public ColdCreamSurfaceFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -56,48 +56,68 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         return Math.abs(mod - (CORRIDOR_WIDTH * 0.5));
     }
 
-    /**
-     * Strictly monotonic downhill elevation along +u (Y = 67 down to SEA_Y = 62).
-     */
-    private static int riverWaterY(double uLocal) {
-        if (uLocal >= 150.0) {
-            return SEA_Y;
-        }
-        int drop = (int) Math.floor(uLocal / 30.0); // 0..4
-        return Mth.clamp(67 - drop, SEA_Y, 67);
+    private static double riverHalfWidth(double u) {
+        return 3.3 + 0.9 * Math.sin(u * 0.045);
     }
 
-    private static boolean isInsideRiverChannel(int x, int z) {
+    private static boolean isInsideBaseChannel(int x, int z) {
         double u = toU(x, z);
         double v = toV(x, z);
-        double uLocal = ((u % BASIN_LENGTH) + BASIN_LENGTH) % BASIN_LENGTH;
-        boolean insideSpan = uLocal >= 12.0 && uLocal <= 356.0;
-        double dist = riverOffsetFromCenter(u, v);
-        double halfWidth = 3.2 + 0.9 * Math.sin(u * 0.045) + (uLocal > 260.0 ? 1.2 : 0.0);
-        if (uLocal >= 6.0 && uLocal < 12.0) {
-            double headDist = Math.hypot(dist, 12.0 - uLocal);
-            if (headDist < halfWidth) {
-                return true;
-            }
-        }
-        return insideSpan && dist < halfWidth;
+        return riverOffsetFromCenter(u, v) < riverHalfWidth(u);
     }
 
     private static boolean isColdCreamAt(WorldGenLevel level, int x, int y, int z) {
         return level.getBiome(new BlockPos(x, y, z)).is(COLD_CREAM);
     }
 
-    private static boolean isSeaAt(WorldGenLevel level, int x, int y, int z) {
+    private static boolean isSeaBiomeAt(WorldGenLevel level, int x, int y, int z) {
         Holder<Biome> b = level.getBiome(new BlockPos(x, y, z));
         return b.is(BUTTER_SEA) || b.is(SHALLOW_BUTTER_SEA);
     }
 
     /**
-     * Fast 9-point check so running in neighboring biomes costs virtually nothing
-     * when far from Cold Cream.
+     * Returns approximate distance (0..12) to nearest sea fluid at Y=63, or 16 if
+     * inland.
      */
-    private static boolean chunkTouchesColdCream(WorldGenLevel level, int startX, int startZ) {
-        int[] offsets = { -4, 4, 12, 20 };
+    private static int distToSeaFluid(WorldGenLevel level, int wx, int wz) {
+        if (!level.getFluidState(new BlockPos(wx, SEA_Y, wz)).isEmpty() && isSeaBiomeAt(level, wx, SEA_Y, wz)) {
+            return 0;
+        }
+        int[][] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } };
+        for (int r = 2; r <= 12; r += 2) {
+            for (int[] d : dirs) {
+                int nx = wx + d[0] * r;
+                int nz = wz + d[1] * r;
+                if (isSeaBiomeAt(level, nx, SEA_Y, nz)
+                        && !level.getFluidState(new BlockPos(nx, SEA_Y, nz)).isEmpty()) {
+                    return r;
+                }
+            }
+        }
+        return 16;
+    }
+
+    /**
+     * Returns approximate distance (0..12) to nearest Cold Cream biome block, or 16
+     * if far.
+     */
+    private static int distToColdCream(WorldGenLevel level, int wx, int wz) {
+        if (isColdCreamAt(level, wx, SEA_Y, wz)) {
+            return 0;
+        }
+        int[][] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 } };
+        for (int r = 2; r <= 12; r += 2) {
+            for (int[] d : dirs) {
+                if (isColdCreamAt(level, wx + d[0] * r, SEA_Y, wz + d[1] * r)) {
+                    return r;
+                }
+            }
+        }
+        return 16;
+    }
+
+    private static boolean chunkNearColdCream(WorldGenLevel level, int startX, int startZ) {
+        int[] offsets = { -12, 0, 8, 16, 28 };
         for (int ox : offsets) {
             for (int oz : offsets) {
                 if (isColdCreamAt(level, startX + ox, 72, startZ + oz)) {
@@ -108,6 +128,12 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         return false;
     }
 
+    private static double hashNoise(int x, int z) {
+        int n = x * 374761393 + z * 668265263;
+        n = (n ^ (n >> 13)) * 1274126177;
+        return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0;
+    }
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
@@ -115,7 +141,7 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         int startX = (context.origin().getX() >> 4) << 4;
         int startZ = (context.origin().getZ() >> 4) << 4;
 
-        if (!chunkTouchesColdCream(level, startX, startZ)) {
+        if (!chunkNearColdCream(level, startX, startZ)) {
             return false;
         }
 
@@ -134,78 +160,103 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
                 int wx = startX + dx;
                 int wz = startZ + dz;
                 int topY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, wx, wz) - 1;
-                if (topY < 58 || topY > level.getMaxBuildHeight() - 8) {
+                if (topY < 56 || topY > level.getMaxBuildHeight() - 8) {
                     continue;
                 }
 
                 boolean inColdCream = isColdCreamAt(level, wx, topY, wz);
-                boolean nearColdCoast = !inColdCream && isSeaAt(level, wx, SEA_Y, wz)
-                        && (isColdCreamAt(level, wx + 4, SEA_Y, wz)
-                                || isColdCreamAt(level, wx - 4, SEA_Y, wz)
-                                || isColdCreamAt(level, wx, SEA_Y, wz + 4)
-                                || isColdCreamAt(level, wx, SEA_Y, wz - 4));
+                boolean inSeaFluid = !level.getFluidState(new BlockPos(wx, SEA_Y, wz)).isEmpty();
+                int coldDist = inColdCream ? 0 : distToColdCream(level, wx, wz);
 
-                if (!inColdCream && !nearColdCoast) {
+                if (!inColdCream && coldDist > 12) {
                     continue;
                 }
 
                 double u = toU(wx, wz);
                 double v = toV(wx, wz);
-                double uLocal = ((u % BASIN_LENGTH) + BASIN_LENGTH) % BASIN_LENGTH;
-
-                boolean insideRiverSpan = uLocal >= 12.0 && uLocal <= 356.0;
                 double distFromCenter = riverOffsetFromCenter(u, v);
-                double halfWidth = 3.2 + 0.9 * Math.sin(u * 0.045)
-                        + (uLocal > 260.0 ? 1.2 : 0.0);
+                double baseHalfW = riverHalfWidth(u);
 
-                if (uLocal >= 6.0 && uLocal < 12.0) {
-                    double headDist = Math.hypot(distFromCenter, 12.0 - uLocal);
-                    if (headDist < halfWidth) {
-                        insideRiverSpan = true;
-                        distFromCenter = headDist;
+                // 1) Coastal sea estuary plume: smoothly dither Heavy Cream into Melted Butter
+                // sea at Y=63
+                if (!inColdCream && inSeaFluid) {
+                    double plumeWidth = baseHalfW + 3.5 + coldDist * 0.65;
+                    if (distFromCenter < plumeWidth) {
+                        double radial = 1.0 - (distFromCenter / plumeWidth);
+                        double coastFade = 1.0 - (coldDist / 13.5);
+                        double blendChance = Mth.clamp(radial * coastFade * 1.45, 0.0, 1.0);
+                        double organic = 0.55 * hashNoise(wx, wz)
+                                + 0.45 * (0.5 + 0.5 * Math.sin(wx * 0.27 + wz * 0.21));
+                        if (organic < blendChance) {
+                            pos.set(wx, SEA_Y, wz);
+                            level.setBlock(pos, heavyCream, 2);
+                            if (blendChance > 0.55) {
+                                pos.set(wx, SEA_Y - 1, wz);
+                                if (!level.getFluidState(pos).isEmpty()) {
+                                    level.setBlock(pos, heavyCream, 2);
+                                }
+                            }
+                        }
                     }
+                    continue;
                 }
 
-                if (insideRiverSpan && distFromCenter < halfWidth) {
-                    boolean inSeaFluid = nearColdCoast || !level.getFluidState(new BlockPos(wx, SEA_Y, wz)).isEmpty();
-                    int plannedY = inSeaFluid ? SEA_Y : riverWaterY(uLocal);
+                // 2) Cut cleanly through thin coastal berms (within 8 blocks of Cold Cream &
+                // sea) so rivers always connect!
+                int seaDist = inSeaFluid ? 0 : distToSeaFluid(level, wx, wz);
+                double effectiveHalfW = baseHalfW + (seaDist <= 8 ? (8 - seaDist) * 0.32 : 0.0);
+                boolean bridgeCoastLip = !inColdCream && coldDist <= 8 && seaDist <= 8 && topY <= SEA_Y + 5;
 
-                    // Compute lowest dry bank height nearby so river water NEVER sits above
-                    // surrounding land!
+                if ((inColdCream || bridgeCoastLip) && distFromCenter < effectiveHalfW) {
+                    // Gently grade elevation down to exact SEA_Y = 63 near the sea; inland stays
+                    // 63..66
+                    int plannedY;
+                    if (seaDist <= 10 || bridgeCoastLip || inSeaFluid) {
+                        plannedY = SEA_Y;
+                    } else {
+                        double elevWave = 0.5 + 0.5 * Math.sin(u * 0.0085 + 0.9);
+                        plannedY = SEA_Y + (elevWave > 0.72 ? 2 : (elevWave > 0.42 ? 1 : 0));
+                    }
+
+                    // Keep water strictly at or below surrounding dry banks (never floating above
+                    // dry land)
                     int bankCeiling = topY;
-                    for (int sx = -2; sx <= 2; sx += 2) {
-                        for (int sz = -2; sz <= 2; sz += 2) {
-                            if (sx == 0 && sz == 0)
-                                continue;
-                            int nx = wx + sx;
-                            int nz = wz + sz;
-                            if (isInsideRiverChannel(nx, nz))
-                                continue;
-                            int nTop = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, nx, nz) - 1;
-                            boolean nHasFluid = !level.getFluidState(new BlockPos(nx, Math.max(SEA_Y, nTop), nz))
-                                    .isEmpty();
-                            if (!nHasFluid) {
-                                bankCeiling = Math.min(bankCeiling, nTop);
+                    if (seaDist > 8 && !inSeaFluid) {
+                        for (int sx = -2; sx <= 2; sx += 2) {
+                            for (int sz = -2; sz <= 2; sz += 2) {
+                                if (sx == 0 && sz == 0)
+                                    continue;
+                                int nx = wx + sx;
+                                int nz = wz + sz;
+                                if (isInsideBaseChannel(nx, nz))
+                                    continue;
+                                int nTop = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, nx, nz) - 1;
+                                boolean nFluid = !level.getFluidState(new BlockPos(nx, Math.max(SEA_Y, nTop), nz))
+                                        .isEmpty();
+                                if (!nFluid) {
+                                    bankCeiling = Math.min(bankCeiling, nTop);
+                                }
                             }
                         }
                     }
 
-                    // Water must never float above dry terrain; clamp down to local ground (minimum
-                    // SEA_Y)
-                    int targetY = inSeaFluid ? SEA_Y : Math.max(SEA_Y, Math.min(plannedY, Math.min(topY, bankCeiling)));
+                    int targetY = (seaDist <= 8 || inSeaFluid || bridgeCoastLip)
+                            ? SEA_Y
+                            : Math.max(SEA_Y, Math.min(plannedY, Math.min(topY, bankCeiling)));
 
-                    // If dry ground itself is still lower than targetY (not connected to sea), skip
-                    // water here
-                    if (!inSeaFluid && topY < targetY) {
-                        placeBlendedWhippedSnow(level, pos, wx, topY, wz, whippedLayer, random);
+                    if (seaDist > 8 && !inSeaFluid && topY < targetY) {
+                        if (inColdCream) {
+                            placeBlendedWhippedSnow(level, pos, wx, topY, wz, whippedLayer, random);
+                        }
                         continue;
                     }
 
-                    int waterDepth = distFromCenter < halfWidth * 0.52 ? 2 : 1;
+                    int waterDepth = distFromCenter < effectiveHalfW * 0.55 ? 2 : 1;
                     int overburden = topY - targetY;
 
-                    if (overburden >= 8 && inColdCream) {
-                        int vaultH = distFromCenter < halfWidth * 0.55 ? 4 : 3;
+                    if (overburden >= 8 && inColdCream && seaDist > 6) {
+                        // Natural vaulted tunnel under tall Cold Cream mountains
+                        int vaultH = distFromCenter < effectiveHalfW * 0.55 ? 4 : 3;
                         for (int y = targetY + 1; y <= targetY + vaultH; y++) {
                             pos.set(wx, y, wz);
                             level.setBlock(pos, air, 2);
@@ -223,55 +274,52 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
 
                         placeBlendedWhippedSnow(level, pos, wx, topY, wz, whippedLayer, random);
                     } else {
-                        // Clear above river surface
+                        // Open-air valley river / coastal mouth flush with Melted Butter sea at Y = 63
                         for (int y = targetY + 1; y <= topY + 2; y++) {
                             pos.set(wx, y, wz);
                             level.setBlock(pos, air, 2);
                         }
-                        // Place Heavy Cream recessed into solid frozen butter bed
                         for (int d = 0; d < waterDepth; d++) {
                             pos.set(wx, targetY - d, wz);
                             level.setBlock(pos, heavyCream, 2);
                         }
-                        // Solid bed + support down to existing ground so riverbed never floats over a
-                        // cave/lip
-                        for (int y = targetY - waterDepth; y >= targetY - waterDepth - 4; y--) {
-                            pos.set(wx, y, wz);
-                            BlockState belowState = level.getBlockState(pos);
-                            if (y == targetY - waterDepth || belowState.isAir()
-                                    || !belowState.getFluidState().isEmpty()) {
-                                level.setBlock(pos, frozenButter, 2);
-                            } else {
-                                break;
-                            }
+                        // Solid riverbed underneath (only overwrite air; never wall off deeper sea
+                        // fluid)
+                        pos.set(wx, targetY - waterDepth, wz);
+                        if (seaDist > 4 && level.getFluidState(pos).isEmpty()) {
+                            level.setBlock(pos, frozenButter, 2);
+                        } else if (level.getBlockState(pos).isAir()) {
+                            level.setBlock(pos, frozenButter, 2);
                         }
 
-                        // Containment check: plug any non-river air gap right on the bank edge so fluid
-                        // never hangs
-                        for (Direction dir : Direction.Plane.HORIZONTAL) {
-                            int nx = wx + dir.getStepX();
-                            int nz = wz + dir.getStepZ();
-                            if (isInsideRiverChannel(nx, nz))
-                                continue;
-                            pos.set(nx, targetY, nz);
-                            BlockState side = level.getBlockState(pos);
-                            if (side.isAir()) {
-                                for (int fy = targetY; fy >= targetY - 4; fy--) {
-                                    pos.set(nx, fy, nz);
-                                    if (level.getBlockState(pos).isAir()) {
-                                        level.setBlock(pos, frozenButter, 2);
-                                    } else {
-                                        break;
+                        // Plug dry cliff air drops on inland stretches only (never build dams against
+                        // sea fluid!)
+                        if (seaDist > 6) {
+                            for (Direction dir : Direction.Plane.HORIZONTAL) {
+                                int nx = wx + dir.getStepX();
+                                int nz = wz + dir.getStepZ();
+                                if (isInsideBaseChannel(nx, nz))
+                                    continue;
+                                pos.set(nx, targetY, nz);
+                                BlockState side = level.getBlockState(pos);
+                                if (side.isAir() && level.getFluidState(pos).isEmpty()) {
+                                    for (int fy = targetY; fy >= targetY - 4; fy--) {
+                                        pos.set(nx, fy, nz);
+                                        if (level.getBlockState(pos).isAir()) {
+                                            level.setBlock(pos, frozenButter, 2);
+                                        } else {
+                                            break;
+                                        }
                                     }
                                 }
                             }
                         }
 
-                        if (uLocal < 152.0 && ((int) Math.floor(uLocal)) % 30 == 0) {
+                        if (targetY > SEA_Y && ((int) Math.floor(u)) % 24 == 0) {
                             level.scheduleTick(new BlockPos(wx, targetY, wz), ModFluids.HEAVY_CREAM, 1);
                         }
 
-                        if (otterSpot == null && inColdCream && distFromCenter < halfWidth * 0.4) {
+                        if (otterSpot == null && inColdCream && distFromCenter < effectiveHalfW * 0.4) {
                             otterSpot = new BlockPos(wx, targetY, wz);
                         }
                     }
@@ -282,7 +330,9 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
 
-                if (insideRiverSpan && distFromCenter < halfWidth + 1.8 && topY <= riverWaterY(uLocal) + 5) {
+                // Smooth frozen/whipped bank border inland (never builds walls next to sea
+                // fluid)
+                if (seaDist > 4 && distFromCenter < effectiveHalfW + 1.5 && topY <= SEA_Y + 5) {
                     pos.set(wx, topY, wz);
                     if (level.getBlockState(pos).getFluidState().isEmpty()) {
                         level.setBlock(pos, random.nextFloat() < 0.65F ? frozenButter : whippedBlock, 2);
@@ -306,9 +356,6 @@ public class ColdCreamSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         return true;
     }
 
-    /**
-     * Feathers Whipped Cream snow smoothly across a 6-block organic border fade.
-     */
     private static void placeBlendedWhippedSnow(WorldGenLevel level, BlockPos.MutableBlockPos pos,
             int wx, int topY, int wz, BlockState whippedLayer,
             RandomSource random) {

@@ -35,8 +35,8 @@ public class GiantVerticalButterStickFeature extends Feature<NoneFeatureConfigur
             return false;
         }
 
-        // Thick 15x15 pure-butter monolith (dx, dz in -7..7 -> stays safely inside single chunk)
-        int halfW = 7;
+        // Thick pure-butter monolith
+        int halfW = 8;
         int height = 60 + random.nextInt(14);
         BlockState butter = ModBlocks.BUTTER_BLOCK.defaultBlockState();
         BlockState hardButter = ModBlocks.HARDENED_BUTTER.defaultBlockState();

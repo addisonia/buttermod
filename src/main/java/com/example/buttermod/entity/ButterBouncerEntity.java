@@ -88,12 +88,15 @@ public class ButterBouncerEntity extends Animal {
         this.leapStart = this.position();
         this.leapEnd = new Vec3(targetPos.getX() + 0.5, targetPos.getY() + 0.05, targetPos.getZ() + 0.5);
         double dist = this.leapStart.distanceTo(this.leapEnd);
-        this.leapDuration = Mth.clamp((int) Math.round(dist * 1.65), 14, 42);
+        double heightDiff = Math.max(0.0, this.leapEnd.y - this.leapStart.y);
+        // Up to 35 blocks high above takeoff for dramatic floating-island vaults!
+        double arcBoost = Mth.clamp(4.5 + dist * 0.72, 6.0, Math.max(6.0, 35.0 - heightDiff));
+        this.leapPeakY = Math.max(this.leapStart.y, this.leapEnd.y) + arcBoost;
+        this.leapDuration = Mth.clamp((int) Math.round(16.0 + dist * 1.15 + arcBoost * 0.85), 18, 68);
         this.leapTick = 0;
-        this.leapPeakY = Math.max(this.leapStart.y, this.leapEnd.y) + Math.min(8.0, 2.5 + dist * 0.28);
         this.setNoGravity(true);
         this.setLeaping(true);
-        this.playSound(SoundEvents.FROG_LONG_JUMP, 1.0F, 1.15F + this.random.nextFloat() * 0.2F);
+        this.playSound(SoundEvents.FROG_LONG_JUMP, 1.15F, 1.05F + this.random.nextFloat() * 0.2F);
 
         double dx = this.leapEnd.x - this.leapStart.x;
         double dz = this.leapEnd.z - this.leapStart.z;
@@ -246,30 +249,34 @@ public class ButterBouncerEntity extends Animal {
             RandomSource rng = this.bouncer.getRandom();
             BlockPos origin = this.bouncer.blockPosition();
 
-            // First try jumping to a neighboring floating island (8-20 blocks away, high in
-            // the air)
-            for (int attempt = 0; attempt < 26; attempt++) {
+            // Search wide & high for neighboring floating islands (up to 34 blocks away,
+            // +/- 32 blocks vertically!)
+            for (int attempt = 0; attempt < 36; attempt++) {
                 double angle = rng.nextDouble() * Math.PI * 2.0;
-                double dist = 7.0 + rng.nextDouble() * 14.0;
+                double dist = 8.0 + rng.nextDouble() * 26.0;
                 int tx = origin.getX() + Mth.floor(Math.cos(angle) * dist);
                 int tz = origin.getZ() + Mth.floor(Math.sin(angle) * dist);
-                for (int dy = 10; dy >= -10; dy--) {
+                for (int dy = 32; dy >= -24; dy -= 2) {
                     int ty = origin.getY() + dy;
-                    if (ty < 84 || ty > level.getMaxBuildHeight() - 4) {
+                    if (ty < 80 || ty > level.getMaxBuildHeight() - 4) {
                         continue;
                     }
                     BlockPos candidate = new BlockPos(tx, ty, tz);
                     if (isValidLandingSpot(level, candidate)) {
                         return candidate;
                     }
+                    BlockPos above = candidate.above();
+                    if (isValidLandingSpot(level, above)) {
+                        return above;
+                    }
                 }
             }
 
-            // Fallback: bouncy hop across the current floating island (never off the edge)
+            // Fallback: big bouncy hop across the current floating island
             for (int attempt = 0; attempt < 14; attempt++) {
-                int tx = origin.getX() + rng.nextInt(9) - 4;
-                int tz = origin.getZ() + rng.nextInt(9) - 4;
-                for (int dy = 2; dy >= -2; dy--) {
+                int tx = origin.getX() + rng.nextInt(11) - 5;
+                int tz = origin.getZ() + rng.nextInt(11) - 5;
+                for (int dy = 4; dy >= -4; dy--) {
                     BlockPos candidate = new BlockPos(tx, origin.getY() + dy, tz);
                     if (candidate.distSqr(origin) >= 4.0 && isValidLandingSpot(level, candidate)) {
                         return candidate;

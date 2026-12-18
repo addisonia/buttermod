@@ -9,16 +9,25 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.animal.Parrot;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.Vex;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -45,8 +54,8 @@ public class GreaseGuardianEntity extends PathfinderMob {
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 110.0)
-                .add(Attributes.FLYING_SPEED, 0.85)
-                .add(Attributes.MOVEMENT_SPEED, 0.42)
+                .add(Attributes.FLYING_SPEED, 1.05)
+                .add(Attributes.MOVEMENT_SPEED, 0.45)
                 .add(Attributes.ATTACK_DAMAGE, 8.0)
                 .add(Attributes.ARMOR, 6.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.8);
@@ -71,6 +80,21 @@ public class GreaseGuardianEntity extends PathfinderMob {
         this.goalSelector.addGoal(1, new SoarAndSnatchGoal(this));
     }
 
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+            MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
+        double liftY = Math.min(this.getY() + 18.0 + level.getRandom().nextDouble() * 8.0,
+                level.getMaxBuildHeight() - 18.0);
+        this.setPos(this.getX(), liftY, this.getZ());
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.getPassengers().isEmpty() && distanceToClosestPlayer > 192.0 * 192.0;
+    }
+
     @Override
     public boolean isNoGravity() {
         return true;
@@ -91,7 +115,6 @@ public class GreaseGuardianEntity extends PathfinderMob {
     @Override
     public boolean hurt(DamageSource source, float amount) {
         boolean hurt = super.hurt(source, amount);
-        // Fighting back while grabbed gives a chance to make it drop you early
         if (hurt && !this.level().isClientSide && !this.getPassengers().isEmpty() && this.random.nextFloat() < 0.35F) {
             this.ejectPassengers();
         }
@@ -107,14 +130,15 @@ public class GreaseGuardianEntity extends PathfinderMob {
         this.calculateEntityAnimation(false);
     }
 
+    // Unique deep raptor shriek (no Ender Dragon sounds)
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.ENDER_DRAGON_GROWL;
+        return SoundEvents.FOX_SCREECH;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.ENDER_DRAGON_HURT;
+        return SoundEvents.PHANTOM_HURT;
     }
 
     @Override
@@ -124,56 +148,62 @@ public class GreaseGuardianEntity extends PathfinderMob {
 
     @Override
     public float getVoicePitch() {
-        return 0.72F + this.random.nextFloat() * 0.14F;
+        return 0.46F + this.random.nextFloat() * 0.10F;
     }
 
     @Override
     protected float getSoundVolume() {
-        return 1.6F;
-    }
-
-    @Nullable
-    @Override
-    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(
-            ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty,
-            MobSpawnType spawnType, @Nullable net.minecraft.world.entity.SpawnGroupData spawnData) {
-        double liftY = Math.min(this.getY() + 20.0 + level.getRandom().nextDouble() * 10.0,
-                level.getMaxBuildHeight() - 18.0);
-        this.setPos(this.getX(), liftY, this.getZ());
-        return super.finalizeSpawn(level, difficulty, spawnType, spawnData);
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return this.getPassengers().isEmpty() && distanceToClosestPlayer > 192.0 * 192.0;
+        return 1.65F;
     }
 
     public static boolean canGuardianSpawn(EntityType<GreaseGuardianEntity> type, ServerLevelAccessor level,
             MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (pos.getY() < 74 || !level.isEmptyBlock(pos) || !level.canSeeSky(pos)) {
+        if (pos.getY() < 80 || !level.isEmptyBlock(pos) || !level.canSeeSky(pos)) {
             return false;
         }
+        // Lower spawn rate: rare sky apex (max 1 per 190-block radius)
         if (level instanceof ServerLevel serverLevel) {
-            return random.nextInt(3) == 0
-                    && serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(84.0))
+            return random.nextInt(14) == 0
+                    && serverLevel.getEntitiesOfClass(GreaseGuardianEntity.class, new AABB(pos).inflate(190.0))
                             .isEmpty();
         }
-        return random.nextInt(4) == 0;
+        return random.nextInt(16) == 0;
+    }
+
+    private static boolean isFlyingCreature(LivingEntity entity) {
+        if (entity instanceof Bee
+                || entity instanceof FlyingAnimal
+                || entity instanceof FlyingMob
+                || entity instanceof AmbientCreature
+                || entity instanceof Parrot
+                || entity instanceof Blaze
+                || entity instanceof Vex
+                || entity instanceof FattyFalconEntity
+                || entity instanceof CreamCrowEntity
+                || entity instanceof GreaseGuardianEntity
+                || entity instanceof MrButtermanEntity) {
+            return true;
+        }
+        if (entity instanceof StinkySpoonbillEntity spoonbill && spoonbill.isFlying()) {
+            return true;
+        }
+        return !(entity instanceof Player) && entity.isNoGravity();
     }
 
     private static boolean isValidTarget(GreaseGuardianEntity guardian, LivingEntity entity) {
         if (entity == guardian || !entity.isAlive() || entity.isVehicle()) {
             return false;
         }
-        // Already being carried by a Grease Guardian
         if (entity.getVehicle() instanceof GreaseGuardianEntity) {
             return false;
         }
-        // Allow picking up players riding a Butter Hog (will detach them on grab)
-        if (entity.isPassenger() && !(entity instanceof Player && entity.getVehicle() instanceof ButterHogEntity)) {
+        if (isFlyingCreature(entity)) {
             return false;
         }
-        if (entity instanceof MrButtermanEntity || entity instanceof GreaseGuardianEntity) {
+        // Can snatch players right off Butter Hogs or Slimy Stags
+        if (entity.isPassenger()
+                && !(entity instanceof Player && (entity.getVehicle() instanceof ButterHogEntity
+                        || entity.getVehicle() instanceof SlimyStagEntity))) {
             return false;
         }
         if (entity instanceof Player p && (p.isCreative() || p.isSpectator())) {
@@ -187,10 +217,10 @@ public class GreaseGuardianEntity extends PathfinderMob {
         private double anchorX;
         private double anchorZ;
         private double orbitAngle;
-        private int grabCooldown = 140;
+        private int grabCooldown = 110;
         private int carryTicks = 0;
         private int swoopTicks = 0;
-        private double dropTargetY = 180.0;
+        private double dropTargetY = 170.0;
         @Nullable
         private LivingEntity target;
 
@@ -213,7 +243,7 @@ public class GreaseGuardianEntity extends PathfinderMob {
 
         @Override
         public void tick() {
-            // 1. Carrying a grabbed victim high into the sky, then dropping it!
+            // 1. Carrying a grabbed victim high into the sky, then dropping it
             if (!this.guardian.getPassengers().isEmpty()) {
                 this.guardian.setSwooping(false);
                 this.carryTicks++;
@@ -227,42 +257,45 @@ public class GreaseGuardianEntity extends PathfinderMob {
                         climbZ - this.guardian.getZ());
                 Vec3 dir = toSky.lengthSqr() > 0.25 ? toSky.normalize() : new Vec3(0.0, 1.0, 0.0);
                 this.guardian.setDeltaMovement(this.guardian.getDeltaMovement().lerp(
-                        new Vec3(dir.x * 0.42, Math.max(0.32, dir.y * 0.55), dir.z * 0.42), 0.18));
+                        new Vec3(dir.x * 0.48, Math.max(0.36, dir.y * 0.58), dir.z * 0.48), 0.18));
                 faceVelocity(dir);
 
                 if (this.guardian.getY() >= this.dropTargetY - 2.0 || this.carryTicks >= 100) {
                     this.guardian.ejectPassengers();
-                    this.guardian.playSound(SoundEvents.PHANTOM_FLAP, 1.8F, 0.55F);
+                    this.guardian.playSound(SoundEvents.PHANTOM_FLAP, 1.8F, 0.52F);
                     this.target = null;
                     this.carryTicks = 0;
-                    this.grabCooldown = 200 + this.guardian.getRandom().nextInt(140);
+                    this.grabCooldown = 180 + this.guardian.getRandom().nextInt(120);
                 }
                 return;
             }
 
-            // 2. Active swoop toward a victim
+            // 2. Fast, aggressive swoop toward target (extra fast & farther range vs
+            // players)
             if (this.target != null) {
                 this.swoopTicks++;
+                double maxChase = (this.target instanceof Player) ? 104.0 : 78.0;
                 if (!isValidTarget(this.guardian, this.target)
-                        || this.swoopTicks > 150
-                        || this.guardian.distanceToSqr(this.target) > 72.0 * 72.0) {
+                        || this.swoopTicks > 210
+                        || this.guardian.distanceToSqr(this.target) > maxChase * maxChase) {
                     this.target = null;
                     this.guardian.setSwooping(false);
-                    this.grabCooldown = 120;
+                    this.grabCooldown = 100;
                     return;
                 }
 
                 this.guardian.setSwooping(true);
-                Vec3 aim = this.target.position().add(0.0, this.target.getBbHeight() + 0.5, 0.0)
+                Vec3 aim = this.target.position().add(0.0, this.target.getBbHeight() + 0.45, 0.0)
                         .subtract(this.guardian.position());
                 double dist = aim.length();
                 if (dist > 0.1) {
                     Vec3 dir = aim.scale(1.0 / dist);
-                    this.guardian.setDeltaMovement(this.guardian.getDeltaMovement().lerp(dir.scale(0.82), 0.25));
+                    double chaseSpeed = (this.target instanceof Player) ? 1.18 : 0.95;
+                    this.guardian.setDeltaMovement(this.guardian.getDeltaMovement().lerp(dir.scale(chaseSpeed), 0.34));
                     faceVelocity(dir);
                 }
 
-                if (dist <= 2.8) {
+                if (dist <= 3.1) {
                     if (this.target.isPassenger()) {
                         this.target.stopRiding();
                     }
@@ -275,17 +308,17 @@ public class GreaseGuardianEntity extends PathfinderMob {
                                 Math.max(groundY, (int) this.guardian.getY()) + 34.0,
                                 this.guardian.level().getMaxBuildHeight() - 14.0);
                         this.carryTicks = 0;
-                        this.guardian.playSound(SoundEvents.PHANTOM_BITE, 1.5F, 0.65F);
+                        this.guardian.playSound(SoundEvents.PHANTOM_BITE, 1.6F, 0.58F);
                         this.guardian.setSwooping(false);
                     } else {
                         this.target = null;
-                        this.grabCooldown = 140;
+                        this.grabCooldown = 120;
                     }
                 }
                 return;
             }
 
-            // 3. Majestic mountain-peak soaring & scanning for anything moving below
+            // 3. Majestic soaring & scanning farther out for players and ground prey
             this.guardian.setSwooping(false);
             this.orbitAngle += 0.018;
             if (this.guardian.tickCount % 300 == 0) {
@@ -293,8 +326,8 @@ public class GreaseGuardianEntity extends PathfinderMob {
                 this.anchorZ += (this.guardian.getRandom().nextDouble() - 0.5) * 32.0;
             }
 
-            double tx = this.anchorX + Math.cos(this.orbitAngle) * 26.0;
-            double tz = this.anchorZ + Math.sin(this.orbitAngle) * 26.0;
+            double tx = this.anchorX + Math.cos(this.orbitAngle) * 28.0;
+            double tz = this.anchorZ + Math.sin(this.orbitAngle) * 28.0;
             int groundY = this.guardian.level().getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(tx),
                     Mth.floor(tz));
             double ty = Mth.clamp(
@@ -304,27 +337,38 @@ public class GreaseGuardianEntity extends PathfinderMob {
             Vec3 desired = new Vec3(tx - this.guardian.getX(), ty - this.guardian.getY(), tz - this.guardian.getZ());
             if (desired.lengthSqr() > 0.5) {
                 Vec3 dir = desired.normalize();
-                this.guardian.setDeltaMovement(this.guardian.getDeltaMovement().lerp(dir.scale(0.5), 0.12));
+                this.guardian.setDeltaMovement(this.guardian.getDeltaMovement().lerp(dir.scale(0.56), 0.14));
                 faceVelocity(dir);
             }
 
             if (this.grabCooldown > 0) {
                 this.grabCooldown--;
             } else {
-                List<LivingEntity> nearby = this.guardian.level().getEntitiesOfClass(
-                        LivingEntity.class,
-                        new AABB(this.guardian.blockPosition()).inflate(44.0, 56.0, 44.0),
-                        e -> isValidTarget(this.guardian, e));
-                if (!nearby.isEmpty()) {
+                // Prioritize players from farther away (72 blocks horizontal, 84 vertical)
+                List<Player> players = this.guardian.level().getEntitiesOfClass(
+                        Player.class,
+                        new AABB(this.guardian.blockPosition()).inflate(72.0, 84.0, 72.0),
+                        p -> isValidTarget(this.guardian, p));
+                if (!players.isEmpty()) {
+                    this.target = players.stream()
+                            .min(Comparator.comparingDouble(this.guardian::distanceToSqr))
+                            .orElse(null);
+                } else {
+                    List<LivingEntity> nearby = this.guardian.level().getEntitiesOfClass(
+                            LivingEntity.class,
+                            new AABB(this.guardian.blockPosition()).inflate(48.0, 62.0, 48.0),
+                            e -> isValidTarget(this.guardian, e));
                     this.target = nearby.stream()
                             .min(Comparator.comparingDouble(this.guardian::distanceToSqr))
                             .orElse(null);
+                }
+
+                if (this.target != null) {
                     this.swoopTicks = 0;
-                    if (this.target != null) {
-                        this.guardian.playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.4F, 0.9F);
-                    }
+                    // Distinct piercing raptor dive shriek (replaces Ender Dragon growl)
+                    this.guardian.playSound(SoundEvents.FOX_SCREECH, 1.8F, 0.42F);
                 } else {
-                    this.grabCooldown = 80;
+                    this.grabCooldown = 55;
                 }
             }
         }

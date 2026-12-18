@@ -35,9 +35,9 @@
       },
       {
         "type": "buttermod:butter_hog",
-        "weight": 9,
+        "weight": 7,
         "minCount": 1,
-        "maxCount": 3
+        "maxCount": 2
       },
       {
         "type": "buttermod:creamy_coyote",

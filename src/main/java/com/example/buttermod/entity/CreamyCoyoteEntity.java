@@ -53,7 +53,7 @@ public class CreamyCoyoteEntity extends Animal {
                 .add(Attributes.MAX_HEALTH, 18.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
                 .add(Attributes.ATTACK_DAMAGE, 5.0)
-                .add(Attributes.FOLLOW_RANGE, 22.0);
+                .add(Attributes.FOLLOW_RANGE, 14.0);
     }
 
     @Override
@@ -115,6 +115,7 @@ public class CreamyCoyoteEntity extends Animal {
         boolean hit = target.hurt(this.damageSources().mobAttack(this), dmg);
         if (hit && target instanceof Player player) {
             // Bite once in retaliation, then immediately run away!
+            this.playSound(SoundEvents.FOX_BITE, 0.9F, 0.85F);
             this.setTarget(null);
             this.setLastHurtByMob(null);
             this.fleeFromPlayer = player.getUUID();
@@ -139,26 +140,26 @@ public class CreamyCoyoteEntity extends Animal {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.WOLF_AMBIENT;
+        return this.random.nextInt(4) == 0 ? SoundEvents.FOX_SCREECH : SoundEvents.FOX_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.WOLF_HURT;
+        return SoundEvents.FOX_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WOLF_DEATH;
+        return SoundEvents.FOX_DEATH;
     }
 
     @Override
     public float getVoicePitch() {
-        return 1.25F + this.random.nextFloat() * 0.18F;
+        return 0.82F + this.random.nextFloat() * 0.18F;
     }
 
     public static boolean canCoyoteSpawn(EntityType<CreamyCoyoteEntity> type, ServerLevelAccessor level,
-                                         MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         BlockState below = level.getBlockState(pos.below());
         boolean validGround = below.is(ModBlocks.SALTED_BUTTER)
                 || below.is(ModBlocks.HARDENED_SALTED_BUTTER)

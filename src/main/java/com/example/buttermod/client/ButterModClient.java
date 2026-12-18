@@ -224,5 +224,8 @@ public class ButterModClient implements ClientModInitializer {
 
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_LEAVES, RenderType.cutoutMipped());
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_PORTAL, RenderType.translucent());
+
+                BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.CRISPY_SHRUB);
+                ButterRainClient.register();
         }
 }

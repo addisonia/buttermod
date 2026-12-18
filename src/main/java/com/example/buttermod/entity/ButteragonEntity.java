@@ -126,14 +126,16 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!this.level().isClientSide) {
-            int bite = this.getBiteTicks();
-            if (bite > 0) {
-                this.entityData.set(DATA_BITE_TICKS, bite - 1);
-            }
-            LivingEntity target = this.getTarget();
-            if (target != null && (!target.isAlive() || (!target.isInWaterOrBubble() && !target.isPassenger()))) {
-                this.setTarget(null);
+        // Keep Butteragons patrolling beneath the surface (sea surface is Y=63; body
+        // height is 2.3)
+        if (!this.level().isClientSide && this.isInWater()) {
+            double maxSubmergedY = (this.getTarget() != null) ? 58.2 : 56.5;
+            if (this.getY() > maxSubmergedY) {
+                Vec3 vel = this.getDeltaMovement();
+                this.setDeltaMovement(vel.x, Math.min(vel.y, -0.09), vel.z);
+                if (this.getY() > 59.5) {
+                    this.setPos(this.getX(), 59.5, this.getZ());
+                }
             }
         }
     }
@@ -180,7 +182,10 @@ public class ButteragonEntity extends WaterAnimal implements Enemy {
             this.moveRelative(this.getSpeed(), travelVector);
             this.move(MoverType.SELF, this.getDeltaMovement());
             this.setDeltaMovement(this.getDeltaMovement().scale(0.9));
-            if (this.getTarget() == null) {
+            double ceilingY = (this.getTarget() != null) ? 58.0 : 56.2;
+            if (this.getY() > ceilingY) {
+                this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.06, 0.0));
+            } else if (this.getTarget() == null) {
                 this.setDeltaMovement(this.getDeltaMovement().add(0.0, -0.004, 0.0));
             }
         } else {

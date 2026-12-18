@@ -138,6 +138,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.BUTTER_BEAVER_SPAWN_EGG);
 
                         output.accept(ModItems.GOOPY_GECKO_SPAWN_EGG);
+
+                        output.accept(ModBlocks.CREAMY_CACTUS);
+                        output.accept(ModBlocks.CRISPY_SHRUB);
                     })
                     .build());
 

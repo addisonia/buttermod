@@ -7,6 +7,8 @@ import com.example.buttermod.block.ButterSaplingBlock;
 import com.example.buttermod.block.ButterSplashBlock;
 import com.example.buttermod.block.ButtercupBlock;
 import com.example.buttermod.block.ButtergrassBlock;
+import com.example.buttermod.block.CreamyCactusBlock;
+import com.example.buttermod.block.CrispyShrubBlock;
 import com.example.buttermod.block.CushionedButterBlock;
 import com.example.buttermod.block.ExpiredButterLiquidBlock;
 import com.example.buttermod.block.MeltedButterLiquidBlock;
@@ -407,6 +409,25 @@ public final class ModBlocks {
                                                         .noLootTable()
                                                         .liquid()
                                                         .sound(SoundType.EMPTY)));
+
+        public static final Block CREAMY_CACTUS = registerWithItem("creamy_cactus",
+                        new CreamyCactusBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.COLOR_YELLOW)
+                                        .randomTicks()
+                                        .strength(0.4F)
+                                        .sound(SoundType.WOOL)
+                                        .pushReaction(PushReaction.DESTROY)));
+
+        public static final Block CRISPY_SHRUB = registerWithItem("crispy_shrub",
+                        new CrispyShrubBlock(BlockBehaviour.Properties.of()
+                                        .mapColor(MapColor.SAND)
+                                        .replaceable()
+                                        .noCollission()
+                                        .instabreak()
+                                        .sound(SoundType.GRASS)
+                                        .offsetType(BlockBehaviour.OffsetType.XZ)
+                                        .ignitedByLava()
+                                        .pushReaction(PushReaction.DESTROY)));
 
         public static void register() {
         }

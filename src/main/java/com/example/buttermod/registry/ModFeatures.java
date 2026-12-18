@@ -7,6 +7,7 @@ import com.example.buttermod.worldgen.ButterscotchArchFeature;
 import com.example.buttermod.worldgen.CarboniferousButterTreeFeature;
 import com.example.buttermod.worldgen.ColdCreamSurfaceFeature;
 import com.example.buttermod.worldgen.CreamSpireFeature;
+import com.example.buttermod.worldgen.CreamyCactusFeature;
 import com.example.buttermod.worldgen.ExpiredButterPondFeature;
 import com.example.buttermod.worldgen.FloatingButterIslandFeature;
 import com.example.buttermod.worldgen.GiantButterBlockFeature;
@@ -103,6 +104,11 @@ public final class ModFeatures {
                         BuiltInRegistries.FEATURE,
                         ButterMod.id("margarine_mangrove"),
                         new MargarineMangroveFeature(NoneFeatureConfiguration.CODEC));
+
+        public static final Feature<NoneFeatureConfiguration> CREAMY_CACTUS = Registry.register(
+                        BuiltInRegistries.FEATURE,
+                        ButterMod.id("creamy_cactus"),
+                        new CreamyCactusFeature(NoneFeatureConfiguration.CODEC));
 
         public static void register() {
         }

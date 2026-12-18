@@ -1,0 +1,81 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.6,
+  "downfall": 0.0,
+  "creature_spawn_probability": 0.34,
+  "effects": {
+    "sky_color": 16510655,
+    "fog_color": 16773056,
+    "water_color": 15779906,
+    "water_fog_color": 11764770,
+    "grass_color": 14862468,
+    "foliage_color": 13943414,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
+  },
+  "spawners": {
+    "ambient": [
+      {
+        "type": "buttermod:grease_guardian",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "buttermod:salty_snake",
+        "weight": 28,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "buttermod:creamy_coyote",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "buttermod:slippery_scorpion",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "buttermod:ore_condensed_butter",
+      "buttermod:ore_ultra_condensed_butter",
+      "buttermod:ore_carbonized_butter",
+      "buttermod:ore_butter"
+    ],
+    [],
+    [],
+    [
+      "buttermod:creamy_cactus",
+      "buttermod:patch_crispy_shrub"
+    ],
+    [
+      "buttermod:cold_cream_surface"
+    ]
+  ]
+}

@@ -1,10 +1,13 @@
 package com.example.buttermod.worldgen;
 
+import com.example.buttermod.entity.SaltySnakeEntity;
 import com.example.buttermod.registry.ModBlocks;
+import com.example.buttermod.registry.ModEntities;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -33,7 +36,8 @@ public class SaltySpineFeature extends Feature<NoneFeatureConfiguration> {
 
         for (int dx = -checkR; dx <= checkR; dx += checkR) {
             for (int dz = -checkR; dz <= checkR; dz += checkR) {
-                BlockPos sample = findSolidSurface(level, new BlockPos(base.getX() + dx, base.getY() + 4, base.getZ() + dz), 12);
+                BlockPos sample = findSolidSurface(level,
+                        new BlockPos(base.getX() + dx, base.getY() + 4, base.getZ() + dz), 12);
                 if (sample == null || Math.abs(sample.getY() - base.getY()) > 7) {
                     return false;
                 }
@@ -64,11 +68,24 @@ public class SaltySpineFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        if (level.getDifficulty() != Difficulty.PEACEFUL && random.nextFloat() < 0.35F) {
+            BlockPos snakePos = findSolidSurface(level, base.offset(random.nextInt(5) - 2, 4, random.nextInt(5) - 2),
+                    10);
+            if (snakePos != null && level.getBlockState(snakePos.above()).isAir()) {
+                SaltySnakeEntity snake = ModEntities.SALTY_SNAKE.create(level.getLevel());
+                if (snake != null) {
+                    snake.moveTo(snakePos.getX() + 0.5, snakePos.getY() + 1.0, snakePos.getZ() + 0.5,
+                            random.nextFloat() * 360.0F, 0.0F);
+                    level.addFreshEntity(snake);
+                }
+            }
+        }
+
         return true;
     }
 
     private void placeSpine(WorldGenLevel level, RandomSource random, BlockPos base,
-                            int height, double baseRadius, double leanX, double leanZ) {
+            int height, double baseRadius, double leanX, double leanZ) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = -5; y <= height; y++) {
             double progress = Math.max(0.0, (double) y / (double) height);

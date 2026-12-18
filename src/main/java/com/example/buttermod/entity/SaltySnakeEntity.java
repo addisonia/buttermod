@@ -95,7 +95,7 @@ public class SaltySnakeEntity extends Monster {
     }
 
     public static boolean canSnakeSpawn(EntityType<SaltySnakeEntity> type, ServerLevelAccessor level,
-                                        MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+            MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         if (level.getDifficulty() == Difficulty.PEACEFUL) {
             return false;
         }
@@ -103,7 +103,11 @@ public class SaltySnakeEntity extends Monster {
         boolean saltyGround = below.is(ModBlocks.SALTED_BUTTER)
                 || below.is(ModBlocks.HARDENED_SALTED_BUTTER)
                 || below.is(ModBlocks.AGED_SALTED_BUTTER)
-                || below.is(ModBlocks.HARDENED_BUTTER);
-        return saltyGround && level.isEmptyBlock(pos);
+                || below.is(ModBlocks.HARDENED_BUTTER)
+                || below.is(ModBlocks.SOFT_BUTTER)
+                || below.is(ModBlocks.CRACKED_BUTTER)
+                || below.is(ModBlocks.BUTTER_BLOCK)
+                || below.is(ModBlocks.BUTTERSTONE);
+        return saltyGround && level.isEmptyBlock(pos) && level.getFluidState(pos).isEmpty();
     }
 }
