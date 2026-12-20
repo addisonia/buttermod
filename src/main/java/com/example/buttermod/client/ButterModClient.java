@@ -12,6 +12,7 @@ import com.example.buttermod.client.model.ButterOceanFishModel;
 import com.example.buttermod.client.model.ButterSlugModel;
 import com.example.buttermod.client.model.ButteragonModel;
 import com.example.buttermod.client.model.ButterfishModel;
+import com.example.buttermod.client.model.CowonculusModel;
 import com.example.buttermod.client.model.CreamCrowModel;
 import com.example.buttermod.client.model.CreamyCoyoteModel;
 import com.example.buttermod.client.model.CrustyKingModel;
@@ -28,10 +29,14 @@ import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFluids;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import com.example.buttermod.client.model.LardLeechModel;
@@ -41,7 +46,10 @@ import com.example.buttermod.client.model.SlimyStagModel;
 import com.example.buttermod.client.model.SlipperyScorpionModel;
 import com.example.buttermod.client.model.SlipperySlothModel;
 import com.example.buttermod.client.model.StinkySpoonbillModel;
+import com.example.buttermod.network.CowonculusAtmospherePayload;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModMenus;
+
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
@@ -160,12 +168,12 @@ public class ButterModClient implements ClientModInitializer {
                                 SimpleFluidRenderHandler.coloredWater(0x8FA33B));
 
                 FluidRenderHandlerRegistry.INSTANCE.register(
-                ModFluids.BOILING_BUTTER,
-                ModFluids.FLOWING_BOILING_BUTTER,
-                new SimpleFluidRenderHandler(
-                        ButterMod.id("block/boiling_butter_still"),
-                        ButterMod.id("block/boiling_butter_flow"),
-                        0xFFFFFF));
+                                ModFluids.BOILING_BUTTER,
+                                ModFluids.FLOWING_BOILING_BUTTER,
+                                new SimpleFluidRenderHandler(
+                                                ButterMod.id("block/boiling_butter_still"),
+                                                ButterMod.id("block/boiling_butter_flow"),
+                                                0xFFFFFF));
 
                 BlockRenderLayerMap.INSTANCE.putFluids(
                                 RenderType.translucent(),
@@ -233,9 +241,23 @@ public class ButterModClient implements ClientModInitializer {
 
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_LEAVES, RenderType.cutoutMipped());
                 BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BUTTER_PORTAL, RenderType.translucent());
-        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SOGGY_BUTTER, RenderType.translucent());
+                BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SOGGY_BUTTER, RenderType.translucent());
 
                 BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), ModBlocks.CRISPY_SHRUB);
                 ButterRainClient.register();
+
+                MenuScreens.register(ModMenus.SUMMONING_STATION, SummoningStationScreen::new);
+
+                EntityModelLayerRegistry.registerModelLayer(CowonculusModel.LAYER_LOCATION,
+                                CowonculusModel::createBodyLayer);
+                EntityRendererRegistry.register(ModEntities.COWONCULUS, CowonculusRenderer::new);
+                EntityRendererRegistry.register(ModEntities.COWONCULUS_PART, CowonculusPartRenderer::new);
+
+                ClientPlayNetworking.registerGlobalReceiver(CowonculusAtmospherePayload.TYPE,
+                                (payload, context) -> context.client().execute(() -> ClientAtmosphereState
+                                                .applyPacket(payload.skyMode(), payload.butterfog(), payload.shake())));
+
+                ClientTickEvents.END_CLIENT_TICK.register(client -> ClientAtmosphereState.tick());
+                ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientAtmosphereState.reset());
         }
 }

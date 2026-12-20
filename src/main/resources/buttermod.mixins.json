@@ -6,7 +6,8 @@
     "LivingEntityButteredMixin",
     "BoatMeltedButterMixin",
     "LivingEntityEatMixin",
-    "MobCategoryMixin"
+    "MobCategoryMixin",
+    "LevelRandomThreadSafetyMixin"
   ],
   "client": [
     "HeartDiseaseHudMixin"

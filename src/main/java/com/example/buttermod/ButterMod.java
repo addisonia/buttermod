@@ -2,6 +2,7 @@ package com.example.buttermod;
 
 import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.block.ButterPortalHelper;
+import com.example.buttermod.network.CowonculusAtmospherePayload;
 import com.example.buttermod.registry.ModArmorMaterials;
 import com.example.buttermod.registry.ModBlockEntities;
 import com.example.buttermod.registry.ModBlocks;
@@ -12,11 +13,13 @@ import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModFeatures;
 import com.example.buttermod.registry.ModFluids;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModMenus;
 import com.example.buttermod.registry.ModStructures;
 import com.example.buttermod.util.ButterHealthEvents;
 import com.example.buttermod.registry.ButterCommands;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +28,7 @@ import com.example.buttermod.util.ButterInteractions;
 import com.example.buttermod.util.ModAdvancements;
 
 import com.example.buttermod.util.ButterWeatherEvents;
+import com.example.buttermod.util.CowonculusEvents;
 
 public class ButterMod implements ModInitializer {
     public static final String MOD_ID = "buttermod";
@@ -55,6 +59,11 @@ public class ButterMod implements ModInitializer {
         ButterHealthEvents.register();
         ButterCommands.register();
         ButterWeatherEvents.register();
+        PayloadTypeRegistry.playS2C().register(
+                CowonculusAtmospherePayload.TYPE,
+                CowonculusAtmospherePayload.STREAM_CODEC);
+        ModMenus.register();
+        CowonculusEvents.register();
 
         LOGGER.info("Loaded Butter Mod!");
     }

@@ -1,12 +1,11 @@
 package com.example.buttermod.entity;
 
-import com.example.buttermod.registry.ModSounds;
-import com.example.buttermod.item.ButterboyCompassItem;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
 import com.example.buttermod.util.ButterWorldData;
 import com.example.buttermod.util.ButteryMapHelper;
+import com.example.buttermod.util.CowonculusWorldData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -37,6 +36,7 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.Merchant;
 import net.minecraft.world.item.trading.MerchantOffer;
@@ -49,16 +49,20 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class ButterBoyEntity extends PathfinderMob implements Merchant {
-    private static final EntityDataAccessor<Boolean> DATA_TRADED =
-            SynchedEntityData.defineId(ButterBoyEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_TRADED = SynchedEntityData.defineId(ButterBoyEntity.class,
+            EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_WAITING_AT_PEAK = SynchedEntityData
+            .defineId(ButterBoyEntity.class, EntityDataSerializers.BOOLEAN);
 
+    @Nullable
+    private BlockPos peakPos;
     @Nullable
     private Player tradingPlayer;
     private MerchantOffers offers = new MerchantOffers();
-    private boolean offersInitialized = false;
 
     public ButterBoyEntity(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -74,6 +78,7 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_TRADED, false);
+        builder.define(DATA_WAITING_AT_PEAK, false);
     }
 
     public boolean hasTraded() {
@@ -84,13 +89,55 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         this.entityData.set(DATA_TRADED, traded);
     }
 
+    public boolean isWaitingAtPeak() {
+        return this.entityData.get(DATA_WAITING_AT_PEAK);
+    }
+
+    public void setWaitingAtPeak(boolean waiting, @Nullable BlockPos pos) {
+        this.entityData.set(DATA_WAITING_AT_PEAK, waiting);
+        this.peakPos = waiting ? pos : null;
+        if (waiting) {
+            this.getNavigation().stop();
+        }
+    }
+
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new FollowUntilTradedGoal(this));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 10.0F));
-        this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(1, new StayAtPeakGoal(this));
+        this.goalSelector.addGoal(2, new FollowUntilTradedGoal(this));
+        this.goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.8) {
+            @Override
+            public boolean canUse() {
+                return !ButterBoyEntity.this.isWaitingAtPeak()
+                        && ButterBoyEntity.this.tradingPlayer == null
+                        && super.canUse();
+            }
+        });
+        this.goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 12.0F));
+        this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        // Subtle vertical golden sparkle while waiting on the peak so the player can
+        // spot him
+        if (!this.level().isClientSide && this.isWaitingAtPeak() && this.tickCount % 6 == 0
+                && this.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(
+                    ParticleTypes.END_ROD,
+                    this.getX(), this.getY() + 2.2, this.getZ(),
+                    2, 0.25, 2.5, 0.25, 0.02);
+        }
+        // Keep Butterboy Compass synced while alive
+        if (!this.level().isClientSide && this.tickCount % 40 == 0
+                && this.level() instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
+            try {
+                ButterWorldData.get(serverLevel.getServer()).updateButterBoyPos(this.blockPosition());
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     @Override
@@ -98,75 +145,67 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         return false;
     }
 
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        // Publish live coordinates so every Butterboy Compass tracks Butter Boy
-        if (!this.level().isClientSide && this.tickCount % 10 == 0 && this.level().getServer() != null) {
-            ButterWorldData.get(this.level().getServer()).updateButterBoyPos(this.blockPosition());
-        }
-    }
+    private void rebuildOffers(ServerLevel serverLevel) {
+        MerchantOffers list = new MerchantOffers();
 
-    private void ensureOffers(ServerLevel serverLevel) {
-        if (this.offersInitialized && !this.offers.isEmpty()) {
-            return;
-        }
-        MerchantOffers built = new MerchantOffers();
-
-        // 5 Butter Gems or 5 Greasy Gems -> Buttery Map to Mr. Butterman
+        // Classic Buttery Map trades
         ItemStack map = ButteryMapHelper.createButteryMap(serverLevel, this.blockPosition());
         if (!map.isEmpty()) {
-            built.add(new MerchantOffer(
-                    new ItemCost(ModItems.BUTTER_GEM, 5),
-                    map.copy(), 12, 5, 0.05F));
-            built.add(new MerchantOffer(
+            list.add(new MerchantOffer(
+                    new ItemCost(ModBlocks.BUTTER_ORE.asItem(), 5),
+                    Optional.empty(),
+                    map.copy(),
+                    8, 5, 0.05F));
+            list.add(new MerchantOffer(
                     new ItemCost(ModItems.GREASY_GEM, 5),
-                    map.copy(), 12, 5, 0.05F));
+                    Optional.empty(),
+                    map.copy(),
+                    8, 5, 0.05F));
         }
 
-        // 8 Butter Gems or 8 Greasy Gems -> Greasy Saddle (NOT Butter Ores!)
-        built.add(new MerchantOffer(
-                new ItemCost(ModItems.BUTTER_GEM, 8),
-                new ItemStack(ModItems.GREASY_SADDLE), 12, 5, 0.05F));
-        built.add(new MerchantOffer(
-                new ItemCost(ModItems.GREASY_GEM, 8),
-                new ItemStack(ModItems.GREASY_SADDLE), 12, 5, 0.05F));
+        // New post-Mr. Butterman Summoning Station trades (20 Butter Gems OR 20 Greasy
+        // Gems + 8 Iron Ingots)
+        if (serverLevel.getServer() != null
+                && CowonculusWorldData.get(serverLevel.getServer()).isMrButtermanDefeated()) {
+            list.add(new MerchantOffer(
+                    new ItemCost(ModItems.BUTTER_GEM, 20),
+                    Optional.of(new ItemCost(Items.IRON_INGOT, 8)),
+                    new ItemStack(ModBlocks.SUMMONING_STATION),
+                    4, 20, 0.05F));
+            list.add(new MerchantOffer(
+                    new ItemCost(ModItems.GREASY_GEM, 20),
+                    Optional.of(new ItemCost(Items.IRON_INGOT, 8)),
+                    new ItemStack(ModBlocks.SUMMONING_STATION),
+                    4, 20, 0.05F));
+        }
 
-        this.offers = built;
-        this.offersInitialized = true;
+        this.offers = list;
     }
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand != InteractionHand.MAIN_HAND || !this.isAlive() || this.tradingPlayer != null) {
+        if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
         }
         if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel) {
-            this.setHasTraded(true);
-
-            // Give each player a Butterboy Compass the very first time they interact with Butter Boy
-            if (serverLevel.getServer() != null) {
-                ButterWorldData data = ButterWorldData.get(serverLevel.getServer());
-                data.updateButterBoyPos(this.blockPosition());
-                if (data.markReceivedCompass(player.getUUID())) {
-                    ItemStack compass = new ItemStack(ModItems.BUTTERBOY_COMPASS);
-                    ButterboyCompassItem.updateTarget(compass, this.blockPosition());
-                    if (!player.getInventory().add(compass)) {
-                        player.drop(compass, false);
-                    }
-                    player.displayClientMessage(
-                            Component.literal("Here! take this so that you can always find me.")
-                                    .withStyle(ChatFormatting.GOLD),
-                            false);
-                }
+            // Release peak-hold the moment the player right-clicks him
+            if (this.isWaitingAtPeak()) {
+                this.setWaitingAtPeak(false, null);
+                player.displayClientMessage(
+                        Component.literal("Butter Boy: He is gone... yet something older stirs. Take the Station.")
+                                .withStyle(ChatFormatting.GOLD),
+                        false);
             }
-
-            ensureOffers(serverLevel);
+            this.setHasTraded(true);
+            this.rebuildOffers(serverLevel);
             this.setTradingPlayer(player);
             this.openTradingScreen(player, this.getDisplayName(), 1);
+            return InteractionResult.CONSUME;
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
+
+    // --- Merchant Implementation ---
 
     @Override
     public void setTradingPlayer(@Nullable Player tradingPlayer) {
@@ -181,9 +220,6 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
 
     @Override
     public MerchantOffers getOffers() {
-        if (this.level() instanceof ServerLevel serverLevel) {
-            ensureOffers(serverLevel);
-        }
         return this.offers;
     }
 
@@ -195,18 +231,16 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
     @Override
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
-        this.ambientSoundTime = -this.getAmbientSoundInterval();
-        this.playSound(SoundEvents.VILLAGER_YES, 1.0F, this.getVoicePitch());
-        if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(
-                    ParticleTypes.HAPPY_VILLAGER,
-                    this.getX(), this.getY() + 0.8, this.getZ(),
-                    10, 0.35, 0.35, 0.35, 0.05);
-        }
+        this.setHasTraded(true);
+        this.playSound(SoundEvents.VILLAGER_YES, 1.0F, 1.35F);
     }
 
     @Override
-    public void notifyTradeUpdated(ItemStack stack) {}
+    public void notifyTradeUpdated(ItemStack stack) {
+        if (!this.level().isClientSide && !stack.isEmpty()) {
+            this.playSound(SoundEvents.VILLAGER_TRADE, 0.85F, 1.35F);
+        }
+    }
 
     @Override
     public int getVillagerXp() {
@@ -214,7 +248,8 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
     }
 
     @Override
-    public void overrideXp(int xp) {}
+    public void overrideXp(int xp) {
+    }
 
     @Override
     public boolean showProgressBar() {
@@ -231,13 +266,15 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         return this.level().isClientSide;
     }
 
+    // --- Vengeance Wave on Death (Preserved) ---
+
     @Override
     public void die(DamageSource damageSource) {
-        this.setTradingPlayer(null);
         super.die(damageSource);
-        if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel && serverLevel.getServer() != null) {
+        this.setTradingPlayer(null);
+        if (!this.level().isClientSide && this.level() instanceof ServerLevel serverLevel
+                && serverLevel.getServer() != null) {
             BlockPos deathPos = this.blockPosition();
-
             Component title = Component.literal("The Butterworld Remembers...")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
             for (ServerPlayer sp : serverLevel.players()) {
@@ -263,7 +300,7 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
 
                 GreasyWormEntity worm = ModEntities.GREASY_WORM.create(serverLevel);
                 if (worm != null) {
-                    worm.moveTo(wx + 0.5, wy + 0.15, wz + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
+                    worm.moveTo(wx + 0.5, wy - 0.5, wz + 0.5, this.random.nextFloat() * 360.0F, 0.0F);
                     worm.setDeltaMovement(0.0, 0.58, 0.0);
                     worm.startEmerging();
                     worm.setPersistenceRequired();
@@ -287,32 +324,73 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
     public void addAdditionalSaveData(CompoundTag compound) {
         super.addAdditionalSaveData(compound);
         compound.putBoolean("HasTraded", this.hasTraded());
+        compound.putBoolean("WaitingAtPeak", this.isWaitingAtPeak());
+        if (this.peakPos != null) {
+            compound.putInt("PeakX", this.peakPos.getX());
+            compound.putInt("PeakY", this.peakPos.getY());
+            compound.putInt("PeakZ", this.peakPos.getZ());
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compound) {
         super.readAdditionalSaveData(compound);
         this.setHasTraded(compound.getBoolean("HasTraded"));
+        boolean waiting = compound.getBoolean("WaitingAtPeak");
+        BlockPos pos = compound.contains("PeakX")
+                ? new BlockPos(compound.getInt("PeakX"), compound.getInt("PeakY"), compound.getInt("PeakZ"))
+                : null;
+        this.setWaitingAtPeak(waiting, pos);
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return ModSounds.BUTTER_BOY_AMBIENT;
+        return SoundEvents.VILLAGER_AMBIENT;
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return ModSounds.BUTTER_BOY_HURT;
+        return SoundEvents.VILLAGER_HURT;
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return ModSounds.BUTTER_BOY_DEATH;
+        return SoundEvents.VILLAGER_DEATH;
     }
 
     @Override
     public float getVoicePitch() {
         return 1.45F + this.random.nextFloat() * 0.15F;
+    }
+
+    private static class StayAtPeakGoal extends Goal {
+        private final ButterBoyEntity boy;
+
+        public StayAtPeakGoal(ButterBoyEntity boy) {
+            this.boy = boy;
+            this.setFlags(EnumSet.of(Flag.MOVE, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.boy.isWaitingAtPeak();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.boy.isWaitingAtPeak();
+        }
+
+        @Override
+        public void tick() {
+            this.boy.getNavigation().stop();
+            this.boy.setDeltaMovement(0.0, Math.min(0.0, this.boy.getDeltaMovement().y), 0.0);
+            if (this.boy.peakPos != null && this.boy.distanceToSqr(
+                    this.boy.peakPos.getX() + 0.5, this.boy.peakPos.getY(), this.boy.peakPos.getZ() + 0.5) > 9.0) {
+                this.boy.teleportTo(this.boy.peakPos.getX() + 0.5, this.boy.peakPos.getY(),
+                        this.boy.peakPos.getZ() + 0.5);
+            }
+        }
     }
 
     private static class FollowUntilTradedGoal extends Goal {
@@ -327,7 +405,7 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
 
         @Override
         public boolean canUse() {
-            if (this.boy.hasTraded() || this.boy.getTradingPlayer() != null) {
+            if (this.boy.hasTraded() || this.boy.isWaitingAtPeak() || this.boy.tradingPlayer != null) {
                 return false;
             }
             this.targetPlayer = this.boy.level().getNearestPlayer(this.boy, 28.0);
@@ -337,7 +415,8 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
         @Override
         public boolean canContinueToUse() {
             return !this.boy.hasTraded()
-                    && this.boy.getTradingPlayer() == null
+                    && !this.boy.isWaitingAtPeak()
+                    && this.boy.tradingPlayer == null
                     && this.targetPlayer != null
                     && this.targetPlayer.isAlive()
                     && this.boy.distanceToSqr(this.targetPlayer) <= 32.0 * 32.0;
@@ -345,12 +424,10 @@ public class ButterBoyEntity extends PathfinderMob implements Merchant {
 
         @Override
         public void tick() {
-            if (this.targetPlayer == null) {
+            if (this.targetPlayer == null)
                 return;
-            }
             this.boy.getLookControl().setLookAt(this.targetPlayer, 30.0F, 30.0F);
-            double distSqr = this.boy.distanceToSqr(this.targetPlayer);
-            if (distSqr > 9.0) {
+            if (this.boy.distanceToSqr(this.targetPlayer) > 9.0) {
                 this.boy.getNavigation().moveTo(this.targetPlayer, 1.15);
             } else {
                 this.boy.getNavigation().stop();

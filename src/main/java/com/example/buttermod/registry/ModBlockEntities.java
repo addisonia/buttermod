@@ -1,5 +1,6 @@
 package com.example.buttermod.registry;
 
+import com.example.buttermod.block.SummoningStationBlockEntity;
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.block.MilkCauldronBlockEntity;
 import net.minecraft.core.Registry;
@@ -12,7 +13,14 @@ public final class ModBlockEntities {
             ButterMod.id("milk_cauldron"),
             BlockEntityType.Builder.of(MilkCauldronBlockEntity::new, ModBlocks.MILK_CAULDRON).build(null));
 
-    public static void register() {}
+    public static final BlockEntityType<SummoningStationBlockEntity> SUMMONING_STATION = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE,
+            ButterMod.id("summoning_station"),
+            BlockEntityType.Builder.of(SummoningStationBlockEntity::new, ModBlocks.SUMMONING_STATION).build(null));
 
-    private ModBlockEntities() {}
+    public static void register() {
+    }
+
+    private ModBlockEntities() {
+    }
 }

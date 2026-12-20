@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "buttermod:summoning_station"
+    },
+    "title": {
+      "translate": "advancement.buttermod.prometheus.title"
+    },
+    "description": {
+      "translate": "advancement.buttermod.prometheus.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.block.SoggyButterBlock;
+import com.example.buttermod.block.SummoningStationBlock;
 import com.example.buttermod.ButterMod;
 import com.example.buttermod.block.BoilingButterLiquidBlock;
 import com.example.buttermod.block.ButterLeavesBlock;
@@ -438,13 +439,26 @@ public final class ModBlocks {
                                         .speedFactor(0.85F)
                                         .friction(0.72F)
                                         .noOcclusion()
-                    .sound(SoundType.HONEY_BLOCK)));
+                                        .sound(SoundType.HONEY_BLOCK)));
 
         public static final LiquidBlock BOILING_BUTTER = registerWithoutItem("boiling_butter",
                         new BoilingButterLiquidBlock(ModFluids.BOILING_BUTTER,
                                         BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
                                                         .mapColor(MapColor.COLOR_ORANGE)
                                                         .lightLevel(state -> 15)));
+
+        public static final Block BUTTER_GEM_BLOCK = registerWithItem("butter_gem_block",
+                        new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)
+                                        .mapColor(MapColor.GOLD)
+                                        .strength(5.0F, 6.0F)
+                                        .requiresCorrectToolForDrops()));
+
+        public static final Block SUMMONING_STATION = registerWithItem("summoning_station",
+                        new SummoningStationBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN)
+                                        .mapColor(MapColor.COLOR_PURPLE)
+                                        .strength(8.0F, 1200.0F)
+                                        .requiresCorrectToolForDrops()
+                                        .lightLevel(state -> state.getValue(SummoningStationBlock.ACTIVE) ? 15 : 0)));
 
         public static void register() {
         }

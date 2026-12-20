@@ -298,5 +298,20 @@
   "subtitles.buttermod.entity.mr_butterman.death": "Mr. Butterman melts",
   "block.buttermod.soggy_butter": "Soggy Butter",
   "block.buttermod.boiling_butter": "Boiling Butter",
-  "item.buttermod.boiling_butter_bucket": "Bucket of Boiling Butter"
+  "item.buttermod.boiling_butter_bucket": "Bucket of Boiling Butter",
+  "block.buttermod.butter_gem_block": "Block of Butter Gem",
+  "block.buttermod.summoning_station": "Summoning Station",
+  "container.buttermod.summoning_station": "Summoning Station",
+  "item.buttermod.decaying_heart": "Decaying Heart",
+  "item.buttermod.synthetic_slime": "Synthetic Slime",
+  "item.buttermod.otters_eye": "Otter's Eye",
+  "item.buttermod.cowonculus_spawn_egg": "Cowonculus Spawn Egg",
+  "entity.buttermod.cowonculus": "The Cowonculus",
+  "entity.buttermod.cowonculus_part": "The Cowonculus",
+  "advancement.buttermod.prometheus.title": "Prometheus",
+  "advancement.buttermod.prometheus.description": "Awaken the Summoning Station with all five forbidden offerings.",
+  "advancement.buttermod.lactose_intolerable.title": "Lactose Intolerable",
+  "advancement.buttermod.lactose_intolerable.description": "Slay the Cowonculus, the final corrupted horror of the Butter Dimension.",
+  "death.attack.cowonculus_stomp": "%1$s was flattened into butter by the Cowonculus",
+  "death.attack.cowonculus_beam": "%1$s was vaporized by the Cowonculus's corrupted butter beam"
 }

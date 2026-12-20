@@ -1,6 +1,7 @@
 package com.example.buttermod.registry;
 
 import com.example.buttermod.ButterMod;
+import com.example.buttermod.block.SummoningStationBlockEntity;
 import com.example.buttermod.entity.ButterBearEntity;
 import com.example.buttermod.entity.ButterBeaverEntity;
 import com.example.buttermod.entity.ButterBoatEntity;
@@ -15,6 +16,8 @@ import com.example.buttermod.entity.ButteragonEntity;
 import com.example.buttermod.entity.ButterbeeEntity;
 import com.example.buttermod.entity.ButterfishEntity;
 import com.example.buttermod.entity.ButteryBatEntity;
+import com.example.buttermod.entity.CowonculusEntity;
+import com.example.buttermod.entity.CowonculusPartEntity;
 import com.example.buttermod.entity.CreamCowEntity;
 import com.example.buttermod.entity.CreamCrowEntity;
 import com.example.buttermod.entity.CreamyCoyoteEntity;
@@ -44,6 +47,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class ModEntities {
@@ -362,6 +366,31 @@ public final class ModEntities {
                                         .clientTrackingRange(8)
                                         .build(ButterMod.id("goopy_gecko").toString()));
 
+        public static final BlockEntityType<SummoningStationBlockEntity> SUMMONING_STATION = Registry.register(
+                        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                        ButterMod.id("summoning_station"),
+                        BlockEntityType.Builder.of(SummoningStationBlockEntity::new, ModBlocks.SUMMONING_STATION)
+                                        .build(null));
+
+        public static final EntityType<CowonculusEntity> COWONCULUS = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("cowonculus"),
+                        EntityType.Builder.of(CowonculusEntity::new, MobCategory.MONSTER)
+                                        .sized(24.0F, 24.0F)
+                                        .eyeHeight(122.0F)
+                                        .clientTrackingRange(32)
+                                        .fireImmune()
+                                        .build(ButterMod.id("cowonculus").toString()));
+
+        public static final EntityType<CowonculusPartEntity> COWONCULUS_PART = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("cowonculus_part"),
+                        EntityType.Builder.of(CowonculusPartEntity::new, MobCategory.MISC)
+                                        .sized(16.0F, 16.0F)
+                                        .clientTrackingRange(32)
+                                        .fireImmune()
+                                        .build(ButterMod.id("cowonculus_part").toString()));
+
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(CREAM_COW, CreamCowEntity.createAttributes());
@@ -395,6 +424,7 @@ public final class ModEntities {
                 FabricDefaultAttributeRegistry.register(STINKY_SPOONBILL, StinkySpoonbillEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(BUTTER_BEAVER, ButterBeaverEntity.createAttributes());
                 FabricDefaultAttributeRegistry.register(GOOPY_GECKO, GoopyGeckoEntity.createAttributes());
+                FabricDefaultAttributeRegistry.register(COWONCULUS, CowonculusEntity.createAttributes());
 
                 SpawnPlacements.register(
                                 GOOPY_GECKO,

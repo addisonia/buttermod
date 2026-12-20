@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "buttermod:block/summoning_station_top",
+    "side": "buttermod:block/summoning_station_side",
+    "bottom": "buttermod:block/summoning_station_bottom"
+  }
+}

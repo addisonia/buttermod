@@ -1,72 +1,164 @@
 # Butter Mod (`buttermod`)
 
-A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 18-biome dairy realm featuring towering whipped-cream cliffs, Avatar-style floating islands, simmering hot-cream springs, salted butter deserts, frozen heavy-cream rivers, fetid expired-butter swamps, golden **Buttery Rain**, floating **Soggy Butter** ocean sheets, **Boiling Butter** caves, and a pitch-dark abyssal sea ruled by the 1,000 HP **Crusty King**, alongside the missile-firing **Mr. Butterman** boss, rideable **Butter Hogs** and **Slimy Stags**, 6-surface climbing **Goopy Geckos**, custom animal subtitles, health/nutrition mechanics, 20+ advancements, and over 30 custom mobs.
+A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an **18-biome** dairy realm spanning golden plains, freezing Cold Cream tundras, Expired Butter swamps, Salted Butter deserts, terraced Hot Creams springs, floating sky islands, Boiling Butter caverns, temple-crowned Butter Mountains ruled by **Mr. Butterman**, a pitch-dark abyss ruled by the **Crusty King**, and an apocalyptic endgame summoning ritual that awakens the 200-block **Cowonculus**.
 
 ---
 
 ## Getting Started (Survival Guide)
 
 ### 1. Churning Butter in a Cauldron
-1. Right-click an empty **Cauldron** with a **Milk Bucket** or **Whole Milk Bucket** to fill a **Milk Cauldron**.
-2. Leave it **indoors, in shade, at night, or in rain** for **60 seconds** -> churns into a **Butter Cauldron**.
-   * *Warning:* Leaving a Milk Cauldron in **direct daytime sunlight** for 60 seconds turns it into a **Spoiled Milk Cauldron**.
-3. Scoop with an empty **Bucket** for a **Bucket of Butter**, craft into **4 Sticks of Butter**, then craft **9 Sticks of Butter** into a **Block of Butter**.
+1. Right-click an empty **Cauldron** with a **Milk Bucket** or **Bucket of Whole Milk** to fill a **Milk Cauldron**.
+2. Leave it **indoors, in shade, at night, or in rain** for **60 seconds** -> it churns into a **Butter Cauldron**. Scoop with an empty Bucket for a **Bucket of Butter** (`Fine Wine`), then craft into **4 Sticks of Butter**.
+3. Leave it in **direct daytime sunlight** for **60 seconds** -> it turns into a **Spoiled Milk Cauldron** (`Not Fine Wine`, drinkable with Nausea & Poison).
+4. Craft **9 Sticks of Butter** into a **Block of Butter** (or **4 Sticks of Butter** <-> **1 Soft Butter**).
 
-### 2. Entering the Butter Dimension
-1. Build a Nether-style portal frame out of **Blocks of Butter** (minimum 4x5 outer / 2x3 interior).
-2. Right-click inside the frame with a **Milk Bucket** to ignite the **Butter Portal**.
-3. On first arrival, **Butter Boy** spawns nearby, gifts a live **Butterboy Compass**, and trades a **Buttery Map** leading to a rare **Butter Temple**.
+### 2. Entering the Butter Dimension & Butter Boy
+1. Build a Nether-style frame out of **Blocks of Butter** (minimum 4x5 outer / 2x3 interior, up to 21x21 interior) and right-click inside with a **Milk Bucket** or **Bucket of Whole Milk** to ignite the **Butter Portal**.
+2. Step through to unlock **`Big Dairy`**. On first entry, the half-height **Butter Boy** spawns nearby, follows you until spoken to, and gifts you a rotating **Butterboy Compass**.
+3. **Butter Boy Trades:**
+   * **5 Butter Gems** or **5 Greasy Gems** -> **Buttery Map** (locates **Mr. Butterman's Butter Temple**).
+   * **8 Butter Gems** or **8 Greasy Gems** -> **Greasy Saddle** (equips onto a **Butter Hog** for 2-player riding).
+   * **20 Butter Gems** or **20 Greasy Gems** + **8 Iron Ingots** *(unlocked after defeating Mr. Butterman)* -> **Summoning Station**.
+4. *Warning:* Killing Butter Boy flashes **`"The Butterworld Remembers..."`** and summons **7 Giant Greasy Worms** cleanly on the surface (8 dmg/hit). Butter Boy respawns once all 7 worms are slain or nearby players fall.
+5. *Sleeping:* Lying in a bed inside the Butter Dimension lets you rest briefly before waking up nauseous (`Rested And Weary`).
+
+---
+
+## Endgame Boss Ritual: Awakening The Cowonculus
+
+1. **Defeat Mr. Butterman:** **20 seconds** after killing Mr. Butterman, chat displays *`"The Butterboy calls..."`*, followed a few seconds later by **`"Find the Butterboy"`**. If Butter Boy is more than **100 blocks** away, he teleports to the **highest point within a 200-block radius** and waits there (marked with golden particles) until you right-click him.
+2. **Acquire the Summoning Station:** Trade **20 Butter Gems** (or **20 Greasy Gems**) + **8 Iron Ingots** with Butter Boy.
+3. **Build the Altar:** Craft **9 Butter Gems** into a **Block of Butter Gem**, lay down a **3x3 platform of Butter Gem Blocks**, and place the **Summoning Station** on top of the center.
+4. **Gather the 5 Forbidden Offerings:**
+   * **Decaying Heart** — dropped by the **Crusty King**
+   * **Butter Beacon** — dropped by **Mr. Butterman**
+   * **Synthetic Slime** — dropped by the **Mega Slimer**
+   * **64 Blocks of Butter** (full stack)
+   * **Otter's Eye** — **7%** drop chance from **Oily Otters**
+5. **Trigger the Ritual:** Insert all 5 inputs into the Summoning Station GUI:
+   * Immediately consumes the offerings and grants **`Prometheus`**.
+   * **4 seconds later:** the ground trembles, the sky darkens, a whirring sound ramps up, the station glows, and dark-red chat announces **`"This Machine Is There To Please"`**.
+   * **After 12 seconds of powering up:** the station goes dark, the sky shifts purple, and **6 seconds** of silence follow.
+   * **Emergence:** A loud, distorted low **`"MOOOO"`** erupts, **Butterfog** rolls across the horizon, and **The Cowonculus** marches toward you from beyond render distance.
+6. **Slay The Cowonculus** (**2,000 HP**, ~200 blocks tall/wide with 11 cow-shaped hitboxes) to earn the grand challenge advancement **`Lactose Intolerable`**.
+
+---
+
+## Cholesterol, Heart Disease I–V & Type 2 Diabetes
+
+* **Butter Eating Streak:** Eating Sticks or Bottles of Butter back-to-back triggers escalating Nausea (**2 -> 30%**, **3 -> 50%**, **4 -> 70%**, **5+ -> 85%**).
+* **Deep-Fried Foods:** Frying any raw or cooked meat/fish in **Hot Cream** yields Deep-Fried food restoring **3 hunger and 0 saturation**.
+* **Heart Disease I–V (`Who Needs Nutrition Anyways??`, `Cholesterol`, `Obesity`):** Eating excess deep-fried food / butter within a rolling window inflicts permanent **Heart Disease** (continuously shaking HUD hearts, escalating Slowness, and per-minute armor-bypassing stroke damage rolls). Reaching **Heart Disease IV–V** unlocks **`Obesity`**; dying to a stroke prints `<player> had a stroke`, clears Heart Disease, and unlocks **`Cholesterol`**.
+* **Type 2 Diabetes (`Sweet Tooth`):** Overindulging in sweet dairy foods (Ice Cream, Butterscotch, Whipped Cream) triggers **Type 2 Diabetes** and unlocks **`Sweet Tooth`**.
 
 ---
 
 ## Biomes (18 Total)
 
-| Biome | ID | Terrain & Highlights | Key Wildlife |
+| Biome | ID | Terrain & Highlights | Notable Wildlife / Bosses |
 | :--- | :--- | :--- | :--- |
-| **Butter Bay** | `buttermod:butter_bay` | Golden butter plains with Melted Butter lakes and Buttercrunch shores. | 12-variant **Butterfish**, **Butter Slugs**, **Butter Hogs**, solo **Creamy Coyotes** |
-| **Butter Flats** | `buttermod:butter_flats` | Sweeping golden flats pierced by tilted giant Blocks of Butter. | **Cream Cows**, **Butter Hogs**, **Fatty Falcons** |
-| **Margarine Meadows** | `buttermod:margarine_meadows` | Rolling Margarine Turf hills, 3-5 block **Buttergrass**, **Buttercups**, and floating pollen. | **Butterbees**, **Cream Cows**, **Butter Hogs**, **Butter Slugs**, **Cream Crows** |
-| **Forested Fields** | `buttermod:forested_fields` | Wide meadows dotted with towering golden-leaved dripping **Butter Trees**; occasional **Buttery Rain**. | **Goopy Geckos**, **Slippery Sloths**, **Small Slimers**, **Butter Hogs**, **Cream Crows** |
-| **Slop Swamp** | `buttermod:slop_swamp` | Fetid marsh of **Moldy Butter**, **Slimy Shrubs**, **Margarine Mangroves**, **Expired Butter** ponds, and frequent **Buttery Rain**. | Flocking **Stinky Spoonbills**, **Butter Beavers**, **Goopy Geckos**, **Butter Slugs**, **Frogs** |
-| **Creamy Cliffs** | `buttermod:creamy_cliffs` | Sharp jagged mountains, fluted **Cream Spires**, **Whipped Cream** caps, and high-altitude **Whole Milk** streams. | Rare **Slimy Stags**, **Fatty Falcons**, **Cream Crows** |
-| **Butter Mountain** | `buttermod:butter_mountain` | Massive alpine peaks; select lofty summits host the rare **Butter Temple**. | **Mr. Butterman** *(Boss)*, rare **Grease Guardians**, **Cream Crows**, **Fatty Falcons** |
-| **Salty Spines** | `buttermod:salty_spines` | Arid crystalline badlands with angled **Salted / Hardened Salted / Aged Salted Butter** spires. | **Salty Snakes**, **Slippery Scorpions**, **Creamy Coyotes**, rare **Grease Guardians** |
-| **Salted Butter Flats** | `buttermod:salted_butter_flats` | Flatter salted-butter desert with **Crispy Shrubs** and **Creamy Cacti** (harmless — applies **Buttered**!). | **Salty Snakes**, **Slippery Scorpions**, **Creamy Coyotes**, rare **Grease Guardians** |
-| **Hot Creams** | `buttermod:hot_creams` | Geothermal highlands with simmering **Hot Cream** springs (deep-fries thrown foods; 0.5 hearts / 20s burn). | **Cream Crows** |
-| **Floaters** | `buttermod:floaters` | Avatar/Aether floating butter islands with Melted Butter waterfalls; occasional **Buttery Rain**. | **Butter Bouncers** (35-block sky leaps), **Butter Bears** |
-| **Cold Cream** | `buttermod:cold_cream` | Frosty **Frozen Butter** & feathered **Whipped Cream** snowfields, continuous **Heavy Cream** rivers blending into the sea, **Ice Cream** mounds, and **Butterscotch Arches**. | **Slimy Stags** (5 coats incl. 1/100 **Giant Velvet Antler**), **Oily Otters** |
-| **The Big Stick** | `buttermod:the_big_stick` | Flat butter expanse surrounding a colossal 15x15 vertical **Stick of Butter** monument. | **Cream Cows**, **Butter Slugs** |
-| **Shallow Butter Sea** | `buttermod:shallow_butter_sea` | Coastal transition sea with low **Soft Butter** islands and drifting **Soggy Butter** sheets. | **Butterfish**, **Butter Ocean Fish**, **Slimy Fish** |
-| **Butter Sea** | `buttermod:butter_sea` | Golden Melted Butter ocean dotted with drifting **Soggy Butter** sheets over Soft Butter seabeds. | 5-variant **Butter Ocean Fish**, **Butterfish**, **Slimy Fish** |
-| **Deep Butter Sea** | `buttermod:deep_butter_sea` | Murky deep golden ocean over Butterstone. | Submerged **Butteragons**, **Butter Ocean Fish**, **Slimy Fish** |
-| **Dark Butter Sea** | `buttermod:dark_butter_sea` | Pitch-dark brown abyss plunging to **`Y = -30`** over Carbonized Butter. | **Crusty King** *(Boss)*, **Butteragons**, **Butter Ocean Fish**, **Slimy Fish** |
-| **Butter Caves** | `buttermod:butter_caves` | Underground caverns below all biomes with deep butter strata and glowing **Boiling Butter** pools (replaces cave lava). | **Butter Bugs**, **Large & Mega Slimers**, **Lard Leeches**, **Buttery Bats**, **Slippery Spiders** |
+| **Butter Bay** | `buttermod:butter_bay` | Golden plains of Hardened, Soft, and Cracked Butter with low-elevation **Melted Butter** lakes & rivers. | **Butterfish** (12 variants), **Butter Hogs**, **Butter Slugs**, **Fatty Falcons** |
+| **Butter Flats** | `buttermod:butter_flats` | Sweeping golden flats pierced by massive tilted **Blocks of Butter**. | **Butter Hogs**, **Cream Cows** |
+| **Margarine Meadows** | `buttermod:margarine_meadows` | Rolling hills of Margarine Turf, tall **Buttergrass**, **Buttercups**, and high-elevation **Whole Milk Ponds**. | **Butterbees**, **Cream Cows**, **Butter Hogs**, **Butter Slugs**, **Fatty Falcons** |
+| **Forested Fields** | `buttermod:forested_fields` | Wide prehistoric fields with towering 22-36 block **Butter Trees** (warm yellow foliage). | **Slimers**, **Goopy Geckos**, **Slippery Sloths**, **Butter Bears**, **Butter Hogs**, **Butterbees** |
+| **Salty Spines** | `buttermod:salty_spines` | Pale crystalline ridges bristling with Salted, Hardened Salted, and Aged Salted Butter spires + Whole Milk streams. | **Salty Snakes**, **Slippery Scorpions**, **Grease Guardians**, **Butter Slugs**, **Fatty Falcons** |
+| **Salted Butter Flats** | `buttermod:salted_butter_flats` | Flat salted-butter desert dotted with **Creamy Cacti** and **Crispy Shrubs**. | **Salty Snakes**, **Creamy Coyotes**, **Slippery Scorpions** |
+| **Hot Creams** | `buttermod:hot_creams` | Terraced travertine springs filled with steaming **Hot Cream** that deep-fries thrown meat/fish. | **Cream Cows**, **Butter Slugs** |
+| **Floaters** | `buttermod:floaters` | Avatar/Aether-inspired floating butter sky islands with cascading **Melted Butter waterfalls**. | **Butter Bouncers**, **Fatty Falcons**, **Butterbees** |
+| **Cold Cream** | `buttermod:cold_cream` | Frozen dairy tundra of **Frozen Butter**, **Whipped Cream** snow layers, **Heavy Cream** rivers, **Ice Cream** blobs, and giant **Butterscotch Arches**. | **Oily Otters** *(7% Otter's Eye)*, **Slimy Stags** *(5 coats + Giant Velvet Stag)* |
+| **The Big Stick** | `buttermod:the_big_stick` | Monumental biome dominated by a colossal stick-of-butter landmark. | **Butter Hogs**, **Fatty Falcons** |
+| **Slop Swamp** | `buttermod:slop_swamp` | Murky wetland with **Expired Butter** ponds and **Margarine Mangroves**. | **Stinky Spoonbills**, **Butter Beavers**, **Goopy Geckos**, **Slimy Fish** |
+| **Creamy Cliffs** | `buttermod:creamy_cliffs` | Sharp mountainous ridges, fluted **Cream Spires** capped with Whipped Cream, and Whole Milk rivers. | **Fatty Falcons**, rare **Slimy Stags** |
+| **Butter Mountain** | `buttermod:butter_mountain` | Lofty golden alpine peaks occasionally crowned by the rare **Butter Temple** (`/locate structure buttermod:butter_temple`). | **Mr. Butterman**, **Grease Guardians**, **Cream Crows**, **Fatty Falcons** |
+| **Butter Caves** | `buttermod:butter_caves` | Mostly dry underground butter caverns with stalactites/stalagmites and deep frothy **Boiling Butter** pools. | **Butter Bugs**, **Lard Leeches**, **Buttery Bats**, **Slippery Spiders**, **Mega Slimers** *(Y <= 18)* |
+| **Shallow Butter Sea** | `buttermod:shallow_butter_sea` | Shallow golden Melted Butter sea with organic drifting **Soggy Butter** sheets & open waters. | **Butterfish**, **Butter Ocean Fish**, **Slimy Fish** |
+| **Butter Sea** | `buttermod:butter_sea` | Golden Melted Butter ocean (`Y ~ 48`) with variable-density **Soggy Butter** sheets & soft butter islands. | **Butter Ocean Fish** (5 variants), **Butterfish** |
+| **Deep Butter Sea** | `buttermod:deep_butter_sea` | Deep golden ocean (`Y ~ 20`) over Butterstone. | **Butteragon**, **Butter Ocean Fish** |
+| **Dark Butter Sea** | `buttermod:dark_butter_sea` | Pitch-dark abyss plunging down to `Y = -30` over Carbonized & Ultra Condensed Butter. | **Crusty King** *(rare, 1 per basin)*, **Butteragon**, **Butter Ocean Fish** |
 
 ---
 
-## Mobs, Fluids, Mechanics & Audio
+## Bosses & Key Mobs
 
-* **Bosses & Apex Predators:** **Mr. Butterman** (rare Butter Temples), **Crusty King** (1,000 HP, Dark Butter Sea), submerged **Butteragons**, wide-wingspan **Grease Guardians** (unique shrieks, ignores flying mobs), **Mega Slimers**, and **Butter Boy + 7 Giant Greasy Worms**.
-* **Mounts & Wildlife:** Rideable **Butter Hogs** and 5-coat **Slimy Stags** (including 2-player, 15-block-jump **Giant Velvet Antler Stag**), 6-surface/upside-down climbing **Goopy Geckos**, flocking **Stinky Spoonbills**, 35-block-leaping **Butter Bouncers**, coyote-voiced **Creamy Coyotes**, **Salty Snakes**, **Slippery Scorpions**, **Butter Beavers**, **Frogs**, **Slippery Sloths**, **Butter Bears**, **Oily Otters**, **Butterbees**, **Cream Cows**, **Butter Slugs**, **Cream Crows**, **Fatty Falcons**, cave critters, and 20 fish variants.
-* **Accurate Subtitles:** Every Butter Mod animal has dedicated `ModSounds` sound events and `sounds.json` subtitles displaying the true creature name.
-* **Custom Fluids & Ocean Blocks:** **Melted Butter** (`1.5x` speed in **Butter Boats**), **Whole Milk**, **Hot Cream** (deep-frying + slow 0.5-heart/20s simmer), **Heavy Cream**, **Expired Butter**, **Boiling Butter** (replaces cave lava with identical lava damage & bucket scooping), and floating **Soggy Butter** ocean sheets.
-* **Weather, Gear & Health:** Golden **Buttery Rain** (Slop Swamp, Forested Fields, Floaters), **Creamy Cactus** (zero-damage Buttered contact), **Butter Tools & Armor**, **Butterknife**, **Butter Beacon**, **Heart Disease (I-V)** with shaking HUD hearts, **Type 2 Diabetes**, and 20+ non-egg-icon advancements including **Goopy Globetrotter**.
+| Mob / Boss | Health | Behavior & Abilities | Notable Drops |
+| :--- | :---: | :--- | :--- |
+| **The Cowonculus** *(Final Boss)* | **2,000 HP** | Colossal ~200-block corrupted buttery cow with 11 cow-shaped hitboxes & purple Butterfog aura. Fires a **double-damage Mouth Butter Beacon beam**, unleashes **Sonar Moo** blasts, **instantly kills** players it steps on, and performs a **Tail Flick** dealing **12 hearts** + Ender Dragon sky launch. Summoned via the **Summoning Station** (also has a Creative Spawn Egg). | Grants **`Lactose Intolerable`** |
+| **Crusty King** *(Boss)* | **1,000 HP** | Rare colossal Dark Butter Sea leviathan (14 melee dmg + 10-dmg abyssal Sonar Blast). | **Decaying Heart**, 6-12 Butter Gems, 8-16 Blocks of Butter, 10-16 Butterballs |
+| **Mr. Butterman** *(Boss)* | **450 HP** | Rare Butter Temple boss; deploys his **Butter Beacon** at <= 50% HP. Defeating him triggers the post-kill **Butter Boy** peak call & unlocks the **Summoning Station** trade. | **Butter Beacon**, 5-9 Butter Gems, 6-12 Blocks of Butter |
+| **Mega Slimer** | 140 HP | Slow, heavy-hitting (18 dmg) 7-block deep-cave banana slug (`Y <= 18`). | **Synthetic Slime**, Butterballs, Slimeballs, Butter Gems |
+| **Grease Guardian** | 110 HP | Colossal mountain raptor that swoops down and snatches mobs or players (even off Butter Hogs) to drop from the sky. | Feathers, Butter Gems, Butterballs |
+| **Butteragon** | 100 HP | Deep & Dark Butter Sea apex shark predator. | Blocks of Butter, Butterballs, Raw Butterfish |
+| **Oily Otter** | Passive | Swims along **Cold Cream** Heavy Cream rivers. | **Otter's Eye** *(7% chance)* |
+| **Butter Boy** | 20 HP | Dimension trader (gifts **Butterboy Compass**; trades **Buttery Map**, **Greasy Saddle**, and post–Mr. Butterman **Summoning Station**). Killing him spawns **7 Giant Greasy Worms**. | -- |
+| **Butter Hog** | 44 HP | 2-player rideable mount when equipped with a **Greasy Saddle**. | Porkchops, Butterballs |
+| **Ambient & Regional Wildlife** | Various | **Butterbee**, **Cream Cow**, **Butter Slug**, **Cream Crow**, **Fatty Falcon**, **Slimer**, **Butterfish**, **Butter Ocean Fish**, **Slimy Fish**, **Butter Bug**, **Lard Leech**, **Slimy Stag** *(incl. Giant Velvet Stag)*, **Butter Bouncer**, **Salty Snake**, **Butter Bear**, **Slippery Sloth**, **Creamy Coyote**, **Buttery Bat**, **Slippery Spider**, **Slippery Scorpion**, **Stinky Spoonbill**, **Butter Beaver**, **Goopy Gecko**. | Regional food, drops, and custom subtitles |
+
+---
+
+## Advancements
+
+| Advancement | How to Unlock |
+| :--- | :--- |
+| **Big Dairy** | Enter the Butter Dimension |
+| **Goopy Globetrotter** | Visit all 18 Butter Dimension biomes |
+| **All Buttered Up!** | Equip a full set of Butter Armor |
+| **Butter Me Pls** | Have butter applied to you with a Stick of Butter |
+| **squish** | Fall from 50+ blocks and land on Soft Butter |
+| **Deep Fried** | Jump into a steaming Hot Creams spring |
+| **Rested And Weary** | Try to sleep in the Butter Dimension |
+| **Who's This Guy??** | Find Mr. Butterman at his Butter Temple |
+| **If Only He Had His Laptop** | Kill Mr. Butterman |
+| **Crustiest** | Kill the Crusty King |
+| **Prometheus** | Fill all 5 offerings in the Summoning Station to start the ritual |
+| **Lactose Intolerable** | Slay The Cowonculus |
+| **Predator** | Hunt Butter Dimension wildlife |
+| **Who Needs Nutrition Anyways??** | Contract Heart Disease from deep-fried food / butter |
+| **Obesity** | Reach Heart Disease IV–V |
+| **Cholesterol** | Die of a stroke caused by Heart Disease |
+| **Sweet Tooth** | Contract Type 2 Diabetes |
+| **Fine Wine** | Take butter out of a Butter Cauldron |
+| **Not Fine Wine** | Take spoiled milk out of a Spoiled Milk Cauldron |
+| **Extra Thick** | Milk a Cream Cow |
+| **I Could Eat This All Day** | Eat Buttered Toast |
+| **Saturated Fatty** | Drown in Melted Butter |
+
+---
+
+## Notable Items, Fluids, Blocks & Mechanics
+
+* **Summoning Station & Block of Butter Gem:** Craft **9 Butter Gems** into a **Block of Butter Gem**, place the **Summoning Station** on a **3x3** of them, and supply the 5 ritual items to awaken **The Cowonculus**.
+* **Soggy Butter:** Translucent, soft-butter-styled floating ocean sheets with organic irregular shapes and open seas; **negates 100% of fall damage** while letting you **slowly sink** through into the Melted Butter below.
+* **Boiling Butter:** Frothy, animated golden cave fluid replacing deep cave lava; scoopable with a Bucket, deals full lava damage, and never turns into Cobblestone or Obsidian when touching Melted Butter.
+* **Other Fluids:** **Melted Butter**, **Whole Milk** (lights Butter Portals & fills Cauldrons), **Hot Cream** (deep-fries thrown meat/fish), **Heavy Cream** (Cold Cream rivers), and **Expired Butter** (Slop Swamp ponds).
+* **Full Butter Armor Set Bonus:** Crafted from **Butter Gems**; wearing all 4 pieces reduces butter attacks by **50%** and grants immunity to sticky/slimy splatter effects.
+* **Butter Beacon:** Dropped by **Mr. Butterman**; hold right-click to fire a wide golden butter beam (up to 4s, 10 dmg/sec) followed by a **10-second cooldown**.
+* **Utility & Food Recipes:** **4 Sticks of Butter** <-> **1 Soft Butter**; smelt **Butterstone -> Cobblestone**; **4 Butterscotch -> 1 Butterscotch Block**; **9 Butter Gems <-> 1 Block of Butter Gem**; `Bread` + `Butterknife` -> **4 Sliced Bread** -> **Toast** + `Butterball` -> **Buttered Toast**; right-click Melted Butter with a Glass Bottle for a **Bottle of Butter**; right-click **Butterballs** to throw splats (0.5 hearts).
+* **Fall-Damage Cushioning:** **Soggy Butter** negates **100%**, **Soft Butter** reduces **90%** (with squish sound), **Block of Butter** & **Salted Butter** reduce **40%**, and hard butters/butterstones reduce **25%**.
 
 ---
 
 ## Useful Testing Commands
 ```mcfunction
-/butterzoo
-/butterzoo live
-/butterzoo clear
+# Enter the Butter Dimension
 /execute in buttermod:butter_dimension run tp @s 0 110 0
-/weather rain
+
+# Locate the Butter Temple & biomes
 /locate structure buttermod:butter_temple
+/locate biome buttermod:butter_mountain
+/locate biome buttermod:cold_cream
+/locate biome buttermod:slop_swamp
 /locate biome buttermod:salted_butter_flats
-/locate biome buttermod:salty_spines
-/locate biome buttermod:butter_sea
-/locate biome buttermod:butter_caves
+
+# Summon bosses & test Cowonculus items
+/summon buttermod:mr_butterman
+/summon buttermod:crusty_king
+/summon buttermod:cowonculus
+/give @s buttermod:summoning_station
+/give @s buttermod:butter_gem_block 9
+/give @s buttermod:cowonculus_spawn_egg
 ```
 
-## Building the `.jar`
-Run `.\gradlew.bat build` and copy **`build/libs/buttermod-1.0.0.jar`** into `.minecraft/mods/` alongside Fabric Loader and Fabric API for Minecraft `1.21.1`.
+## Development & Building the `.jar`
+* **Requirements:** Minecraft `1.21.1`, Fabric Loader `>=0.16.0`, Fabric API for `1.21.1`, and **JDK 25** (for Gradle 9 / Fabric Loom 1.20).
+* **Run Dev Client:** `.\gradlew.bat runClient` (or `./gradlew runClient`)
+* **Build Playable `.jar`:** `.\gradlew.bat build` -> copy **`build/libs/buttermod-1.0.0.jar`** into `.minecraft/mods/` alongside Fabric API.

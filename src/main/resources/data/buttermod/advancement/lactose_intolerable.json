@@ -1,0 +1,26 @@
+{
+  "parent": "buttermod:prometheus",
+  "display": {
+    "icon": {
+      "id": "buttermod:decaying_heart"
+    },
+    "title": {
+      "translate": "advancement.buttermod.lactose_intolerable.title"
+    },
+    "description": {
+      "translate": "advancement.buttermod.lactose_intolerable.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "rewards": {
+    "experience": 1000
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

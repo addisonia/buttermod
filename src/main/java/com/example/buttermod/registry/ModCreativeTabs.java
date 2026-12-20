@@ -144,6 +144,13 @@ public final class ModCreativeTabs {
 
                         output.accept(ModBlocks.SOGGY_BUTTER);
                         output.accept(ModItems.BOILING_BUTTER_BUCKET);
+
+                        output.accept(ModBlocks.BUTTER_GEM_BLOCK);
+                        output.accept(ModBlocks.SUMMONING_STATION);
+                        output.accept(ModItems.DECAYING_HEART);
+                        output.accept(ModItems.SYNTHETIC_SLIME);
+                        output.accept(ModItems.OTTERS_EYE);
+                        output.accept(ModItems.COWONCULUS_SPAWN_EGG);
                     })
                     .build());
 

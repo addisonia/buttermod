@@ -14,6 +14,8 @@
     "buttermod:hardened_salted_butter",
     "buttermod:aged_salted_butter",
     "buttermod:butterscotch_block",
-    "buttermod:frozen_butter"
+    "buttermod:frozen_butter",
+    "buttermod:butter_gem_block",
+    "buttermod:summoning_station"
   ]
 }

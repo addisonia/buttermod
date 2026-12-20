@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "buttermod:block/summoning_station"
+    },
+    "active=true": {
+      "model": "buttermod:block/summoning_station_active"
+    }
+  }
+}

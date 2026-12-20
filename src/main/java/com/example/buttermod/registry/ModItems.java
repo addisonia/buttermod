@@ -356,6 +356,18 @@ public final class ModItems {
                         new BucketItem(ModFluids.BOILING_BUTTER,
                                         new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
 
+        public static final Item DECAYING_HEART = register("decaying_heart",
+                        new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+
+        public static final Item SYNTHETIC_SLIME = register("synthetic_slime",
+                        new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
+        public static final Item OTTERS_EYE = register("otters_eye",
+                        new Item(new Item.Properties().rarity(Rarity.RARE)));
+
+        public static final Item COWONCULUS_SPAWN_EGG = register("cowonculus_spawn_egg",
+                        new SpawnEggItem(ModEntities.COWONCULUS, 0xD9B93B, 0x5A1C6E, new Item.Properties()));
+
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);
         }
