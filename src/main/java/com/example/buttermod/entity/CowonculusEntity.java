@@ -463,7 +463,7 @@ public class CowonculusEntity extends Monster {
         if (this.isEnraged() && !this.enragedAnnounced) {
             this.enragedAnnounced = true;
             this.bossEvent.setColor(BossEvent.BossBarColor.RED);
-            Component rageMsg = Component.literal("Cowmunculus grows furious! Its attacks now deal double damage!")
+            Component rageMsg = Component.literal("This Wont Be Easy...")
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
             for (ServerPlayer sp : nearbyPlayers) {
                 sp.sendSystemMessage(rageMsg);

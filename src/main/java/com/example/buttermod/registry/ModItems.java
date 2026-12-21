@@ -4,6 +4,7 @@ import com.example.buttermod.ButterMod;
 import com.example.buttermod.item.ButterBoatItem;
 import com.example.buttermod.item.ButterStickItem;
 import com.example.buttermod.item.ButterknifeItem;
+import com.example.buttermod.item.ButteryPlasmaCannonItem;
 import com.example.buttermod.item.GiantVelvetStagSpawnEggItem;
 import com.example.buttermod.item.ModToolTiers;
 import net.minecraft.core.Registry;
@@ -381,6 +382,12 @@ public final class ModItems {
                                         .nutrition(8)
                                         .saturationModifier(0.85F)
                                         .build())));
+
+        public static final Item BUTTERY_PLASMA_CANNON = register("buttery_plasma_cannon",
+                        new ButteryPlasmaCannonItem(new Item.Properties()
+                                        .stacksTo(1)
+                                        .rarity(Rarity.EPIC)
+                                        .fireResistant()));
 
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);

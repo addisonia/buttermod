@@ -153,6 +153,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.COWONCULUS_SPAWN_EGG);
                         output.accept(ModItems.BUTTER_OF_A_MILLION_YEARS);
                         output.accept(ModItems.MARINATED_BEEF);
+                        output.accept(ModItems.BUTTERY_PLASMA_CANNON);
                     })
                     .build());
 

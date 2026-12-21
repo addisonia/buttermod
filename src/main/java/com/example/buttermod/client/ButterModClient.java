@@ -50,12 +50,18 @@ import com.example.buttermod.client.model.StinkySpoonbillModel;
 import com.example.buttermod.network.CowonculusAtmospherePayload;
 import com.example.buttermod.registry.ModItems;
 import com.example.buttermod.registry.ModMenus;
-
 import net.minecraft.client.renderer.item.CompassItemPropertyFunction;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.component.LodestoneTracker;
+import com.example.buttermod.item.ButteryPlasmaCannonItem;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 public class ButterModClient implements ClientModInitializer {
         @Override
@@ -272,12 +278,60 @@ public class ButterModClient implements ClientModInitializer {
                         if (blind > 0.01F) {
                                 int w = guiGraphics.guiWidth();
                                 int h = guiGraphics.guiHeight();
-                                // Intense molten-gold & searing white-out screen flash when hit by Cowonculus's
-                                // Butter Beam
-                                int goldAlpha = Math.min(242, (int) (blind * 242.0F));
-                                int whiteAlpha = Math.min(225, (int) (Math.pow(blind, 1.5) * 225.0F));
+                                // Bright golden glare that dazzles without completely hiding the world
+                                int goldAlpha = Math.min(145, (int) (blind * 145.0F));
+                                int whiteAlpha = Math.min(95, (int) (Math.pow(blind, 1.6) * 95.0F));
                                 guiGraphics.fill(0, 0, w, h, (goldAlpha << 24) | 0xFFD93B);
                                 guiGraphics.fill(0, 0, w, h, (whiteAlpha << 24) | 0xFFFCE8);
+                        }
+                });
+
+                WorldRenderEvents.AFTER_ENTITIES.register(context -> {
+                        if (context.world() == null || context.consumers() == null || context.matrixStack() == null) {
+                                return;
+                        }
+                        float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(false);
+                        Vec3 camPos = context.camera().getPosition();
+                        Minecraft mc = Minecraft.getInstance();
+
+                        for (Player player : context.world().players()) {
+                                if (!player.isUsingItem() || !player.getUseItem().is(ModItems.BUTTERY_PLASMA_CANNON)) {
+                                        continue;
+                                }
+                                int used = player.getUseItem().getUseDuration(player)
+                                                - player.getUseItemRemainingTicks();
+                                Vec3 eye = player.getEyePosition(partialTick);
+                                Vec3 look = player.getViewVector(partialTick).normalize();
+                                Vec3 up = new Vec3(0.0, 1.0, 0.0);
+                                Vec3 right = look.cross(up);
+                                right = right.lengthSqr() > 1.0E-4 ? right.normalize() : new Vec3(1.0, 0.0, 0.0);
+
+                                boolean rightSide = (player.getUsedItemHand() == InteractionHand.MAIN_HAND) == (player
+                                                .getMainArm() == HumanoidArm.RIGHT);
+                                double sideSign = rightSide ? 1.0 : -1.0;
+
+                                boolean firstPerson = (player == mc.player)
+                                                && mc.options.getCameraType().isFirstPerson();
+                                Vec3 muzzle = eye
+                                                .add(look.scale(firstPerson ? 1.15 : 1.05))
+                                                .add(right.scale(sideSign * (firstPerson ? 0.32 : 0.42)))
+                                                .add(0.0, firstPerson ? -0.22 : -0.18, 0.0);
+
+                                Vec3 muzzleRel = muzzle.subtract(camPos);
+                                if (used < ButteryPlasmaCannonItem.CHARGE_TICKS) {
+                                        float prog = Math.min(1.0F, (used + partialTick)
+                                                        / (float) ButteryPlasmaCannonItem.CHARGE_TICKS);
+                                        CowonculusRenderer.render3DChargeOrb(
+                                                        context.matrixStack(), context.consumers(), muzzleRel,
+                                                        0.14F + prog * 0.42F);
+                                } else {
+                                        Vec3 endWorld = ButteryPlasmaCannonItem.computeBeamEnd(context.world(), player);
+                                        Vec3 endRel = endWorld.subtract(camPos);
+                                        float age = player.tickCount + partialTick;
+                                        CowonculusRenderer.render3DBeaconBeam(
+                                                        context.matrixStack(), context.consumers(), muzzleRel, endRel,
+                                                        age, 0.22F);
+                                }
                         }
                 });
         }

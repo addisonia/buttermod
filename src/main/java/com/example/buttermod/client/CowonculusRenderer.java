@@ -48,7 +48,7 @@ public class CowonculusRenderer extends MobRenderer<CowonculusEntity, Cowonculus
         if (bt > 0 && bt <= 60) {
             Vec3 mouthRel = entity.getMouthWorldPos().subtract(origin);
             Vec3 targetRel = entity.getBeamTarget().subtract(origin);
-            render3DBeaconBeam(poseStack, buffer, mouthRel, targetRel, age);
+            render3DBeaconBeam(poseStack, buffer, mouthRel, targetRel, age, 1.0F);
         }
 
         // 2. Six 3D Pressurized Creamy-White Milk Streams from each udder teat
@@ -63,8 +63,8 @@ public class CowonculusRenderer extends MobRenderer<CowonculusEntity, Cowonculus
         }
     }
 
-    private void render3DBeaconBeam(PoseStack poseStack, MultiBufferSource buffer,
-            Vec3 start, Vec3 end, float age) {
+    public static void render3DBeaconBeam(PoseStack poseStack, MultiBufferSource buffer,
+            Vec3 start, Vec3 end, float age, float scale) {
         Vec3 delta = end.subtract(start);
         double len = delta.length();
         if (len < 0.1)
@@ -74,27 +74,37 @@ public class CowonculusRenderer extends MobRenderer<CowonculusEntity, Cowonculus
         PoseStack.Pose pose = poseStack.last();
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentEmissive(BEAM_TEX));
 
-        float pulse = 1.0F + Mth.sin(age * 0.65F) * 0.12F;
+        float pulse = (1.0F + Mth.sin(age * 0.65F) * 0.12F) * scale;
         float scrollFast = -age * 0.18F;
         float scrollMed = -age * 0.11F;
-        float vScale = (float) (len * 0.12);
+        float vScale = (float) (len * (0.12 / Math.max(0.25F, scale)));
 
-        // Layer 1: Blinding white-gold 3D inner core cylinder (12-sided)
+        // Layer 1: Blinding white-gold 3D inner core cylinder
         draw3DCylinder(vc, pose, start, end, 1.55F * pulse, 1.85F * pulse, 12,
                 age * 0.12F, scrollFast, scrollFast + vScale, 255, 252, 215, 245);
 
-        // Layer 2: Molten golden-butter 3D middle cylinder (12-sided)
+        // Layer 2: Molten golden-butter 3D middle cylinder
         draw3DCylinder(vc, pose, start, end, 3.10F * pulse, 3.90F * pulse, 12,
                 -age * 0.08F, scrollMed, scrollMed + vScale, 255, 198, 38, 175);
 
-        // Layer 3: Corrupted purple-gold outer energy sheath (12-sided)
+        // Layer 3: Corrupted purple-gold outer energy sheath
         draw3DCylinder(vc, pose, start, end, 4.80F * pulse, 6.20F * pulse, 12,
                 age * 0.05F, scrollMed * 0.6F, scrollMed * 0.6F + vScale * 0.7F, 182, 48, 224, 95);
 
-        // 3D energy flare bulbs at mouth & impact site
-        draw3DFlareSphere(vc, pose, start, 5.2F * pulse, 255, 232, 130, 190);
-        draw3DFlareSphere(vc, pose, end, 6.4F * pulse, 255, 215, 85, 185);
+        // 3D energy flare bulbs at origin & impact point
+        draw3DFlareSphere(vc, pose, start, 4.6F * pulse, 255, 232, 130, 190);
+        draw3DFlareSphere(vc, pose, end, 5.8F * pulse, 255, 215, 85, 185);
 
+        poseStack.popPose();
+    }
+
+    public static void render3DChargeOrb(PoseStack poseStack, MultiBufferSource buffer,
+            Vec3 center, float radius) {
+        poseStack.pushPose();
+        PoseStack.Pose pose = poseStack.last();
+        VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentEmissive(BEAM_TEX));
+        draw3DFlareSphere(vc, pose, center, radius, 255, 235, 130, 215);
+        draw3DFlareSphere(vc, pose, center, radius * 1.45F, 185, 55, 225, 110);
         poseStack.popPose();
     }
 
