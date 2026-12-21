@@ -89,7 +89,8 @@ public final class CowonculusEvents {
                 }
             }
 
-            // 5. Cowonculus -> grant grand achievement "Lactose Intolerable"
+            // 5. Cowonculus -> grant "Lactose Intolerable" + drop Butter Of A Million Years
+            // & 20 stacks of Marinated Beef
             if (entity instanceof CowonculusEntity) {
                 List<ServerPlayer> winners = serverLevel.getEntitiesOfClass(
                         ServerPlayer.class,
@@ -100,6 +101,30 @@ public final class CowonculusEvents {
                 ServerPlayer directKiller = resolveKiller(serverLevel, entity, damageSource.getEntity());
                 if (directKiller != null) {
                     ModAdvancements.grant(directKiller, "lactose_intolerable");
+                }
+
+                // Glowing epic Butter Of A Million Years trophy
+                ItemEntity relic = new ItemEntity(serverLevel,
+                        entity.getX(), entity.getY() + 4.0, entity.getZ(),
+                        new ItemStack(ModItems.BUTTER_OF_A_MILLION_YEARS));
+                relic.setDeltaMovement(0.0, 0.55, 0.0);
+                relic.setUnlimitedLifetime();
+                relic.setGlowingTag(true);
+                serverLevel.addFreshEntity(relic);
+
+                // Fountain of 20 full stacks of Marinated Beef (1,280 total)
+                for (int i = 0; i < 20; i++) {
+                    double ang = (Math.PI * 2.0 * i) / 20.0;
+                    double speed = 0.25 + serverLevel.random.nextDouble() * 0.35;
+                    ItemEntity beefStack = new ItemEntity(serverLevel,
+                            entity.getX() + Math.cos(ang) * 4.0,
+                            entity.getY() + 4.0,
+                            entity.getZ() + Math.sin(ang) * 4.0,
+                            new ItemStack(ModItems.MARINATED_BEEF, 64));
+                    beefStack.setDeltaMovement(Math.cos(ang) * speed, 0.45 + serverLevel.random.nextDouble() * 0.3,
+                            Math.sin(ang) * speed);
+                    beefStack.setDefaultPickUpDelay();
+                    serverLevel.addFreshEntity(beefStack);
                 }
             }
         });

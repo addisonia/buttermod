@@ -33,6 +33,7 @@ public class CowonculusPartEntity extends Entity {
         this.entityData.set(DATA_WIDTH, width);
         this.entityData.set(DATA_HEIGHT, height);
         this.refreshDimensions();
+        this.setBoundingBox(this.makeBoundingBox());
     }
 
     public String getPartName() {
@@ -50,6 +51,7 @@ public class CowonculusPartEntity extends Entity {
         super.onSyncedDataUpdated(key);
         if (DATA_WIDTH.equals(key) || DATA_HEIGHT.equals(key)) {
             this.refreshDimensions();
+            this.setBoundingBox(this.makeBoundingBox());
         }
     }
 
@@ -60,8 +62,8 @@ public class CowonculusPartEntity extends Entity {
 
     @Override
     public void tick() {
-        // Deliberately skip super.tick()/baseTick() so vanilla never scans millions of
-        // fluid blocks in giant AABBs
+        // Skip super.tick()/baseTick() to avoid scanning millions of fluid blocks
+        // inside giant AABBs
         this.firstTick = false;
         this.tickCount++;
         this.xo = this.getX();
@@ -116,7 +118,9 @@ public class CowonculusPartEntity extends Entity {
 
     @Override
     public boolean shouldRenderAtSqrDistance(double distance) {
-        return false;
+        // Must return true so F3+B renders the full cow-shaped multi-part wireframe
+        // silhouette
+        return distance < 640.0 * 640.0;
     }
 
     @Override

@@ -7,6 +7,7 @@ import com.example.buttermod.registry.ModBlockEntities;
 import com.example.buttermod.registry.ModBlocks;
 import com.example.buttermod.registry.ModEntities;
 import com.example.buttermod.registry.ModItems;
+import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.util.ModAdvancements;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -47,10 +48,14 @@ public class SummoningStationBlockEntity extends BlockEntity implements Containe
     public static final int SLOT_OTTERS_EYE = 4;
     public static final int SLOT_COUNT = 5;
 
+    // 4s initial delay -> 18s power-up (360 ticks) -> 6s silence (120 ticks) ->
+    // Cowonculus emerges
     private static final int TICK_POWER_START = 80; // 4s
-    private static final int TICK_RED_MESSAGE = 140; // 7s
-    private static final int TICK_POWER_END = 320; // 16s (after 12s of powering up)
-    private static final int TICK_COWONCULUS_SPAWN = 440; // 22s (after 6s of silence)
+    private static final int TICK_MSG_PLEASE = 140; // 7s ("This Machine Is There To Please")
+    private static final int TICK_MSG_STRIP = 240; // 12s ("Strip The Soul")
+    private static final int TICK_MSG_KILL = 340; // 17s ("Kill Them All")
+    private static final int TICK_POWER_END = 440; // 22s (after 18s of charging)
+    private static final int TICK_COWONCULUS_SPAWN = 560; // 28s (after 6s of silence)
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private boolean ritualRunning = false;
@@ -163,13 +168,13 @@ public class SummoningStationBlockEntity extends BlockEntity implements Containe
             CowonculusAtmospherePayload packet = new CowonculusAtmospherePayload(
                     CowonculusAtmospherePayload.SKY_DARK,
                     0.0F,
-                    0.45F + progress * 0.95F);
+                    0.45F + progress * 1.05F);
             for (ServerPlayer sp : players) {
                 ServerPlayNetworking.send(sp, packet);
             }
 
             if (t % 12 == 0) {
-                float pitch = 0.55F + progress * 1.15F;
+                float pitch = 0.55F + progress * 1.25F;
                 serverLevel.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 2.2F, pitch);
                 serverLevel.playSound(null, pos, SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, 1.4F, pitch * 0.85F);
             }
@@ -187,12 +192,13 @@ public class SummoningStationBlockEntity extends BlockEntity implements Containe
                     12, 2.5, 0.25, 2.5, 0.12);
         }
 
-        if (t == TICK_RED_MESSAGE) {
-            Component msg = Component.literal("This Machine Is There To Please")
-                    .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
-            for (ServerPlayer sp : players) {
-                sp.sendSystemMessage(msg);
-            }
+        // Three escalating dark-red ominous chat messages during the 18s charge-up
+        if (t == TICK_MSG_PLEASE) {
+            sendDarkRedMessage(players, "This Machine Is There To Please");
+        } else if (t == TICK_MSG_STRIP) {
+            sendDarkRedMessage(players, "Strip The Soul");
+        } else if (t == TICK_MSG_KILL) {
+            sendDarkRedMessage(players, "Kill Them All");
         }
 
         if (t == TICK_POWER_END) {
@@ -213,6 +219,14 @@ public class SummoningStationBlockEntity extends BlockEntity implements Containe
             station.ritualRunning = false;
             station.ritualTicks = 0;
             station.setChanged();
+        }
+    }
+
+    private static void sendDarkRedMessage(List<ServerPlayer> players, String text) {
+        Component msg = Component.literal(text).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD);
+        for (ServerPlayer sp : players) {
+            sp.sendSystemMessage(msg);
+            sp.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 1.8F, 0.55F);
         }
     }
 
@@ -251,10 +265,10 @@ public class SummoningStationBlockEntity extends BlockEntity implements Containe
                 CowonculusAtmospherePayload.SKY_PURPLE, 1.0F, 1.2F);
         for (ServerPlayer sp : players) {
             ServerPlayNetworking.send(sp, fogPacket);
-            sp.playNotifySound(SoundEvents.COW_AMBIENT, SoundSource.HOSTILE, 6.0F, 0.22F);
-            sp.playNotifySound(SoundEvents.COW_HURT, SoundSource.HOSTILE, 5.0F, 0.18F);
-            sp.playNotifySound(SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 3.5F, 0.35F);
-            sp.playNotifySound(SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 4.0F, 0.30F);
+            sp.playNotifySound(ModSounds.COWONCULUS_EMERGE, SoundSource.HOSTILE, 6.0F, 0.50F);
+            sp.playNotifySound(ModSounds.COWONCULUS_ROAR_LAYER, SoundSource.HOSTILE, 5.0F, 0.50F);
+            sp.playNotifySound(ModSounds.COWONCULUS_SLAM_DISTORT, SoundSource.HOSTILE, 4.5F, 0.50F);
+            sp.playNotifySound(ModSounds.COWONCULUS_SLAM_EARTHQUAKE, SoundSource.HOSTILE, 5.0F, 0.50F);
         }
     }
 

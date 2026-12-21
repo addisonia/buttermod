@@ -6,7 +6,8 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-public record CowonculusAtmospherePayload(int skyMode, float butterfog, float shake) implements CustomPacketPayload {
+public record CowonculusAtmospherePayload(int skyMode, float butterfog, float shake, float beamBlind)
+        implements CustomPacketPayload {
     public static final int SKY_NORMAL = 0;
     public static final int SKY_DARK = 1;
     public static final int SKY_PURPLE = 2;
@@ -18,7 +19,12 @@ public record CowonculusAtmospherePayload(int skyMode, float butterfog, float sh
                     ByteBufCodecs.VAR_INT, CowonculusAtmospherePayload::skyMode,
                     ByteBufCodecs.FLOAT, CowonculusAtmospherePayload::butterfog,
                     ByteBufCodecs.FLOAT, CowonculusAtmospherePayload::shake,
+                    ByteBufCodecs.FLOAT, CowonculusAtmospherePayload::beamBlind,
                     CowonculusAtmospherePayload::new);
+
+    public CowonculusAtmospherePayload(int skyMode, float butterfog, float shake) {
+        this(skyMode, butterfog, shake, 0.0F);
+    }
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

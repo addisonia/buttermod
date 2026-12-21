@@ -151,6 +151,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SYNTHETIC_SLIME);
                         output.accept(ModItems.OTTERS_EYE);
                         output.accept(ModItems.COWONCULUS_SPAWN_EGG);
+                        output.accept(ModItems.BUTTER_OF_A_MILLION_YEARS);
+                        output.accept(ModItems.MARINATED_BEEF);
                     })
                     .build());
 

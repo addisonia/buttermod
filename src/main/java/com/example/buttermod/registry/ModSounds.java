@@ -151,6 +151,33 @@ public final class ModSounds {
     public static final SoundEvent MR_BUTTERMAN_HURT = register("entity.mr_butterman.hurt");
     public static final SoundEvent MR_BUTTERMAN_DEATH = register("entity.mr_butterman.death");
 
+    public static final SoundEvent COWONCULUS_AMBIENT = register("entity.cowonculus.ambient");
+    public static final SoundEvent COWONCULUS_HURT = register("entity.cowonculus.hurt");
+    public static final SoundEvent COWONCULUS_DEATH = register("entity.cowonculus.death");
+    public static final SoundEvent COWONCULUS_EMERGE = register("entity.cowonculus.emerge");
+    public static final SoundEvent COWONCULUS_STEP = register("entity.cowonculus.step");
+    public static final SoundEvent COWONCULUS_REAR = register("entity.cowonculus.rear");
+    public static final SoundEvent COWONCULUS_ROAR = register("entity.cowonculus.roar");
+    public static final SoundEvent COWONCULUS_ROAR_LAYER = register("entity.cowonculus.roar_layer");
+    public static final SoundEvent COWONCULUS_SLAM = register("entity.cowonculus.slam");
+    public static final SoundEvent COWONCULUS_SLAM_EARTHQUAKE = register("entity.cowonculus.slam_earthquake");
+    public static final SoundEvent COWONCULUS_SLAM_DISTORT = register("entity.cowonculus.slam_distort");
+    public static final SoundEvent COWONCULUS_SLAM_CRACK = register("entity.cowonculus.slam_crack");
+    public static final SoundEvent COWONCULUS_STOMP_CRUSH = register("entity.cowonculus.stomp_crush");
+    public static final SoundEvent COWONCULUS_BEAM_CHARGE = register("entity.cowonculus.beam_charge");
+    public static final SoundEvent COWONCULUS_BEAM_FIRE = register("entity.cowonculus.beam_fire");
+    public static final SoundEvent COWONCULUS_SONAR_CHARGE = register("entity.cowonculus.sonar_charge");
+    public static final SoundEvent COWONCULUS_SONAR = register("entity.cowonculus.sonar");
+    public static final SoundEvent COWONCULUS_SONAR_LAYER = register("entity.cowonculus.sonar_layer");
+    public static final SoundEvent COWONCULUS_TAIL_SWING = register("entity.cowonculus.tail_swing");
+    public static final SoundEvent COWONCULUS_TAIL_STRIKE = register("entity.cowonculus.tail_strike");
+    public static final SoundEvent COWONCULUS_TAIL_LAYER = register("entity.cowonculus.tail_layer");
+    public static final SoundEvent COWONCULUS_MILK_SPRAY = register("entity.cowonculus.milk_spray");
+    public static final SoundEvent COWONCULUS_MILK_SPLASH = register("entity.cowonculus.milk_splash");
+    public static final SoundEvent COWONCULUS_SNEEZE_INHALE = register("entity.cowonculus.sneeze_inhale");
+    public static final SoundEvent COWONCULUS_SNEEZE = register("entity.cowonculus.sneeze");
+    public static final SoundEvent COWONCULUS_ENRAGE = register("entity.cowonculus.enrage");
+
     private static SoundEvent register(String path) {
         ResourceLocation id = ButterMod.id(path);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

@@ -36,6 +36,7 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry
 import net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -254,10 +255,30 @@ public class ButterModClient implements ClientModInitializer {
                 EntityRendererRegistry.register(ModEntities.COWONCULUS_PART, CowonculusPartRenderer::new);
 
                 ClientPlayNetworking.registerGlobalReceiver(CowonculusAtmospherePayload.TYPE,
-                                (payload, context) -> context.client().execute(() -> ClientAtmosphereState
-                                                .applyPacket(payload.skyMode(), payload.butterfog(), payload.shake())));
+                                (payload, context) -> context.client().execute(() -> ClientAtmosphereState.applyPacket(
+                                                payload.skyMode(), payload.butterfog(), payload.shake(),
+                                                payload.beamBlind())));
 
                 ClientTickEvents.END_CLIENT_TICK.register(client -> ClientAtmosphereState.tick());
                 ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientAtmosphereState.reset());
+
+                ClientPlayNetworking.registerGlobalReceiver(CowonculusAtmospherePayload.TYPE,
+                                (payload, context) -> context.client().execute(() -> ClientAtmosphereState.applyPacket(
+                                                payload.skyMode(), payload.butterfog(), payload.shake(),
+                                                payload.beamBlind())));
+
+                HudRenderCallback.EVENT.register((guiGraphics, tickCounter) -> {
+                        float blind = ClientAtmosphereState.getBeamBlind();
+                        if (blind > 0.01F) {
+                                int w = guiGraphics.guiWidth();
+                                int h = guiGraphics.guiHeight();
+                                // Intense molten-gold & searing white-out screen flash when hit by Cowonculus's
+                                // Butter Beam
+                                int goldAlpha = Math.min(242, (int) (blind * 242.0F));
+                                int whiteAlpha = Math.min(225, (int) (Math.pow(blind, 1.5) * 225.0F));
+                                guiGraphics.fill(0, 0, w, h, (goldAlpha << 24) | 0xFFD93B);
+                                guiGraphics.fill(0, 0, w, h, (whiteAlpha << 24) | 0xFFFCE8);
+                        }
+                });
         }
 }

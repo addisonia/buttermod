@@ -51,17 +51,14 @@ public class SummoningStationScreen extends AbstractContainerScreen<SummoningSta
 
         boolean validBase = this.menu.hasValidBase();
 
-        // Render unmistakably grayed-out placeholder icons inside unfilled ritual slots
         for (int i = 0; i < SummoningStationBlockEntity.SLOT_COUNT; i++) {
             Slot slot = this.menu.slots.get(i);
             if (!slot.hasItem()) {
                 int sx = x + slot.x;
                 int sy = y + slot.y;
                 guiGraphics.renderFakeItem(this.ghostItems[i], sx, sy);
-                // Depth-tested ghost overlay washes out item colors strictly on item pixels
                 guiGraphics.fill(RenderType.guiGhostRecipeOverlay(), sx, sy, sx + 16, sy + 16, 0xC87A7A7A);
 
-                // Push above item depth (z=150) to dim the placeholder softly into the slot
                 guiGraphics.pose().pushPose();
                 guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
                 int veil = validBase ? 0x88242028 : 0xAA3A1418;
@@ -70,14 +67,12 @@ public class SummoningStationScreen extends AbstractContainerScreen<SummoningSta
             }
         }
 
-        // Show bold error banner inside the GUI if the 3x3 Butter Gem Block base is
-        // missing
         if (!validBase) {
             guiGraphics.fill(x + 8, y + 57, x + this.imageWidth - 8, y + 71, 0xCC3B0D12);
             guiGraphics.renderOutline(x + 8, y + 57, this.imageWidth - 16, 14, 0xFFFF4040);
             guiGraphics.drawCenteredString(
                     this.font,
-                    Component.literal("Needs 3x3 Butter Gem Block base!").withStyle(ChatFormatting.RED),
+                    Component.literal("Needs Correct Base...").withStyle(ChatFormatting.RED),
                     x + this.imageWidth / 2,
                     y + 60,
                     0xFFFF5555);
@@ -103,7 +98,7 @@ public class SummoningStationScreen extends AbstractContainerScreen<SummoningSta
             lines.add(Component.literal("Requires: " + this.slotLabels[this.hoveredSlot.index])
                     .withStyle(ChatFormatting.GOLD));
             if (!this.menu.hasValidBase()) {
-                lines.add(Component.literal("Place on a 3x3 Butter Gem Block platform first!")
+                lines.add(Component.literal("Needs Correct Base...")
                         .withStyle(ChatFormatting.RED));
             }
             guiGraphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);

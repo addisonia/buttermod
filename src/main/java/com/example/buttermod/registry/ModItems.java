@@ -7,6 +7,7 @@ import com.example.buttermod.item.ButterknifeItem;
 import com.example.buttermod.item.GiantVelvetStagSpawnEggItem;
 import com.example.buttermod.item.ModToolTiers;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -367,6 +368,19 @@ public final class ModItems {
 
         public static final Item COWONCULUS_SPAWN_EGG = register("cowonculus_spawn_egg",
                         new SpawnEggItem(ModEntities.COWONCULUS, 0xD9B93B, 0x5A1C6E, new Item.Properties()));
+
+        public static final Item BUTTER_OF_A_MILLION_YEARS = register("butter_of_a_million_years",
+                        new Item(new Item.Properties()
+                                        .stacksTo(1)
+                                        .rarity(Rarity.EPIC)
+                                        .fireResistant()
+                                        .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+
+        public static final Item MARINATED_BEEF = register("marinated_beef",
+                        new Item(new Item.Properties().food(new FoodProperties.Builder()
+                                        .nutrition(8)
+                                        .saturationModifier(0.85F)
+                                        .build())));
 
         private static <T extends Item> T register(String name, T item) {
                 return Registry.register(BuiltInRegistries.ITEM, ButterMod.id(name), item);

@@ -1,6 +1,6 @@
 # Butter Mod (`buttermod`)
 
-A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an **18-biome** dairy realm spanning golden plains, freezing Cold Cream tundras, Expired Butter swamps, Salted Butter deserts, terraced Hot Creams springs, floating sky islands, Boiling Butter caverns, temple-crowned Butter Mountains ruled by **Mr. Butterman**, a pitch-dark abyss ruled by the **Crusty King**, and an apocalyptic endgame summoning ritual that awakens the 200-block **Cowonculus**.
+A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an **18-biome** dairy realm spanning golden plains, freezing Cold Cream tundras, Expired Butter swamps, Salted Butter deserts, terraced Hot Creams springs, floating sky islands, Boiling Butter caverns, temple-crowned Butter Mountains ruled by **Mr. Butterman**, a pitch-dark abyss ruled by the **Crusty King**, and an apocalyptic endgame summoning ritual that awakens the 140-block **Cowmunculus**.
 
 ---
 
@@ -24,9 +24,9 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 
 ---
 
-## Endgame Boss Ritual: Awakening The Cowonculus
+## Endgame Boss Ritual: Awakening Cowmunculus
 
-1. **Defeat Mr. Butterman:** **20 seconds** after killing Mr. Butterman, chat displays *`"The Butterboy calls..."`*, followed a few seconds later by **`"Find the Butterboy"`**. If Butter Boy is more than **100 blocks** away, he teleports to the **highest point within a 200-block radius** and waits there (marked with golden particles) until you right-click him.
+1. **Defeat Mr. Butterman:** **20 seconds** after killing Mr. Butterman, chat displays *`"The Butterboy calls..."`*, followed a few seconds later by **`"Find the Butterboy"`**. If Butter Boy is more than **100 blocks** away, he teleports to the **highest point within a 140-block radius** and waits there (marked with golden particles) until you right-click him.
 2. **Acquire the Summoning Station:** Trade **20 Butter Gems** (or **20 Greasy Gems**) + **8 Iron Ingots** with Butter Boy.
 3. **Build the Altar:** Craft **9 Butter Gems** into a **Block of Butter Gem**, lay down a **3x3 platform of Butter Gem Blocks**, and place the **Summoning Station** on top of the center.
 4. **Gather the 5 Forbidden Offerings:**
@@ -37,10 +37,10 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
    * **Otter's Eye** — **7%** drop chance from **Oily Otters**
 5. **Trigger the Ritual:** Insert all 5 inputs into the Summoning Station GUI:
    * Immediately consumes the offerings and grants **`Prometheus`**.
-   * **4 seconds later:** the ground trembles, the sky darkens, a whirring sound ramps up, the station glows, and dark-red chat announces **`"This Machine Is There To Please"`**.
-   * **After 12 seconds of powering up:** the station goes dark, the sky shifts purple, and **6 seconds** of silence follow.
-   * **Emergence:** A loud, distorted low **`"MOOOO"`** erupts, **Butterfog** rolls across the horizon, and **The Cowonculus** marches toward you from beyond render distance.
-6. **Slay The Cowonculus** (**2,000 HP**, ~200 blocks tall/wide with 11 cow-shaped hitboxes) to earn the grand challenge advancement **`Lactose Intolerable`**.
+   * **4 seconds later:** the ground trembles, the sky darkens, a whirring sound ramps up, the station glows, and dark-red chat announces **`"This Machine Is There To Please"`**, **`"Strip The Soul"`**, and **`"Kill Them All"`**.
+   * **After 18 seconds of powering up:** the station goes dark, the sky shifts purple, and **6 seconds** of silence follow.
+   * **Emergence:** A loud, distorted low **`"MOOOO"`** erupts, **Butterfog** rolls across the horizon, and **Cowmunculus** marches toward you from beyond render distance.
+6. **Slay Cowmunculus** (**10,000 HP**, ~140 blocks tall/wide with 21 cow-shaped hitboxes (5x damage on udder, 2x on head)) to earn the grand challenge advancement **`Lactose Intolerable`**.
 
 ---
 
@@ -82,7 +82,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 
 | Mob / Boss | Health | Behavior & Abilities | Notable Drops |
 | :--- | :---: | :--- | :--- |
-| **The Cowonculus** *(Final Boss)* | **2,000 HP** | Colossal ~200-block corrupted buttery cow with 11 cow-shaped hitboxes & purple Butterfog aura. Fires a **double-damage Mouth Butter Beacon beam**, unleashes **Sonar Moo** blasts, **instantly kills** players it steps on, and performs a **Tail Flick** dealing **12 hearts** + Ender Dragon sky launch. Summoned via the **Summoning Station** (also has a Creative Spawn Egg). | Grants **`Lactose Intolerable`** |
+| **Cowmunculus** *(Final Boss)* | **10,000 HP** | Colossal ~140-block corrupted buttery cow with 21 cow-shaped hitboxes (5x damage on udder, 2x on head) & purple Butterfog aura. Fires a **double-damage Mouth Butter Beacon beam** (30% Nausea, 15% Wither, 25% Poison, 10% Heart Disease), sprays **6 pressurized 3D udder milk streams** for 8 seconds (1 heart/sec per stream) at players underneath, triggers **hoof-landing ground shockwaves** that launch nearby players back, unleashes **Sonar Moo** blasts, **instantly kills** players it steps on, performs a **Tail Flick** dealing **12 hearts** + Ender Dragon sky launch, and rarely performs a **Rear-Up Slam** that kills everything within 20 blocks of its front legs. At **<= 50% HP**, it enters **Phase 2** (red boss bar): all attacks deal **double damage**, every Butter Beam has a **40% chance to erupt 8 Giant Greasy Worms**, and it unlocks a **Sneeze** AoE dealing **18 damage** to everything nearby. Summoned via the **Summoning Station** (also has a Creative Spawn Egg). | **Butter Of A Million Years**, **20 stacks of Marinated Beef**, and grants **`Lactose Intolerable`** |
 | **Crusty King** *(Boss)* | **1,000 HP** | Rare colossal Dark Butter Sea leviathan (14 melee dmg + 10-dmg abyssal Sonar Blast). | **Decaying Heart**, 6-12 Butter Gems, 8-16 Blocks of Butter, 10-16 Butterballs |
 | **Mr. Butterman** *(Boss)* | **450 HP** | Rare Butter Temple boss; deploys his **Butter Beacon** at <= 50% HP. Defeating him triggers the post-kill **Butter Boy** peak call & unlocks the **Summoning Station** trade. | **Butter Beacon**, 5-9 Butter Gems, 6-12 Blocks of Butter |
 | **Mega Slimer** | 140 HP | Slow, heavy-hitting (18 dmg) 7-block deep-cave banana slug (`Y <= 18`). | **Synthetic Slime**, Butterballs, Slimeballs, Butter Gems |
@@ -110,7 +110,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 | **If Only He Had His Laptop** | Kill Mr. Butterman |
 | **Crustiest** | Kill the Crusty King |
 | **Prometheus** | Fill all 5 offerings in the Summoning Station to start the ritual |
-| **Lactose Intolerable** | Slay The Cowonculus |
+| **Lactose Intolerable** | Slay Cowmunculus |
 | **Predator** | Hunt Butter Dimension wildlife |
 | **Who Needs Nutrition Anyways??** | Contract Heart Disease from deep-fried food / butter |
 | **Obesity** | Reach Heart Disease IV–V |
@@ -126,7 +126,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 
 ## Notable Items, Fluids, Blocks & Mechanics
 
-* **Summoning Station & Block of Butter Gem:** Craft **9 Butter Gems** into a **Block of Butter Gem**, place the **Summoning Station** on a **3x3** of them, and supply the 5 ritual items to awaken **The Cowonculus**.
+* **Summoning Station & Block of Butter Gem:** Craft **9 Butter Gems** into a **Block of Butter Gem**, place the **Summoning Station** on a **3x3** of them, and supply the 5 ritual items to awaken **Cowmunculus**.
 * **Soggy Butter:** Translucent, soft-butter-styled floating ocean sheets with organic irregular shapes and open seas; **negates 100% of fall damage** while letting you **slowly sink** through into the Melted Butter below.
 * **Boiling Butter:** Frothy, animated golden cave fluid replacing deep cave lava; scoopable with a Bucket, deals full lava damage, and never turns into Cobblestone or Obsidian when touching Melted Butter.
 * **Other Fluids:** **Melted Butter**, **Whole Milk** (lights Butter Portals & fills Cauldrons), **Hot Cream** (deep-fries thrown meat/fish), **Heavy Cream** (Cold Cream rivers), and **Expired Butter** (Slop Swamp ponds).
@@ -149,7 +149,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 /locate biome buttermod:slop_swamp
 /locate biome buttermod:salted_butter_flats
 
-# Summon bosses & test Cowonculus items
+# Summon bosses & test Cowmunculus items
 /summon buttermod:mr_butterman
 /summon buttermod:crusty_king
 /summon buttermod:cowonculus

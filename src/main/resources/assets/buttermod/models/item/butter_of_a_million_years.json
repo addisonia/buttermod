@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "buttermod:item/butter_of_a_million_years"
+  }
+}

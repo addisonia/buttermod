@@ -47,10 +47,6 @@ public class SummoningStationBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    /**
-     * Checks whether a solid 3x3 of Butter Gem Blocks sits directly beneath the
-     * Summoning Station.
-     */
     public static boolean hasValidBase(LevelReader level, BlockPos pos) {
         BlockPos centerBelow = pos.below();
         for (int dx = -1; dx <= 1; dx++) {
@@ -75,7 +71,7 @@ public class SummoningStationBlock extends BaseEntityBlock {
             } else {
                 if (!hasValidBase(level, pos)) {
                     player.displayClientMessage(
-                            Component.literal("Error: Summoning Station must be on a 3x3 Butter Gem Block platform!")
+                            Component.literal("Needs Correct Base...")
                                     .withStyle(ChatFormatting.RED),
                             true);
                 }

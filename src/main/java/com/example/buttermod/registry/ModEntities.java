@@ -372,15 +372,6 @@ public final class ModEntities {
                         BlockEntityType.Builder.of(SummoningStationBlockEntity::new, ModBlocks.SUMMONING_STATION)
                                         .build(null));
 
-        public static final EntityType<CowonculusEntity> COWONCULUS = Registry.register(
-                        BuiltInRegistries.ENTITY_TYPE,
-                        ButterMod.id("cowonculus"),
-                        EntityType.Builder.of(CowonculusEntity::new, MobCategory.MONSTER)
-                                        .sized(24.0F, 24.0F)
-                                        .eyeHeight(122.0F)
-                                        .clientTrackingRange(32)
-                                        .fireImmune()
-                                        .build(ButterMod.id("cowonculus").toString()));
 
         public static final EntityType<CowonculusPartEntity> COWONCULUS_PART = Registry.register(
                         BuiltInRegistries.ENTITY_TYPE,
@@ -390,6 +381,16 @@ public final class ModEntities {
                                         .clientTrackingRange(32)
                                         .fireImmune()
                                         .build(ButterMod.id("cowonculus_part").toString()));
+
+        public static final EntityType<CowonculusEntity> COWONCULUS = Registry.register(
+                        BuiltInRegistries.ENTITY_TYPE,
+                        ButterMod.id("cowonculus"),
+                        EntityType.Builder.of(CowonculusEntity::new, MobCategory.MONSTER)
+                                        .sized(2.0F, 2.0F)
+                                        .eyeHeight(86.0F)
+                                        .clientTrackingRange(32)
+                                        .fireImmune()
+                                        .build(ButterMod.id("cowonculus").toString()));
 
         public static void register() {
                 FabricDefaultAttributeRegistry.register(BUTTERBEE, ButterbeeEntity.createAttributes());
