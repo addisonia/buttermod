@@ -1,22 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "GBG",
-    "SMS",
+    "GMG",
+    "SBS",
     "GIG"
   ],
   "key": {
     "G": {
       "item": "buttermod:butter_gem_block"
     },
-    "B": {
-      "item": "buttermod:butter_beacon"
+    "M": {
+      "item": "buttermod:butter_of_a_million_years"
     },
     "S": {
       "item": "buttermod:synthetic_slime"
     },
-    "M": {
-      "item": "buttermod:butter_of_a_million_years"
+    "B": {
+      "item": "buttermod:butter_beacon"
     },
     "I": {
       "item": "minecraft:iron_block"

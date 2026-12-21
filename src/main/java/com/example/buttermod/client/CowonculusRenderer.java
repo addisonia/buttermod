@@ -98,13 +98,42 @@ public class CowonculusRenderer extends MobRenderer<CowonculusEntity, Cowonculus
         poseStack.popPose();
     }
 
-    public static void render3DChargeOrb(PoseStack poseStack, MultiBufferSource buffer,
-            Vec3 center, float radius) {
+    /**
+     * Crisp, high-energy 3D laser beam for the Buttery Plasma Cannon (no muzzle
+     * sphere blocking the view).
+     */
+    public static void render3DPlasmaLaser(PoseStack poseStack, MultiBufferSource buffer,
+            Vec3 start, Vec3 end, float age) {
+        Vec3 delta = end.subtract(start);
+        double len = delta.length();
+        if (len < 0.1)
+            return;
+
         poseStack.pushPose();
         PoseStack.Pose pose = poseStack.last();
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucentEmissive(BEAM_TEX));
-        draw3DFlareSphere(vc, pose, center, radius, 255, 235, 130, 215);
-        draw3DFlareSphere(vc, pose, center, radius * 1.45F, 185, 55, 225, 110);
+
+        float pulse = 1.0F + Mth.sin(age * 0.9F) * 0.08F;
+        float scrollFast = -age * 0.32F;
+        float scrollMed = -age * 0.20F;
+        float vScale = (float) (len * 0.35);
+
+        // 1. Razor-sharp blinding white-gold inner laser core
+        draw3DCylinder(vc, pose, start, end, 0.08F * pulse, 0.13F * pulse, 10,
+                age * 0.25F, scrollFast, scrollFast + vScale, 255, 254, 228, 255);
+
+        // 2. Molten golden-butter laser tube
+        draw3DCylinder(vc, pose, start, end, 0.18F * pulse, 0.28F * pulse, 10,
+                -age * 0.18F, scrollMed, scrollMed + vScale, 255, 204, 42, 195);
+
+        // 3. Sleek corrupted purple outer plasma aura
+        draw3DCylinder(vc, pose, start, end, 0.30F * pulse, 0.46F * pulse, 10,
+                age * 0.10F, scrollMed * 0.7F, scrollMed * 0.7F + vScale * 0.7F, 182, 48, 224, 95);
+
+        // Small impact glow ONLY where the laser hits the ground/target (never at the
+        // muzzle)
+        draw3DFlareSphere(vc, pose, end, 0.62F * pulse, 255, 228, 110, 185);
+
         poseStack.popPose();
     }
 

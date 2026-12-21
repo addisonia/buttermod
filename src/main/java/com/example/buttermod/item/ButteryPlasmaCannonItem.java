@@ -38,15 +38,12 @@ import java.util.Set;
 import java.util.UUID;
 
 public class ButteryPlasmaCannonItem extends Item {
-    public static final int CHARGE_TICKS = 15; // 0.75s charge-up
-    public static final int FIRE_TICKS = 60; // 3.0s continuous Cowmunculus beam
-    public static final int MAX_USE_TICKS = CHARGE_TICKS + FIRE_TICKS;
-    public static final int COOLDOWN_TICKS = 120; // 6s cooldown after firing
-    public static final double RANGE = 48.0;
-    private static final double BEAM_HIT_RADIUS = 2.2;
+    public static final int MAX_USE_TICKS = 100; // Up to 5 seconds of continuous laser
+    public static final int COOLDOWN_TICKS = 30; // Snappy 1.5-second cooldown
+    public static final double RANGE = 192.0; // Extends all the way until it hits the ground/terrain
+    private static final double BEAM_HIT_RADIUS = 1.65;
+    private static final float DAMAGE_PER_TICK_PULSE = 20.0F; // 20 dmg every 4 ticks = 100 DPS
 
-    // Tracks which targets have already had status effects rolled during a player's
-    // current beam burst
     private static final Map<UUID, Set<UUID>> BURST_ROLLED_TARGETS = new HashMap<>();
 
     public ButteryPlasmaCannonItem(Properties properties) {
@@ -72,15 +69,19 @@ public class ButteryPlasmaCannonItem extends Item {
         if (!level.isClientSide) {
             BURST_ROLLED_TARGETS.put(player.getUUID(), new HashSet<>());
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    ModSounds.COWONCULUS_BEAM_CHARGE, SoundSource.PLAYERS, 1.4F, 1.15F);
+                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.5F, 1.05F);
         }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
 
-    public static Vec3 computeBeamEnd(Level level, LivingEntity user) {
-        Vec3 eye = user.getEyePosition();
-        Vec3 maxEnd = eye.add(user.getLookAngle().scale(RANGE));
+    /**
+     * Raycasts up to 192 blocks so the laser extends cleanly all the way to the
+     * ground or wall.
+     */
+    public static Vec3 computeBeamEnd(Level level, LivingEntity user, float partialTick) {
+        Vec3 eye = user.getEyePosition(partialTick);
+        Vec3 maxEnd = eye.add(user.getViewVector(partialTick).normalize().scale(RANGE));
         BlockHitResult hit = level.clip(new ClipContext(
                 eye, maxEnd, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, user));
         return hit.getType() == HitResult.Type.MISS ? maxEnd : hit.getLocation();
@@ -93,54 +94,42 @@ public class ButteryPlasmaCannonItem extends Item {
         }
 
         int used = this.getUseDuration(stack, user) - remainingUseDuration;
-        Vec3 origin = user.getEyePosition().add(user.getLookAngle().scale(1.0));
-
-        // Charge-up phase (0..14 ticks)
-        if (used < CHARGE_TICKS) {
-            if (used % 3 == 0) {
-                serverLevel.sendParticles(ParticleTypes.GLOW, origin.x, origin.y, origin.z,
-                        4, 0.35, 0.35, 0.35, 0.04);
-                serverLevel.sendParticles(ParticleTypes.WITCH, origin.x, origin.y, origin.z,
-                        2, 0.3, 0.3, 0.3, 0.02);
-            }
-            return;
-        }
-
-        // Firing phase (matches Cowmunculus's molten-butter plasma beam)
-        int fireTick = used - CHARGE_TICKS;
-        Vec3 endPos = computeBeamEnd(serverLevel, user);
+        Vec3 origin = user.getEyePosition().add(user.getLookAngle().scale(0.9));
+        Vec3 endPos = computeBeamEnd(serverLevel, user, 1.0F);
         Vec3 delta = endPos.subtract(origin);
         double len = delta.length();
         Vec3 dir = len > 0.01 ? delta.normalize() : user.getLookAngle().normalize();
 
-        // Scorching flame & purple corruption particles along the beam + impact
-        // explosion
-        if (fireTick % 2 == 0) {
-            int steps = Math.min(24, Math.max(4, (int) (len / 2.2)));
+        // Crisp scorching laser trail & ground impact blast particles
+        if (used % 2 == 0) {
+            int steps = Math.min(36, Math.max(6, (int) (len / 4.0)));
             for (int i = 1; i <= steps; i++) {
                 Vec3 p = origin.add(dir.scale((len * i) / steps));
-                serverLevel.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0.25, 0.25, 0.25, 0.01);
-                if (i % 2 == 0) {
-                    serverLevel.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 1, 0.35, 0.35, 0.35, 0.01);
+                serverLevel.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0.12, 0.12, 0.12, 0.01);
+                if (i % 3 == 0) {
+                    serverLevel.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 1, 0.18, 0.18, 0.18, 0.01);
                 }
             }
             serverLevel.sendParticles(ParticleTypes.EXPLOSION, endPos.x, endPos.y, endPos.z,
-                    1, 0.7, 0.7, 0.7, 0.03);
+                    1, 0.45, 0.45, 0.45, 0.03);
+            serverLevel.sendParticles(ParticleTypes.FLAME, endPos.x, endPos.y, endPos.z,
+                    6, 0.65, 0.45, 0.65, 0.08);
         }
 
-        // Damage pulse every 10 ticks (24.0F = double Butter Beacon damage, same as
-        // Cowmunculus!)
-        if (fireTick % 10 == 0) {
+        if (used % 8 == 0) {
             serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
-                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.4F, 0.95F);
+                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.25F, 1.05F);
             serverLevel.playSound(null, endPos.x, endPos.y, endPos.z,
-                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.3F, 0.75F);
+                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.2F, 0.80F);
+        }
 
+        // High-power rapid laser pulse every 4 ticks (5x/second -> 100 DPS!)
+        if (used % 4 == 0) {
             DamageSource dmgSource = (user instanceof Player p)
                     ? serverLevel.damageSources().playerAttack(p)
                     : serverLevel.damageSources().mobAttack(user);
 
-            AABB searchBox = new AABB(origin, endPos).inflate(BEAM_HIT_RADIUS + 4.5);
+            AABB searchBox = new AABB(origin, endPos).inflate(BEAM_HIT_RADIUS + 4.0);
             List<Entity> candidates = serverLevel.getEntities(user, searchBox,
                     e -> e.isAlive() && e.isPickable()
                             && (e instanceof LivingEntity || e instanceof CowonculusPartEntity));
@@ -150,8 +139,8 @@ public class ButteryPlasmaCannonItem extends Item {
 
             for (Entity target : candidates) {
                 Vec3 center = target.getBoundingBox().getCenter();
-                boolean nearImpact = center.distanceToSqr(endPos) <= (4.5 + target.getBbWidth() * 0.5)
-                        * (4.5 + target.getBbWidth() * 0.5);
+                double impactRadius = 3.6 + target.getBbWidth() * 0.5;
+                boolean nearImpact = center.distanceToSqr(endPos) <= impactRadius * impactRadius;
                 boolean inShaft = false;
 
                 if (!nearImpact) {
@@ -172,14 +161,16 @@ public class ButteryPlasmaCannonItem extends Item {
                     if (hitBossPartThisPulse)
                         continue;
                     hitBossPartThisPulse = true;
-                    target.hurt(dmgSource, 24.0F);
+                    target.hurt(dmgSource, DAMAGE_PER_TICK_PULSE);
                     continue;
                 }
 
                 if (target instanceof LivingEntity living) {
-                    living.hurt(dmgSource, 24.0F);
+                    // Bypass vanilla 10-tick i-frames so the plasma laser melts targets smoothly
+                    living.invulnerableTime = 0;
+                    living.hurt(dmgSource, DAMAGE_PER_TICK_PULSE);
                     living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 1));
-                    living.igniteForSeconds(4);
+                    living.igniteForSeconds(5);
 
                     if (rolled.add(living.getUUID())) {
                         rollStatusEffects(serverLevel, living);
@@ -249,9 +240,9 @@ public class ButteryPlasmaCannonItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Channels Cowmunculus's corrupted butterbeam.")
+        tooltip.add(Component.literal("Fires a high-powered corrupted butter plasma laser.")
                 .withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal("Hold Right-Click to charge and vaporize targets.")
+        tooltip.add(Component.literal("Hold Right-Click to vaporize anything in its path.")
                 .withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

@@ -298,8 +298,6 @@ public class ButterModClient implements ClientModInitializer {
                                 if (!player.isUsingItem() || !player.getUseItem().is(ModItems.BUTTERY_PLASMA_CANNON)) {
                                         continue;
                                 }
-                                int used = player.getUseItem().getUseDuration(player)
-                                                - player.getUseItemRemainingTicks();
                                 Vec3 eye = player.getEyePosition(partialTick);
                                 Vec3 look = player.getViewVector(partialTick).normalize();
                                 Vec3 up = new Vec3(0.0, 1.0, 0.0);
@@ -313,25 +311,18 @@ public class ButterModClient implements ClientModInitializer {
                                 boolean firstPerson = (player == mc.player)
                                                 && mc.options.getCameraType().isFirstPerson();
                                 Vec3 muzzle = eye
-                                                .add(look.scale(firstPerson ? 1.15 : 1.05))
-                                                .add(right.scale(sideSign * (firstPerson ? 0.32 : 0.42)))
+                                                .add(look.scale(firstPerson ? 0.85 : 1.05))
+                                                .add(right.scale(sideSign * (firstPerson ? 0.34 : 0.42)))
                                                 .add(0.0, firstPerson ? -0.22 : -0.18, 0.0);
 
                                 Vec3 muzzleRel = muzzle.subtract(camPos);
-                                if (used < ButteryPlasmaCannonItem.CHARGE_TICKS) {
-                                        float prog = Math.min(1.0F, (used + partialTick)
-                                                        / (float) ButteryPlasmaCannonItem.CHARGE_TICKS);
-                                        CowonculusRenderer.render3DChargeOrb(
-                                                        context.matrixStack(), context.consumers(), muzzleRel,
-                                                        0.14F + prog * 0.42F);
-                                } else {
-                                        Vec3 endWorld = ButteryPlasmaCannonItem.computeBeamEnd(context.world(), player);
-                                        Vec3 endRel = endWorld.subtract(camPos);
-                                        float age = player.tickCount + partialTick;
-                                        CowonculusRenderer.render3DBeaconBeam(
-                                                        context.matrixStack(), context.consumers(), muzzleRel, endRel,
-                                                        age, 0.22F);
-                                }
+                                Vec3 endWorld = ButteryPlasmaCannonItem.computeBeamEnd(context.world(), player,
+                                                partialTick);
+                                Vec3 endRel = endWorld.subtract(camPos);
+                                float age = player.tickCount + partialTick;
+
+                                CowonculusRenderer.render3DPlasmaLaser(
+                                                context.matrixStack(), context.consumers(), muzzleRel, endRel, age);
                         }
                 });
         }
