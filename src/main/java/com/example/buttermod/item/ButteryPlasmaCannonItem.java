@@ -1,10 +1,12 @@
 package com.example.buttermod.item;
 
 import com.example.buttermod.entity.CowonculusPartEntity;
+import com.example.buttermod.network.CowonculusAtmospherePayload;
 import com.example.buttermod.registry.ModEffects;
 import com.example.buttermod.registry.ModSounds;
 import com.example.buttermod.util.ButterWorldData;
 import com.example.buttermod.util.ModAdvancements;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -40,10 +42,10 @@ import java.util.UUID;
 public class ButteryPlasmaCannonItem extends Item {
     public static final int MAX_USE_TICKS = 240; // 12 seconds of continuous laser fire
     public static final int COOLDOWN_TICKS = 30; // 1.5-second cooldown
-    public static final double RANGE = 256.0; // Extends all the way until it hits terrain
-    private static final double BEAM_HIT_RADIUS = 4.2; // 8.4-block wide beam damage swath
-    private static final double IMPACT_HIT_RADIUS = 7.5; // 15-block wide plasma detonation zone
-    private static final float DAMAGE_PER_TICK_PULSE = 20.0F; // 100 DPS
+    public static final double RANGE = 256.0;
+    private static final double BEAM_HIT_RADIUS = 4.2;
+    private static final double IMPACT_HIT_RADIUS = 7.5;
+    private static final float DAMAGE_PER_TICK_PULSE = 20.0F;
 
     private static final Map<UUID, Set<UUID>> BURST_ROLLED_TARGETS = new HashMap<>();
 
@@ -69,17 +71,16 @@ public class ButteryPlasmaCannonItem extends Item {
         }
         if (!level.isClientSide) {
             BURST_ROLLED_TARGETS.put(player.getUUID(), new HashSet<>());
+            // Punchy plasma ignition blast heard immediately when firing
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.5F, 1.05F);
+                    ModSounds.PLASMA_CANNON_START, SoundSource.PLAYERS, 1.8F, 0.95F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    ModSounds.PLASMA_CANNON_LOOP, SoundSource.PLAYERS, 1.4F, 1.15F);
         }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
 
-    /**
-     * Raycasts up to 256 blocks so the laser extends seamlessly all the way to the
-     * ground.
-     */
     public static Vec3 computeBeamEnd(Level level, LivingEntity user, float partialTick) {
         Vec3 eye = user.getEyePosition(partialTick);
         Vec3 maxEnd = eye.add(user.getViewVector(partialTick).normalize().scale(RANGE));
@@ -118,11 +119,15 @@ public class ButteryPlasmaCannonItem extends Item {
                     8, 1.8, 0.9, 1.8, 0.09);
         }
 
-        if (used % 8 == 0) {
+        // Continuous plasma beam hum & crackle at both the player and the impact point
+        if (used > 0 && used % 5 == 0) {
+            float pitch = 1.05F + (serverLevel.random.nextFloat() * 0.14F);
             serverLevel.playSound(null, user.getX(), user.getY(), user.getZ(),
-                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.25F, 1.05F);
-            serverLevel.playSound(null, endPos.x, endPos.y, endPos.z,
-                    ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.2F, 0.80F);
+                    ModSounds.PLASMA_CANNON_LOOP, SoundSource.PLAYERS, 1.35F, pitch);
+            if (used % 10 == 0) {
+                serverLevel.playSound(null, endPos.x, endPos.y, endPos.z,
+                        ModSounds.PLASMA_CANNON_LOOP, SoundSource.PLAYERS, 1.5F, 0.78F);
+            }
         }
 
         // High-power wide laser damage pulse every 4 ticks
@@ -171,8 +176,16 @@ public class ButteryPlasmaCannonItem extends Item {
                     living.invulnerableTime = 0;
                     living.hurt(dmgSource, DAMAGE_PER_TICK_PULSE);
                     living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 1));
-                    living.igniteForSeconds(5);
+                    living.igniteForSeconds(4);
 
+                    if (living instanceof ServerPlayer sp) {
+                        ServerPlayNetworking.send(sp, new CowonculusAtmospherePayload(
+                                CowonculusAtmospherePayload.SKY_NORMAL, 0.0F, 0.9F, 0.68F));
+                    }
+
+                    // Exact same status effects and odds as Cowmunculus's butterbeam:
+                    // 30% Nausea, 15% Wither, 25% Poison, 10% Heart Disease (+1 level if already
+                    // afflicted)
                     if (rolled.add(living.getUUID())) {
                         rollStatusEffects(serverLevel, living);
                     }
@@ -207,6 +220,17 @@ public class ButteryPlasmaCannonItem extends Item {
                         ModAdvancements.grant(sp, "obesity");
                     }
                     data.setDirty();
+                    String roman = switch (rec.heartDiseaseLevel) {
+                        case 1 -> "I";
+                        case 2 -> "II";
+                        case 3 -> "III";
+                        case 4 -> "IV";
+                        default -> "V";
+                    };
+                    sp.displayClientMessage(
+                            Component.literal("The plasma beam clogged your arteries! Heart Disease progressed to "
+                                    + roman + "!"),
+                            false);
                 }
                 int amp = Math.max(0, rec.heartDiseaseLevel - 1);
                 sp.addEffect(new MobEffectInstance(
@@ -233,6 +257,8 @@ public class ButteryPlasmaCannonItem extends Item {
     private void finishBeam(Level level, LivingEntity entity) {
         if (!level.isClientSide) {
             BURST_ROLLED_TARGETS.remove(entity.getUUID());
+            level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                    ModSounds.PLASMA_CANNON_STOP, SoundSource.PLAYERS, 1.2F, 0.85F);
         }
         if (entity instanceof Player player) {
             player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);

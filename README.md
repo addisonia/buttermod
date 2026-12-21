@@ -135,27 +135,27 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 
 ## Advancements
 
-| Advancement | Hint |
+| Advancement | Description |
 | :--- | :--- |
-| **Big Dairy** | Step through a golden doorway into another world. |
-| **Goopy Globetrotter** | See everything the realm has to offer. |
-| **All Buttered Up!** | Dress the part from head to toe. |
-| **Butter Me Pls** | A little slippery hospitality. |
-| **squish** | Trust a soft landing from way up high. |
-| **Deep Fried** | Take a dip where you definitely shouldn't. |
-| **Rested And Weary** | Try calling it a night in a strange place. |
-| **Fine Wine** | Patience pays off in the shade. |
-| **Not Fine Wine** | Some things shouldn't be left out in the sun. |
-| **Extra Thick** | Fresh from a richer source. |
-| **I Could Eat This All Day** | Breakfast, perfected. |
-| **Saturated Fatty** | Forget to come up for air. |
-| **Predator** | Thin out the local wildlife. |
-| **Who Needs Nutrition Anyways??** | Ignore every dietary warning. |
-| **Obesity** | Really commit to bad life choices. |
-| **Cholesterol** | Pay the ultimate price for your diet. |
-| **Sweet Tooth** | Too much of a sweet thing. |
-| **Who's This Guy??** | Meet a sharp-dressed local up on high. |
-| **If Only He Had His Laptop** | Take down a well-dressed dairy tycoon. |
-| **Crustiest** | Conquer what lurks in the darkest depths. |
-| **Prometheus** | Give the machine what it asks for. |
-| **Lactose Intolerable** | End the final nightmare. |
+| **Big Dairy** | Enter the Butter Dimension |
+| **Goopy Globetrotter** | Visit every biome in the Butter Dimension |
+| **All Buttered Up!** | Equip a full set of Butter Armor |
+| **Butter Me Pls** | Have butter applied to you with a Stick of Butter |
+| **squish** | Fall from 50 blocks onto Soft Butter |
+| **Deep Fried** | Jump into a Hot Creams spring |
+| **Rested And Weary** | Try to sleep in a bed in the Butter Dimension |
+| **Fine Wine** | Take melted butter out of a cauldron |
+| **Not Fine Wine** | Take spoiled milk out of a cauldron |
+| **Extra Thick** | Milk a Cream Cow |
+| **I Could Eat This All Day** | Eat Buttered Toast |
+| **Saturated Fatty** | Drown in Melted Butter |
+| **Predator** | Kill a Giant Velvet Antler Stag |
+| **Who Needs Nutrition Anyways??** | Contract Heart Disease |
+| **Obesity** | Reach Heart Disease V |
+| **Cholesterol** | Die of a stroke from Heart Disease |
+| **Sweet Tooth** | Contract Type 2 Diabetes |
+| **Who's This Guy??** | Find Mr. Butterman at his Butter Temple |
+| **If Only He Had His Laptop** | Kill Mr. Butterman |
+| **Crustiest** | Kill the Crusty King |
+| **Prometheus** | Activate the Summoning Station |
+| **Lactose Intolerable** | Kill Cowmunculus |

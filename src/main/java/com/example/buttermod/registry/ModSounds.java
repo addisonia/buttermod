@@ -177,6 +177,9 @@ public final class ModSounds {
     public static final SoundEvent COWONCULUS_SNEEZE_INHALE = register("entity.cowonculus.sneeze_inhale");
     public static final SoundEvent COWONCULUS_SNEEZE = register("entity.cowonculus.sneeze");
     public static final SoundEvent COWONCULUS_ENRAGE = register("entity.cowonculus.enrage");
+    public static final SoundEvent PLASMA_CANNON_START = register("item.buttery_plasma_cannon.start");
+    public static final SoundEvent PLASMA_CANNON_LOOP = register("item.buttery_plasma_cannon.loop");
+    public static final SoundEvent PLASMA_CANNON_STOP = register("item.buttery_plasma_cannon.stop");
 
     private static SoundEvent register(String path) {
         ResourceLocation id = ButterMod.id(path);

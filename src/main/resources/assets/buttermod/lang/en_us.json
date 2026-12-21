@@ -336,5 +336,7 @@
   "subtitles.buttermod.entity.cowonculus.sneeze_inhale": "Cowmunculus inhales to sneeze",
   "subtitles.buttermod.entity.cowonculus.sneeze": "Cowmunculus sneezes",
   "subtitles.buttermod.entity.cowonculus.enrage": "Cowmunculus enters a frenzy",
-  "item.buttermod.buttery_plasma_cannon": "Buttery Plasma Cannon"
+  "item.buttermod.buttery_plasma_cannon": "Buttery Plasma Cannon",
+  "subtitles.buttermod.item.buttery_plasma_cannon.start": "Buttery Plasma Cannon fires",
+  "subtitles.buttermod.item.buttery_plasma_cannon.stop": "Buttery Plasma Cannon powers down"
 }
