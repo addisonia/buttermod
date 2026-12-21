@@ -38,11 +38,12 @@ import java.util.Set;
 import java.util.UUID;
 
 public class ButteryPlasmaCannonItem extends Item {
-    public static final int MAX_USE_TICKS = 100; // Up to 5 seconds of continuous laser
-    public static final int COOLDOWN_TICKS = 30; // Snappy 1.5-second cooldown
-    public static final double RANGE = 192.0; // Extends all the way until it hits the ground/terrain
-    private static final double BEAM_HIT_RADIUS = 1.65;
-    private static final float DAMAGE_PER_TICK_PULSE = 20.0F; // 20 dmg every 4 ticks = 100 DPS
+    public static final int MAX_USE_TICKS = 240; // 12 seconds of continuous laser fire
+    public static final int COOLDOWN_TICKS = 30; // 1.5-second cooldown
+    public static final double RANGE = 256.0; // Extends all the way until it hits terrain
+    private static final double BEAM_HIT_RADIUS = 4.2; // 8.4-block wide beam damage swath
+    private static final double IMPACT_HIT_RADIUS = 7.5; // 15-block wide plasma detonation zone
+    private static final float DAMAGE_PER_TICK_PULSE = 20.0F; // 100 DPS
 
     private static final Map<UUID, Set<UUID>> BURST_ROLLED_TARGETS = new HashMap<>();
 
@@ -76,8 +77,8 @@ public class ButteryPlasmaCannonItem extends Item {
     }
 
     /**
-     * Raycasts up to 192 blocks so the laser extends cleanly all the way to the
-     * ground or wall.
+     * Raycasts up to 256 blocks so the laser extends seamlessly all the way to the
+     * ground.
      */
     public static Vec3 computeBeamEnd(Level level, LivingEntity user, float partialTick) {
         Vec3 eye = user.getEyePosition(partialTick);
@@ -100,20 +101,21 @@ public class ButteryPlasmaCannonItem extends Item {
         double len = delta.length();
         Vec3 dir = len > 0.01 ? delta.normalize() : user.getLookAngle().normalize();
 
-        // Crisp scorching laser trail & ground impact blast particles
+        // Scorching flame/purple energy trail along the beam + wide impact detonation
+        // FX
         if (used % 2 == 0) {
-            int steps = Math.min(36, Math.max(6, (int) (len / 4.0)));
+            int steps = Math.min(36, Math.max(6, (int) (len / 4.5)));
             for (int i = 1; i <= steps; i++) {
                 Vec3 p = origin.add(dir.scale((len * i) / steps));
-                serverLevel.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0.12, 0.12, 0.12, 0.01);
+                serverLevel.sendParticles(ParticleTypes.FLAME, p.x, p.y, p.z, 1, 0.35, 0.35, 0.35, 0.01);
                 if (i % 3 == 0) {
-                    serverLevel.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 1, 0.18, 0.18, 0.18, 0.01);
+                    serverLevel.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 1, 0.45, 0.45, 0.45, 0.01);
                 }
             }
             serverLevel.sendParticles(ParticleTypes.EXPLOSION, endPos.x, endPos.y, endPos.z,
-                    1, 0.45, 0.45, 0.45, 0.03);
+                    2, 1.4, 1.0, 1.4, 0.04);
             serverLevel.sendParticles(ParticleTypes.FLAME, endPos.x, endPos.y, endPos.z,
-                    6, 0.65, 0.45, 0.65, 0.08);
+                    8, 1.8, 0.9, 1.8, 0.09);
         }
 
         if (used % 8 == 0) {
@@ -123,13 +125,13 @@ public class ButteryPlasmaCannonItem extends Item {
                     ModSounds.COWONCULUS_BEAM_FIRE, SoundSource.PLAYERS, 1.2F, 0.80F);
         }
 
-        // High-power rapid laser pulse every 4 ticks (5x/second -> 100 DPS!)
+        // High-power wide laser damage pulse every 4 ticks
         if (used % 4 == 0) {
             DamageSource dmgSource = (user instanceof Player p)
                     ? serverLevel.damageSources().playerAttack(p)
                     : serverLevel.damageSources().mobAttack(user);
 
-            AABB searchBox = new AABB(origin, endPos).inflate(BEAM_HIT_RADIUS + 4.0);
+            AABB searchBox = new AABB(origin, endPos).inflate(IMPACT_HIT_RADIUS + 2.0);
             List<Entity> candidates = serverLevel.getEntities(user, searchBox,
                     e -> e.isAlive() && e.isPickable()
                             && (e instanceof LivingEntity || e instanceof CowonculusPartEntity));
@@ -139,14 +141,14 @@ public class ButteryPlasmaCannonItem extends Item {
 
             for (Entity target : candidates) {
                 Vec3 center = target.getBoundingBox().getCenter();
-                double impactRadius = 3.6 + target.getBbWidth() * 0.5;
+                double impactRadius = IMPACT_HIT_RADIUS + target.getBbWidth() * 0.5;
                 boolean nearImpact = center.distanceToSqr(endPos) <= impactRadius * impactRadius;
                 boolean inShaft = false;
 
                 if (!nearImpact) {
                     Vec3 toTarget = center.subtract(origin);
                     double proj = toTarget.dot(dir);
-                    if (proj >= 0.0 && proj <= len + 1.5) {
+                    if (proj >= 0.0 && proj <= len + 2.0) {
                         Vec3 closest = origin.add(dir.scale(proj));
                         double allowed = BEAM_HIT_RADIUS + target.getBbWidth() * 0.5;
                         inShaft = center.distanceToSqr(closest) <= allowed * allowed;
@@ -166,7 +168,6 @@ public class ButteryPlasmaCannonItem extends Item {
                 }
 
                 if (target instanceof LivingEntity living) {
-                    // Bypass vanilla 10-tick i-frames so the plasma laser melts targets smoothly
                     living.invulnerableTime = 0;
                     living.hurt(dmgSource, DAMAGE_PER_TICK_PULSE);
                     living.addEffect(new MobEffectInstance(ModEffects.BUTTERED, 140, 1));
@@ -240,9 +241,9 @@ public class ButteryPlasmaCannonItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Fires a high-powered corrupted butter plasma laser.")
+        tooltip.add(Component.literal("Fires a massive corrupted butter plasma beam.")
                 .withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal("Hold Right-Click to vaporize anything in its path.")
+        tooltip.add(Component.literal("Hold Right-Click to vaporize everything in its path.")
                 .withStyle(ChatFormatting.DARK_PURPLE));
     }
 }

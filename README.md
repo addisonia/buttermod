@@ -60,7 +60,7 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 
 ## Notable Items, Fluids, Blocks & Mechanics
 
-* **Buttery Plasma Cannon (Endgame Weapon):** Crafted with **Butter Beacon** (center), **Butter Of A Million Years** (top center), **Synthetic Slime** (left & right center), **Block of Iron** (bottom center), and **Blocks of Butter Gem** (all 4 corners). Hold right-click to fire an instant, long-range 3D corrupted plasma laser (100 DPS, fire, Buttered, and Nausea / Wither / Poison / Heart Disease rolls).
+* **Buttery Plasma Cannon (Endgame Weapon):** Crafted with **Butter Beacon** (center), **Butter Of A Million Years** (top center), **Synthetic Slime** (left & right center), **Block of Iron** (bottom center), and **Blocks of Butter Gem** (all 4 corners). Hold right-click to unleash a wide, continuous 12-second 3D corrupted plasma beam reaching up to 256 blocks (100 DPS, wide impact blast, fire, Buttered, and Nausea / Wither / Poison / Heart Disease rolls).
 * **Summoning Station & Block of Butter Gem:** Craft **9 Butter Gems** into a **Block of Butter Gem**, place the **Summoning Station** on a **3x3** of them, and supply the 5 ritual items to awaken **Cowmunculus**.
 * **Soggy Butter:** Translucent, soft-butter-styled floating ocean sheets with organic irregular shapes and open seas; **negates 100% of fall damage** while letting you **slowly sink** through into the Melted Butter below.
 * **Boiling Butter:** Frothy, animated golden cave fluid replacing deep cave lava; scoopable with a Bucket, deals full lava damage, and never turns into Cobblestone or Obsidian when touching Melted Butter.
@@ -131,3 +131,31 @@ A **Minecraft 1.21.1 (Fabric)** mod introducing the **Butter Dimension** — an 
 * **Requirements:** Minecraft `1.21.1`, Fabric Loader `>=0.16.0`, Fabric API for `1.21.1`, and **JDK 25** (for Gradle 9 / Fabric Loom 1.20).
 * **Run Dev Client:** `.\gradlew.bat runClient` (or `./gradlew runClient`)
 * **Build Playable `.jar`:** `.\gradlew.bat build` -> copy **`build/libs/buttermod-1.0.0.jar`** into `.minecraft/mods/` alongside Fabric API.
+---
+
+## Advancements
+
+| Advancement | Hint |
+| :--- | :--- |
+| **Big Dairy** | Step through a golden doorway into another world. |
+| **Goopy Globetrotter** | See everything the realm has to offer. |
+| **All Buttered Up!** | Dress the part from head to toe. |
+| **Butter Me Pls** | A little slippery hospitality. |
+| **squish** | Trust a soft landing from way up high. |
+| **Deep Fried** | Take a dip where you definitely shouldn't. |
+| **Rested And Weary** | Try calling it a night in a strange place. |
+| **Fine Wine** | Patience pays off in the shade. |
+| **Not Fine Wine** | Some things shouldn't be left out in the sun. |
+| **Extra Thick** | Fresh from a richer source. |
+| **I Could Eat This All Day** | Breakfast, perfected. |
+| **Saturated Fatty** | Forget to come up for air. |
+| **Predator** | Thin out the local wildlife. |
+| **Who Needs Nutrition Anyways??** | Ignore every dietary warning. |
+| **Obesity** | Really commit to bad life choices. |
+| **Cholesterol** | Pay the ultimate price for your diet. |
+| **Sweet Tooth** | Too much of a sweet thing. |
+| **Who's This Guy??** | Meet a sharp-dressed local up on high. |
+| **If Only He Had His Laptop** | Take down a well-dressed dairy tycoon. |
+| **Crustiest** | Conquer what lurks in the darkest depths. |
+| **Prometheus** | Give the machine what it asks for. |
+| **Lactose Intolerable** | End the final nightmare. |

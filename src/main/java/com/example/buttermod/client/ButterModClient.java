@@ -62,6 +62,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 
 public class ButterModClient implements ClientModInitializer {
         @Override
@@ -293,6 +295,7 @@ public class ButterModClient implements ClientModInitializer {
                         float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(false);
                         Vec3 camPos = context.camera().getPosition();
                         Minecraft mc = Minecraft.getInstance();
+                        boolean renderedAny = false;
 
                         for (Player player : context.world().players()) {
                                 if (!player.isUsingItem() || !player.getUseItem().is(ModItems.BUTTERY_PLASMA_CANNON)) {
@@ -300,9 +303,10 @@ public class ButterModClient implements ClientModInitializer {
                                 }
                                 Vec3 eye = player.getEyePosition(partialTick);
                                 Vec3 look = player.getViewVector(partialTick).normalize();
-                                Vec3 up = new Vec3(0.0, 1.0, 0.0);
-                                Vec3 right = look.cross(up);
-                                right = right.lengthSqr() > 1.0E-4 ? right.normalize() : new Vec3(1.0, 0.0, 0.0);
+                                Vec3 worldRef = Math.abs(look.y) > 0.96 ? new Vec3(1.0, 0.0, 0.0)
+                                                : new Vec3(0.0, 1.0, 0.0);
+                                Vec3 right = look.cross(worldRef).normalize();
+                                Vec3 camUp = right.cross(look).normalize();
 
                                 boolean rightSide = (player.getUsedItemHand() == InteractionHand.MAIN_HAND) == (player
                                                 .getMainArm() == HumanoidArm.RIGHT);
@@ -310,10 +314,15 @@ public class ButterModClient implements ClientModInitializer {
 
                                 boolean firstPerson = (player == mc.player)
                                                 && mc.options.getCameraType().isFirstPerson();
-                                Vec3 muzzle = eye
-                                                .add(look.scale(firstPerson ? 0.85 : 1.05))
-                                                .add(right.scale(sideSign * (firstPerson ? 0.34 : 0.42)))
-                                                .add(0.0, firstPerson ? -0.22 : -0.18, 0.0);
+                                // Tucked right behind the held gun barrel at the bottom-right edge so the front
+                                // rim is never visible
+                                Vec3 muzzle = firstPerson
+                                                ? eye.add(look.scale(0.08))
+                                                                .add(right.scale(sideSign * 0.46))
+                                                                .add(camUp.scale(-0.34))
+                                                : eye.add(look.scale(1.05))
+                                                                .add(right.scale(sideSign * 0.42))
+                                                                .add(camUp.scale(-0.18));
 
                                 Vec3 muzzleRel = muzzle.subtract(camPos);
                                 Vec3 endWorld = ButteryPlasmaCannonItem.computeBeamEnd(context.world(), player,
@@ -323,6 +332,12 @@ public class ButterModClient implements ClientModInitializer {
 
                                 CowonculusRenderer.render3DPlasmaLaser(
                                                 context.matrixStack(), context.consumers(), muzzleRel, endRel, age);
+                                renderedAny = true;
+                        }
+
+                        if (renderedAny && context.consumers() instanceof MultiBufferSource.BufferSource bufferSource) {
+                                bufferSource.endBatch(
+                                                RenderType.entityTranslucentEmissive(CowonculusRenderer.BEAM_TEX));
                         }
                 });
         }
